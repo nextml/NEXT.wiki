@@ -5,6 +5,8 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
     ```
     $ git clone https://github.com/kgjamieson/NEXT.git
     ```
+![Imgur](http://i.imgur.com/DQq4uUs.png)
+
 2. Navigate to our EC2 launch folder with:
 
     ```
@@ -48,18 +50,22 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   $ python next_ec2.py --key-pair=my_aws_key --identity-file=~/Downloads/my_aws_key.pem \
   --instance-type=c3.8xlarge launch next_test_instance
   ```
+![Imgur](http://i.imgur.com/HlkMp4R.png)
 
 6. Once your terminal shows a stream of many multi-colored docker appliances, you are now running the NEXT system. Obtain the public-DNS of your new instance and other relevant AWS info, use the following command:
 
     ```
     $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> get-master <cluster-name>
     ```
+![Imgur](http://i.imgur.com/399tEht.png)
 
 7. Using the public-DNS from the previous step, we can now navigate to the NEXT system experiment page:
   ```
   http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
   ```
     Here you can view lots of information about past and current experiments, including learning curves, response times, query counts, and many other important metrics.
+
+![Imgur](http://i.imgur.com/rJiNley.png)
 
 8. Since you're launching the NEXT system for the first time, you don’t have any experiments yet! To give you a taste of how these run, we have provided a testing script that simulates each type of experiment variety from the NEXT paper. Let’s navigate into that testing directory:
 
@@ -79,11 +85,18 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   $ python run_all_tests.py
   ```
 
+![Imgur](http://i.imgur.com/2tjkLOv.png)
+
 9. You will now see lots of data streaming in your terminal. This script goes through the process of initializing an experiment in NEXT, and then providing that experiment with thousands of queries and responses. We can navigate back to our experiment dashboard to view this:
   ```
   http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
   ```
+
+![Imgur](http://i.imgur.com/oTJ01ny.png)
+
   Click on an Experiment ID to view the experiment graphs and metrics:
+
+![Imgur](http://i.imgur.com/PJrt9x2.png)
 
 10. And *wallah!* You have simulated your first active learning experiments on the NEXT system. The rest of this tutorial is optional, but covers key topics including:
   - stopping and restarting your EC2 machine for later
@@ -97,7 +110,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   ```
   $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> stop <cluster-name>
   ```
-  and to restart that same instance and fire back up the NEXT system:
+  and to restart that same instance and launch the NEXT system:
   ```
   $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> start <cluster-name>
   ```
@@ -117,7 +130,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> destroy <cluster-name>
   ```
 
-13. When it comes time to access the data you backed up, you can fire up a new EC2 instance and the NEXT system using, again, the following command:
+13. When it comes time to access the data you backed up, you can fire up a new EC2 instance and launch the NEXT system using, again, the following command:
 
     ```
     $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> launch <cluster-name>
@@ -148,4 +161,6 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   ```
   This command hot-swaps out the NEXT repository currently in use in /usr/local on EC2 with the one you have been working on locally, and all changes should immediately be reflected in your running NEXT system without a restart.
 
-16. This concludes the NEXT EC2 launch tutorial. We would love to hear feedback about your experience, so please contact us on GitHub via the issue tracker with any comments or questions you have! The next NEXT tutorial goes more in depth into the process to run your own experiments, starting from configuring and running a custom experiment, all the way to distributable query page URLs that can be used to adaptively collect data from anyone with the link. 
+![Imgur](http://i.imgur.com/BK0Y0At.png)
+
+16. This concludes the NEXT EC2 launch tutorial. We would love to hear feedback about your experience, so please contact us on GitHub via the issue tracker with any comments or questions you have! The next NEXT tutorial goes more in depth into the process to run your own experiments, starting from configuring and running a custom experiment, all the way to distributable query page URLs that can be used to adaptively collect data from anyone with the link.
