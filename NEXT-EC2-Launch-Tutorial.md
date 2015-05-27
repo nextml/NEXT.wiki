@@ -18,3 +18,5 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
     - obtain the public URL for your machine
     - force immediate database backups
     - restore your database from s3
+
+  This script is pretty simple to use. You can interact with all of it’s functions in the terminal with the following format:
