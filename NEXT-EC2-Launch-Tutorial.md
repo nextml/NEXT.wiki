@@ -1,5 +1,7 @@
 Given AWS credentials, within an hour of downloading our code, you can have a machine running on EC2 exactly replicating our experiments from the [NEXT paper](). The purpose of this guide is to describe the necessary steps to launch an adaptive learning experiment on NEXT, starting from scratch. If you’re new to AWS or EC2, you can begin by following the AWS account set-up guide [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html).
 
+## Getting started
+
 1. Clone the open-source NEXT repository using:
 
     ```
@@ -38,6 +40,8 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
     $ export AWS_ACCESS_KEY_ID = your_aws_access_key_id_here
     ```
 
+## Launching NEXT on EC2
+
 5. Now we are ready to fire up the NEXT system using our launch command. This command will create a new EC2 instance, pull the NEXT repository to that instance, install all of the relevant Docker images, and finally run all Docker containers:
     ```
     $ cd NEXT/ec2
@@ -66,6 +70,8 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
   Here you can view lots of information about past and current experiments, including learning curves, response times, query counts, and many other important metrics.
   ![Imgur](http://i.imgur.com/rJiNley.png)
+
+## Simulating Experiments
 
 8. Since you're launching the NEXT system for the first time, you don’t have any experiments yet! To give you a taste of how these run, we have provided a testing script that simulates each type of experiment variety from the NEXT paper. Let’s navigate into that testing directory:
 
@@ -97,6 +103,8 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   Click on an Experiment ID to view the experiment graphs and metrics:
 
   ![Imgur](http://i.imgur.com/PJrt9x2.png)
+
+## Instance teardown and database backups
 
 10. And *wallah!* You have simulated your first active learning experiments on the NEXT system. The rest of this tutorial is optional, but covers key topics including:
   - stopping and restarting your EC2 machine for later
@@ -154,6 +162,8 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   ```
   http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
   ```
+
+## Updating the code and conclusion
 
 15. Finally, if you are interested in changing the code (and we hope you are), whether that means adding your own algorithm, running a custom experiment, or even helping us build out our testing framework, we want it to be easy to iteratively change code. To accomplish this aim, most of us develop on our local computers using a text editor like EMACS or Sublime Text. After we are happy with our changes and want to test them out on our running NEXT system in EC2, we use the following rsync command:
   ```
