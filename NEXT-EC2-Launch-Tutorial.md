@@ -4,7 +4,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
   This section aims to launch NEXT and replicate the NEXT experiments in as few commands as possible. For a more detailed introduction, the reader should continue on to the subsequent sections of this tutorial.
 
-  Export AWS credentials, Git the code, create a new EC2 instance, and run NEXT:
+  Export AWS credentials (i.e. set environmental variables), Git the code (download the latest version of the code), launch a new EC2 instance in the cloud, and run NEXT. Begin by opening up a terminal and executing the following commands:
 
   ```
   $ export AWS_SECRET_ACCESS_KEY = your_secret_aws_access_key_here
