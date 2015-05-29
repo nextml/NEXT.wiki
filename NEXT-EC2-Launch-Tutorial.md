@@ -1,48 +1,61 @@
 Given AWS credentials, within an hour of downloading our code, you can have a machine running on EC2 exactly replicating our experiments from the [NEXT paper](). The purpose of this guide is to describe the necessary steps to launch an adaptive learning experiment on NEXT, starting from scratch. If you’re new to AWS or EC2, you can begin by following the AWS account set-up guide [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html).
 
-## Getting started
+## Quickstart
 
-1. Clone the open-source NEXT repository using:
+  This section aims to launch NEXT and replicate the NEXT experiments in as few commands as possible. For a more detailed introduction, the reader should continue on to the subsequent sections of this tutorial.
 
-    ```
-    $ git clone https://github.com/kgjamieson/NEXT.git
-    ```
-  ![Imgur](http://i.imgur.com/DQq4uUs.png)
+  Export AWS credentials, Git the code, create a new EC2 instance, and run NEXT:
 
-2. Navigate to our EC2 launch folder with:
-
-    ```
-    $ cd NEXT/ec2
-    ```
-3. Here you will find the next_ec2.py script. Using this script, you can:
-    - launch a new cluster of any instance type
-    - automagically install and run the NEXT docker modules
-    - perform basic commands to start, stop, terminate, or login to your machines
-    - sync local code changes to your machine
-    - obtain the public URL for your machine
-    - force immediate database backups
-    - restore your database from s3
-
-  This script is pretty simple to use. You can interact with all of it’s functions in the terminal with the following format:
   ```
-  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> <action> <cluster-name>
+  $ export AWS_SECRET_ACCESS_KEY = your_secret_aws_access_key_here
+  $ export AWS_ACCESS_KEY_ID = your_aws_access_key_id_here
+  $ git clone https://github.com/kgjamieson/NEXT.git
+  $ python NEXT/ec2/next_ec2.py --key-pair=<keypair> --identity-file=<key-file> launch <cluster-name>
   ```
-  where:
-    - `<keypair>` is the name of your EC2 key pair
-    - `<key-file>` is the private key file for your key pair
-    - `<action>` is what you want to do (e.g. launch, stop, dockerup, rsync, destroy)
-    - `<cluster-name>` is the name to give to your cluster
 
-4. To simplify future commands, we’ll start by setting our AWS secret access key and access key ID as environment variables using:
+  To replicate the NEXT experiments, export your public DNS, run the examples script, and rsync the code to EC2:
+
+  ```
+  $ export NEXT_FRONTEND_BASE_GLOBAL_HOST=your_public_ec2_DNS_here
+  $ export NEXT_FRONTEND_BASE_GLOBAL_PORT=8001
+  $ python NEXT/examples/run_examples.py
+  $ python NEXT/ec2/next_ec2.py --key-pair=<keypair> --identity-file=<key-file> rsync <cluster-name>
+  ```
+
+  The replica experiment dashboards should now be running on:
+
+  ```
+  http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
+  ```
+  And experiment query pages accessible at:
+
+  ```
+  http://your_public_ec2_DNS:8001/query/<example_name>
+  ```
+
+## Launching NEXT on EC2
+
+1. We’ll begin by setting our AWS secret access key and access key ID as environment variables using:
 
     ```
     $ export AWS_SECRET_ACCESS_KEY = your_secret_aws_access_key_here
     $ export AWS_ACCESS_KEY_ID = your_aws_access_key_id_here
     ```
 
-## Launching NEXT on EC2
+2. Clone the open-source NEXT repository using:
 
-5. Now we are ready to fire up the NEXT system using our launch command. This command will create a new EC2 instance, pull the NEXT repository to that instance, install all of the relevant Docker images, and finally run all Docker containers:
+    ```
+    $ git clone https://github.com/kgjamieson/NEXT.git
+    ```
+  ![Imgur](http://i.imgur.com/DQq4uUs.png)
+
+3. Navigate to our EC2 launch folder with:
+
+    ```
+    $ cd NEXT/ec2
+    ```
+
+5. Now we can fire up the NEXT system using the `<launch>` command. This command will create a new EC2 instance, pull the NEXT repository to that instance, install all of the relevant Docker images, and finally run all Docker containers:
     ```
     $ cd NEXT/ec2
     $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> launch <cluster-name>
@@ -55,6 +68,27 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   --instance-type=c3.8xlarge launch next_test_instance
   ```
   ![Imgur](http://i.imgur.com/HlkMp4R.png)
+
+  The previous command will take a few minutes to run. In addition `<launch>`, next_ec2.py can perform many `<actions>` including:
+    - `<launch>`: launch a new cluster of any instance type
+    - `<docker_up>`: automagically build and run the NEXT docker modules
+    - perform basic EC2 operations like `<start>`, `<stop>`, `<login>`, or terminate using `<destroy>`
+    - `<rsync>`: sync local code changes to your machine
+    - `<get-master>`: obtain the public DNS and URL for your machine
+    - `<backup>`: force immediate database backups
+    - `<restore>`: restore your database from s3
+
+  This script is pretty simple to use. You can interact with all of these functions in the terminal with the following format:
+  ```
+  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> <action> <cluster-name>
+  ```
+  where:
+    - `<keypair>` is the name of your EC2 key pair
+    - `<key-file>` is the private key file for your key pair
+    - `<action>` is what you want to do (e.g. launch, stop, dockerup, rsync, destroy)
+    - `<cluster-name>` is the name to give to your cluster
+
+## Simulating Experiments on NEXT
 
 6. Once your terminal shows a stream of many multi-colored docker appliances, you are now running the NEXT system. Obtain the public-DNS of your new instance and other relevant AWS info, use the following command:
 
@@ -70,8 +104,6 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
   Here you can view lots of information about past and current experiments, including learning curves, response times, query counts, and many other important metrics.
   ![Imgur](http://i.imgur.com/rJiNley.png)
-
-## Simulating Experiments
 
 8. Since you're launching the NEXT system for the first time, you don’t have any experiments yet! To give you a taste of how these run, we have provided a testing script that simulates each type of experiment variety from the NEXT paper. Let’s navigate into that testing directory:
 
