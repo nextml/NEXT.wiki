@@ -142,7 +142,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
 ## Instance teardown and database backups
 
-10. And *wallah!* You have simulated your first active learning experiments on the NEXT system. The rest of this tutorial is optional, but covers key topics including:
+10. You have simulated your first active learning experiments on the NEXT system. The rest of this tutorial is optional, but covers key topics including:
   - stopping and restarting your EC2 machine for later
   - immediate data backups to S3
   - terminating your EC2 machine
@@ -194,7 +194,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   ```
   where `<cluster-name>` is the name of your recently launched instance.
 
-14. And *wallah* once again! Navigate back to our experiment dashboard to see that all of your backed up experiments are available:
+14. Navigate back to our experiment dashboard to see that all of your backed up experiments are available:
   ```
   http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
   ```
