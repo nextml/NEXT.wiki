@@ -2,7 +2,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
 ## Quickstart
 
-  This section aims to launch NEXT and replicate the NEXT experiments in as few commands as possible. For a more detailed introduction, the reader should continue on to the subsequent sections of this tutorial.
+  This section aims to launch NEXT and replicate the NEXT experiments in as few commands as possible. For a more detailed introduction, the reader should continue on to the [next section](https://github.com/kgjamieson/NEXT/wiki/NEXT-EC2-Launch-Tutorial#launching-next-on-ec2) of this tutorial.
 
   Export AWS credentials (i.e. set environmental variables), Git the code (download the latest version of the code), launch a new EC2 instance in the cloud, and run NEXT. Begin by opening up a terminal and executing the following commands:
 
