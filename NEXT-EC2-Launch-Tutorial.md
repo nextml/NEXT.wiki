@@ -19,7 +19,6 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   $ export NEXT_FRONTEND_BASE_GLOBAL_HOST=your_public_ec2_DNS_here
   $ export NEXT_FRONTEND_BASE_GLOBAL_PORT=8001
   $ python NEXT/examples/run_examples.py
-  $ python NEXT/ec2/next_ec2.py --key-pair=<keypair> --identity-file=<key-file> rsync <cluster-name>
   ```
 
   The replica experiment dashboards should now be running on:
@@ -30,7 +29,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   And experiment query pages accessible at:
 
   ```
-  http://your_public_ec2_DNS:8001/query/<example_name>
+  http://your_public_ec2_DNS_here:8000/query/query_page/<app_id>/<exp_uid>/<exp_key>
   ```
 
 ## Launching NEXT on EC2
