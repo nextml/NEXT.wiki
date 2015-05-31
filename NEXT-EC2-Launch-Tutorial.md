@@ -12,7 +12,8 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   $ git clone https://github.com/kgjamieson/NEXT.git
   $ sudo pip install boto
   $ cd NEXT/ec2
-  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> launch <cluster-name>
+  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> \
+    launch <cluster-name>
   ```
 
   To replicate the NEXT experiments, export your public DNS, run the examples script, and rsync the code to EC2:
