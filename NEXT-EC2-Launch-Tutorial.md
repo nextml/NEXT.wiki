@@ -10,15 +10,16 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   $ export AWS_SECRET_ACCESS_KEY = your_secret_aws_access_key_here
   $ export AWS_ACCESS_KEY_ID = your_aws_access_key_id_here
   $ git clone https://github.com/kgjamieson/NEXT.git
-  $ sudo pip install boto #required for next_ec2.py script
-  $ python NEXT/ec2/next_ec2.py --key-pair=<keypair> --identity-file=<key-file> launch <cluster-name>
+  $ sudo pip install boto
+  $ cd NEXT/ec2
+  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> launch <cluster-name>
   ```
 
   To replicate the NEXT experiments, export your public DNS, run the examples script, and rsync the code to EC2:
 
   ```
   $ python NEXT/ec2/next_ec2.py --key-pair=<keypair> --identity-file=<key-file> \
-    get-master <cluster-name> #to obtain public ec2 DNS if not known
+    get-master <cluster-name>
   $ export NEXT_FRONTEND_BASE_GLOBAL_HOST=your_public_ec2_DNS_here
   $ export NEXT_FRONTEND_BASE_GLOBAL_PORT=8001
   $ python NEXT/examples/run_examples.py
