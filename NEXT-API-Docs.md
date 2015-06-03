@@ -1,12 +1,14 @@
-This goal of this document is to define and discuss the key resources and endpoints for the NEXT system API. 
+This goal of this document is to define and discuss the key resources and endpoints for the NEXT system API.
 
-We have generally followed RESTful API development guidelines, so NEXT serves queries using a stateless API that implements the basic HTTP request types (e.g. `GET` and `POST`) for most resources. All data payloads in NEXT  should utilize standard `JSON` encoding. 
+### Some preliminaries
+- We have generally followed [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) API development guidelines, so NEXT serves queries using a stateless API that implements the basic HTTP request types (e.g. `GET` and/or `POST`) for as necessary API resources. 
+- All data payloads in NEXT  should utilize standard `JSON` encoding. 
+- The required `POST` arguments for some resources are *highly* application specific, so users should consult the `learningLibrary` for specific usage details.
 
 ### Experiments
 
-The Experiment resource is used to initialize new experiments, and to obtain all experiment parameters and settings for reference. Once created, experiments are assigned a unique identifier `exp_uid` and an access key `exp_key`. These two data objects are used in most resource endpoints, as they tie together all experiment data within the NEXT system database.  
+The `Experiment` resource is used to initialize new experiments, and to obtain all experiment parameters and settings for reference. Once created, experiments are assigned a unique identifier `exp_uid` and an access key `exp_key`. These two data objects are used in most resource endpoints, as they tie together all experiment data within the NEXT system database.  
 
-Methods:
   - `GET`: Get the all experiment parameters for a given 
 
       endpoint: `http://my_ec2_DNS:8000/experiment/<string:exp_uid>/<string:exp_key>`
@@ -17,18 +19,66 @@ Methods:
 
 ### getQuery
 
+The `getQuery` resource implements a RESTful interface for serving active queries.
+
+  - `POST`: Request an adaptive query
+
+      endpoint: `http://my_ec2_DNS:8000/experiment/getQuery`
+
 ### reportAnswer
+
+The `reportAnswer` resource facilitates the answering or labeling of a query.
+
+  - `POST`: Report the answer to a `getQuery` for processing and `modelUpdate`
+
+      endpoint: `http://my_ec2_DNS:8000/experiment/reportAnswer`
 
 ### Stats
 
+  - `POST`: Request various statistics or plots computed on experiment data
+
+      endpoint: `http://my_ec2_DNS:8000/experiment/stats`
+
 ### Predict
+
+  - `POST`: Request predictions for the given objects of interest
+
+      endpoint: `http://my_ec2_DNS:8000/experiment/predict`
 
 ### Logs
 
+  - `GET`: Request all system and participant data logs for a given experiment
+
+      endpoint: `http://my_ec2_DNS:8000/experiment/<string:exp_uid>/<string:exp_key>/logs`
+
 ### Participants
+
+  - `GET`: Request all system and participant data logs for a given experiment
+
+      endpoint: `http://my_ec2_DNS:8000/experiment/<string:exp_uid>/<string:exp_key>/participants`
 
 ### Targets
 
+In NEXT jargon, `Targets` refer to the particular data objects studied in a given experiment. Targets may be text, images, or a combination of both. Note that the NEXT API does not store image data directly; rather, we relay on external hosting and store live URLs for targets.
+
+  - `GET`: Get the all target URLs and metadata for a given experiment 
+
+      endpoint: `http://my_ec2_DNS:8000/targets/<string:exp_uid>/<string:exp_key>`
+
+  - `POST`: Create a new target mapping
+
+      endpoint: `http://my_ec2_DNS:8000/targets/createtargetmapping`
+
 ### Widgets
 
+`Widgets` are nicely styled code-on-demand elements that can reduce the amount of work needed to run an experiment. Currently implemented Widgets include various dashboard plots and query_page elements.
+
+  - `POST`: request a widget
+
+      endpoint: `http://my_ec2_DNS:8000/widgets/getwidget`
+
 ### WidgetKeys
+
+  - `POST`: request temporary widget access keys
+
+      endpoint: `http://my_ec2_DNS:8000/temp-widget-keys`
