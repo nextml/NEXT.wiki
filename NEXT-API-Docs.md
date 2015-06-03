@@ -11,7 +11,7 @@ The `Experiment` resource is used to initialize new experiments, and to obtain a
 
   - `GET`: Get the all experiment parameters for a given 
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/<string:exp_uid>/<string:exp_key>`
+      endpoint: `http://my_ec2_DNS:8000/experiment/[string:exp_uid]/[string:exp_key]`
 
   - `POST`: Create a new experiment
 
@@ -49,13 +49,13 @@ The `reportAnswer` resource facilitates the answering or labeling of a query.
 
   - `GET`: Request all system and participant data logs for a given experiment
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/<string:exp_uid>/<string:exp_key>/logs`
+      endpoint: `http://my_ec2_DNS:8000/experiment/[string:exp_uid]/[string:exp_key]/logs`
 
 ### Participants
 
   - `GET`: Request all system and participant data logs for a given experiment
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/<string:exp_uid>/<string:exp_key>/participants`
+      endpoint: `http://my_ec2_DNS:8000/experiment/[string:exp_uid]/[string:exp_key]/participants`
 
 ### Targets
 
@@ -63,7 +63,7 @@ In NEXT jargon, `Targets` refer to the particular data objects studied in a give
 
   - `GET`: Get the all target URLs and metadata for a given experiment 
 
-      endpoint: `http://my_ec2_DNS:8000/targets/<string:exp_uid>/<string:exp_key>`
+      endpoint: `http://my_ec2_DNS:8000/targets/[string:exp_uid]/[string:exp_key]`
 
   - `POST`: Create a new target mapping
 
