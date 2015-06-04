@@ -5,8 +5,8 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 1. We’ll begin by setting our AWS secret access key and access key ID as environment variables using:
 
     ```
-    $ export AWS_SECRET_ACCESS_KEY = your_secret_aws_access_key_here
-    $ export AWS_ACCESS_KEY_ID = your_aws_access_key_id_here
+    $ export AWS_SECRET_ACCESS_KEY = [your_secret_aws_access_key_here]
+    $ export AWS_ACCESS_KEY_ID = [your_aws_access_key_id_here]
     ```
 
 2. Clone the open-source NEXT repository using:
@@ -19,48 +19,48 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 3. Navigate to our EC2 launch folder with:
 
     ```
-    $ cd NEXT/ec2
+    $ cd NEXT
+    $ sudo pip install -r local_requirements.txt
     ```
 
-5. Now we can fire up the NEXT system using the `<launch>` command. This command will create a new EC2 instance, pull the NEXT repository to that instance, install all of the relevant Docker images, and finally run all Docker containers:
+5. Now we can fire up the NEXT system using the `launch` command. This command will create a new EC2 instance, pull the NEXT repository to that instance, install all of the relevant Docker images, and finally run all Docker containers:
     ```
-    $ sudo pip install boto
-    $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> launch <cluster-name>
+    $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] launch [cluster-name]
     ```
 
   For example, if you would like to fire up a c3.8xlarge instance type, after filling in your credentials, your launch command will look something like this:
 
   ```
-  $ python next_ec2.py --key-pair=my_aws_key --identity-file=~/Downloads/my_aws_key.pem \
+  $ python next_ec2.py --key-pair=my_aws_key --identity-file=/home/username/Downloads/my_aws_key.pem \
   --instance-type=c3.8xlarge launch next_test_instance
   ```
   ![Imgur](http://i.imgur.com/HlkMp4R.png)
 
-  The previous command will take a few minutes to run. In addition `<launch>`, next_ec2.py can perform many `<actions>` including:
-    - `<launch>`: launch a new cluster of any instance type
-    - `<docker_up>`: automagically build and run the NEXT docker modules
-    - perform basic EC2 operations like `<start>`, `<stop>`, `<login>`, or terminate using `<destroy>`
-    - `<rsync>`: sync local code changes to your machine
-    - `<get-master>`: obtain the public DNS and URL for your machine
-    - `<backup>`: force immediate database backups
-    - `<restore>`: restore your database from s3
+  The previous command will take a few minutes to run. In addition `launch`, next_ec2.py can perform many `[actions]` including:
+    - `launch`: launch a new cluster of any instance type
+    - `docker_up`: automagically build and run the NEXT docker modules
+    - perform basic EC2 operations like `start`, `stop`, `login`, or terminate using `destroy`
+    - `rsync`: sync local code changes to your machine
+    - `get-master`: obtain the public DNS and URL for your machine
+    - `backup`: force immediate database backups
+    - `restore`: restore your database from s3
 
   This script is pretty simple to use. You can interact with all of these functions in the terminal with the following format:
   ```
-  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> <action> <cluster-name>
+  $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] [action] [cluster-name]
   ```
   where:
-    - `<keypair>` is the name of your EC2 key pair
-    - `<key-file>` is the private key file for your key pair
-    - `<action>` is what you want to do (e.g. launch, stop, dockerup, rsync, destroy)
-    - `<cluster-name>` is the name to give to your cluster
+    - `[keypair]` is the name of your EC2 key pair
+    - `[key-file]` is the private key file for your key pair
+    - `[action]` is what you want to do (e.g. launch, stop, dockerup, rsync, destroy)
+    - `[cluster-name]` is the name to give to your cluster
 
 ## Simulating Experiments on NEXT
 
 6. Once your terminal shows a stream of many multi-colored docker appliances, you are now running the NEXT system. Obtain the public-DNS of your new instance and other relevant AWS info, use the following command:
 
     ```
-    $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> get-master <cluster-name>
+    $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] get-master [cluster-name]
     ```
   ![Imgur](http://i.imgur.com/399tEht.png)
 
@@ -75,14 +75,14 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 8. Since you're launching the NEXT system for the first time, you don’t have any experiments yet! To give you a taste of how these run, we have provided a testing script that simulates each type of experiment variety from the NEXT paper. Let’s navigate into that testing directory:
 
     ```
-    $ cd next-discovery/next_frontend_base/next_frontend_base/controllers/tests
+    $ cd next-discovery/next_backend/next/api/tests
     ```
 
   This testing script utilizes the NEXT system RESTful API, so you can run it on your local computer and see your query responses coming into your EC2 instance. This script looks for the public-DNS and port for this API, so we’ll need to set those environment variables locally before we run:
 
   ```
-  $ export NEXT_FRONTEND_BASE_GLOBAL_HOST=your_public_ec2_DNS_here
-  $ export NEXT_FRONTEND_BASE_GLOBAL_PORT=8001
+  $ export NEXT_BACKEND_GLOBAL_HOST=your_public_ec2_DNS_here
+  $ export NEXT_BACKEND_GLOBAL_PORT=8000
   ```
   Finally, you can go ahead and run this script to visualize some results:
 
@@ -115,47 +115,47 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 11. If you desire to stop your EC2 machine so you can bring it back later, you can use the following command in the usual format:
 
   ```
-  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> stop <cluster-name>
+  $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] stop [cluster-name]
   ```
   and to restart that same instance and launch the NEXT system:
   ```
-  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> start <cluster-name>
+  $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] start [cluster-name]
   ```
 12. If you desire instead to terminate your machine, you can save all of the database records for future use by doing a database backup to AWS S3:
 
   ```
-  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> --backup-filename=<backup-filename> backup <cluster-name>
+  $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] --backup-filename=[backup-filename] backup [cluster-name]
   ```
 
   For example, your command should look like the following:
   ```
-  $ python next_ec2.py --key-pair=my_aws_key --identity-file=~/Downloads/my_aws_key.pem \
+  $ python next_ec2.py --key-pair=my_aws_key --identity-file=/home/username/Downloads/my_aws_key.pem \
   --backup-filename=next_tutorial_backup_db backup next_test_instance
   ```
   Once completed, you can safely terminate your EC2 instance using:
   ```
-  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> destroy <cluster-name>
+  $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] destroy [cluster-name]
   ```
 
 13. When it comes time to access the data you backed up, you can fire up a new EC2 instance and launch the NEXT system using, again, the following command:
 
     ```
-    $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> launch <cluster-name>
+    $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] launch [cluster-name]
     ```
   After a few minutes, when the system is back online, you can verify that this is a fresh NEXT installation, navigate to the experiment dashboard and see that it does not reflect our past simulations:
-	```
+  ```
   http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
   ```
   You can restore your database with the contents of your previous backup using:
   ```
-  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> --backup-filename=<backup-filename> restore <cluster-name>
+  $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] --backup-filename=[backup-filename] restore [cluster-name]
   ```
   Using our previous backup example, the command is:
   ```
-  $ python next_ec2.py --key-pair=my_aws_key --identity-file=~/Downloads/my_aws_key.pem \
-  --backup-filename=next_tutorial_backup_db.tar.gz restore <cluster-name>
+  $ python next_ec2.py --key-pair=my_aws_key --identity-file=/home/username/Downloads/my_aws_key.pem \
+  --backup-filename=next_tutorial_backup_db.tar.gz restore [cluster-name]
   ```
-  where `<cluster-name>` is the name of your recently launched instance.
+  where `[cluster-name]` is the name of your recently launched instance.
 
 14. Navigate back to our experiment dashboard to see that all of your backed up experiments are available:
   ```
@@ -166,7 +166,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
 15. Finally, if you are interested in changing the code (and we hope you are), whether that means adding your own algorithm, running a custom experiment, or even helping us build out our testing framework, we want it to be easy to iteratively change code. To accomplish this aim, most of us develop on our local computers using a text editor like EMACS or Sublime Text. After we are happy with our changes and want to test them out on our running NEXT system in EC2, we use the following rsync command:
   ```
-  $ python next_ec2.py --key-pair=<keypair> --identity-file=<key-file> rsync <cluster-name>
+  $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] rsync [cluster-name]
   ```
   This command hot-swaps out the NEXT repository currently in use in /usr/local on EC2 with the one you have been working on locally, and all changes should immediately be reflected in your running NEXT system without a restart.
 
