@@ -1,6 +1,6 @@
 ## Welcome to the NEXT wiki!
 
-NEXT is a system that makes it easy to develop, evaluate, and apply active learning. The purpose of this wiki is to provide tutorials and documentation for NEXT users. 
+NEXT is a system that makes it *easy* to develop, evaluate, and apply active learning. The purpose of this wiki is to provide tutorials and documentation for NEXT users. 
 
 The following guides are currently available: 
 
