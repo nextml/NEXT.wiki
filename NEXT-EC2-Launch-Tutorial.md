@@ -23,6 +23,18 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
     $ sudo pip install -r local_requirements.txt
     ```
 
+4. For persistent data storage, we first need to create a bucket in AWS S3 using `createbucket`:
+   ```
+   $ cd ec2
+   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] createbucket [cluster-name]
+   ```
+   where:
+      - `[keypair]` is the name of your EC2 key pair
+      - `[key-file]` is the private key file for your key pair
+      - `[cluster-name]` is the custom name you create and assign to your cluster
+
+   This will print out another environment variable command `export AWS_BUCKET_NAME=[bucket_uid]`. Copy and paste this command into your terminal. 
+
 5. Now we can fire up the NEXT system using the `launch` command. This command will create a new EC2 instance, pull the NEXT repository to that instance, install all of the relevant Docker images, and finally run all Docker containers:
     ```
     $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] launch [cluster-name]
@@ -49,11 +61,6 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   ```
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] [action] [cluster-name]
   ```
-  where:
-    - `[keypair]` is the name of your EC2 key pair
-    - `[key-file]` is the private key file for your key pair
-    - `[action]` is what you want to do (e.g. launch, stop, dockerup, rsync, destroy)
-    - `[cluster-name]` is the name to give to your cluster
 
 ## Simulating Experiments on NEXT
 
