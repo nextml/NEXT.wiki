@@ -74,6 +74,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
     $ export AWS_SECRET_ACCESS_KEY = [your_secret_aws_access_key_here]
     $ export AWS_ACCESS_KEY_ID = [your_aws_access_key_id_here]
     $ export AWS_BUCKET_NAME=[bucket_uid]
+    $ cd NEXT/ec2/
     $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] get-master [cluster-name]
     ```
   ![Imgur](http://i.imgur.com/399tEht.png)
