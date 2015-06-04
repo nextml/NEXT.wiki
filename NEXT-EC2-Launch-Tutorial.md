@@ -68,9 +68,12 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
 ## Simulating Experiments on NEXT
 
-6. Once your terminal shows a stream of many multi-colored docker appliances, you are now running the NEXT system. Obtain the public-DNS of your new instance and other relevant AWS info, use the following command:
+6. Once your terminal shows a stream of many multi-colored docker appliances, you are now running the NEXT system. Using a *new terminal*, export your AWS credentials then obtain the public-DNS of your new instance and other relevant AWS info, use the following command:
 
     ```
+    $ export AWS_SECRET_ACCESS_KEY = [your_secret_aws_access_key_here]
+    $ export AWS_ACCESS_KEY_ID = [your_aws_access_key_id_here]
+    $ export AWS_BUCKET_NAME=[bucket_uid]
     $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] get-master [cluster-name]
     ```
   ![Imgur](http://i.imgur.com/399tEht.png)
