@@ -53,7 +53,7 @@ $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] createbucke
 ```
 where:
 - `[keypair]` is the name of your EC2 key pair
-- `[key-file]` is the private key file for your key pair
+- `[key-file]` is the private `.pem` key file for your key pair
 - `[cluster-name]` is the custom name you create and assign to your cluster
 
 This will print out another environment variable command `export AWS_BUCKET_NAME=[bucket_uid]`.
