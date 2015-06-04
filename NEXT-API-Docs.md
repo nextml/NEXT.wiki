@@ -11,11 +11,11 @@ The `Experiment` resource is used to initialize new experiments, and to obtain a
 
   - `GET`: Get the all experiment parameters for a given 
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/[string:exp_uid]/[string:exp_key]`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/[string:exp_uid]/[string:exp_key]`
 
   - `POST`: Create a new experiment
 
-      endpoint: `http://my_ec2_DNS:8000/experiment`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment`
 
 ### getQuery
 
@@ -23,7 +23,7 @@ The `getQuery` resource implements a RESTful interface for serving active querie
 
   - `POST`: Request an adaptive query
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/getQuery`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/getQuery`
 
 ### reportAnswer
 
@@ -31,31 +31,31 @@ The `reportAnswer` resource facilitates the answering or labeling of a query.
 
   - `POST`: Report the answer to a `getQuery` for processing and `modelUpdate`
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/reportAnswer`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/reportAnswer`
 
 ### Stats
 
   - `POST`: Request various statistics or plots computed on experiment data
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/stats`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/stats`
 
 ### Predict
 
   - `POST`: Request predictions for the given objects of interest
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/predict`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/predict`
 
 ### Logs
 
   - `GET`: Request all system and participant data logs for a given experiment
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/[string:exp_uid]/[string:exp_key]/logs`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/[string:exp_uid]/[string:exp_key]/logs`
 
 ### Participants
 
   - `GET`: Request all system and participant data logs for a given experiment
 
-      endpoint: `http://my_ec2_DNS:8000/experiment/[string:exp_uid]/[string:exp_key]/participants`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/[string:exp_uid]/[string:exp_key]/participants`
 
 ### Targets
 
@@ -63,11 +63,11 @@ In NEXT jargon, `Targets` refer to the particular data objects studied in a give
 
   - `GET`: Get the all target URLs and metadata for a given experiment 
 
-      endpoint: `http://my_ec2_DNS:8000/targets/[string:exp_uid]/[string:exp_key]`
+      endpoint: `http://my_ec2_DNS:8000/api/targets/[string:exp_uid]/[string:exp_key]`
 
   - `POST`: Create a new target mapping
 
-      endpoint: `http://my_ec2_DNS:8000/targets/createtargetmapping`
+      endpoint: `http://my_ec2_DNS:8000/api/targets/createtargetmapping`
 
 ### Widgets
 
@@ -75,10 +75,10 @@ In NEXT jargon, `Targets` refer to the particular data objects studied in a give
 
   - `POST`: request a widget
 
-      endpoint: `http://my_ec2_DNS:8000/widgets/getwidget`
+      endpoint: `http://my_ec2_DNS:8000/api/widgets/getwidget`
 
 ### WidgetKeys
 
   - `POST`: request temporary widget access keys
 
-      endpoint: `http://my_ec2_DNS:8000/temp-widget-keys`
+      endpoint: `http://my_ec2_DNS:8000/api/temp-widget-keys`
