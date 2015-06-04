@@ -2,28 +2,46 @@ The purpose of this quickstart is to clearly outline the steps involved in creat
 
 ### Create an account
 
-1. Go to `http://aws.amazon.com/` and click Sign Up.
+1. Go to `http://aws.amazon.com/` and click **Sign Up**.
 
 2. Follow the on-screen instructions until you are logged into the AWS console.
 
 ### Create an access key
 
-1. Go to the Security Credentials in the dropdown under your name.
+1. Go to the **Security Credentials** in the dropdown under your name.
 
-2. Click on the Access Keys (Access Key ID and Secret Access Key) tab.
+2. Click on the **Access Keys (Access Key ID and Secret Access Key)** tab.
 
-3. Click the create new access key button. In the corresponding pop-up, click show access keys. Write your Access Key ID and Secret Access Key down or save them to a secure location for later reference.
+3. Click the **create new access key** button. In the corresponding pop-up, click **show access keys**. Write your Access Key ID and Secret Access Key down or save them to a secure location for later reference.
 
 ### Create a key pair
 
 1. Go to the AWS EC2 console. 
 
-2. Click on Security Groups in the left navbar.
+2. Click on **Security Groups** in the left navbar.
 
-3. Click Create Key Pair and download your private `.pem` key file. Then use the following command to set the permissions of your private key file so that only you can read it:
+3. Click **Create Key Pair** and download your private `.pem` key file. Then use the following command to set the permissions of your private key file so that only you can read it:
    ```
    $ chmod 400 [my_private_key_name].pem
    ```
 
 ### Test it out
 
+We now have all of the AWS credentials we need to launch NEXT. To verify that your account is set up, let's create an S3 bucket in AWS. 
+
+If you haven't already, clone the repo and install the local requirements using:
+```
+$ git clone https://github.com/kgjamieson/NEXT.git
+$ cd NEXT
+$ sudo pip install -r local_requirements.txt
+```
+Then set your AWS Access Key ID and Secret Access Key as local environment variables using:
+``` 
+$ export AWS_SECRET_ACCESS_KEY=[your_secret_aws_access_key_here]
+$ export AWS_ACCESS_KEY_ID=[your_aws_access_key_id_here]
+```
+Now we can use the `createbucket` command to create our bucket:
+```
+$ cd ec2
+$ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] createbucket [cluster-name]
+```
