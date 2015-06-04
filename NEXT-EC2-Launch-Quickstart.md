@@ -2,7 +2,7 @@
 
 NEXT is a system that makes it *easy* to develop, evaluate, and apply active learning.
 
-This quickstart contains the necessary steps to launch the NEXT system on EC2, and to replicate and launch the experiments from the [NEXT paper](). 
+This quickstartcontains the necessary steps to launch the NEXT system on EC2, and to replicate and launch the experiments from the [NEXT paper](). 
 
 ### Getting the code
 
@@ -82,7 +82,7 @@ Once initialized, this script will return a link that you can distribute yoursel
 
 `http://your_public_ec2_DNS_here:8000/query/query_page/query_page/[exp_uid]/[exp_key]` 
 
-where `[exp_uid]` and `[exp_key]` are unique identifiers for each of the respective Dueling Bandits Pure Exploration, Active Non-Metric Multidimensional Scaling (MDS), and Tuple Bandits Pure Exploration experiments respectively.
+where `[exp_uid]` and `[exp_key]` are unique identifiers for each of the respective Dueling Bandits Pure Exploration, Active Non-Metric Multidimensional Scaling (MDS), and Tuple Bandits Pure Exploration experiments respectively. See this [wiki page](https://github.com/kgjamieson/NEXT/wiki/Replicating-NEXT-Experiments#some-experiment-information) for a little more information.
 
 Navigate to the `strange_fruit_triplet` query link (the last one that printed out to your terminal) and answer some questions! Doing so will provide the system with data you can view and interact with in the next step.
 
@@ -95,6 +95,8 @@ And obtain all logs for an experiment through our RESTful API, visit:
 - `http://your_public_ec2_DNS:8000/api/experiment/[exp_uid]/[exp_key]/logs`
 
 Where, again, `[exp_uid]` corresponds to the unique Experiment ID shown on the experiment dashboard pages.
+
+If you'd like to backup your database to access your data later, refer to this [wiki](https://github.com/kgjamieson/NEXT/wiki/NEXT-EC2-Launch-Tutorial#instance-teardown-and-database-backups) for detailed steps.
 
 Finally, you can terminate your EC2 instance and shutdown NEXT using:
 ```
