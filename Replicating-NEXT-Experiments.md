@@ -2,7 +2,8 @@
 
 Replicating the NEXT experiments is easy. Once you have NEXT running on an EC2 instance, you can launch the NEXT experiment replicas in one command:
   ```
-  $ python NEXT/examples/run_examples.py
+  $ cd NEXT/examples/
+  $ python run_examples.py
   ```
 You can view these experiments dashboard pages at:
   ```
