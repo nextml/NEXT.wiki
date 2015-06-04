@@ -11,7 +11,7 @@ You can view these experiments dashboard pages at:
 
 And explore the query pages (e.g. user facing data collection pages) here:
   ```
-  http://your_public_ec2_DNS_here:8000/query/query_page/<app_id>/<exp_uid>/<exp_key>
+  http://your_public_ec2_DNS_here:8000/query/query_page/query_page/[exp_uid]/[exp_key]
   ```
 
 ## Some experiment information
