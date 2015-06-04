@@ -1,4 +1,4 @@
-Given AWS credentials, within an hour of downloading our code, you can have a machine running on EC2 exactly replicating our experiments from the [NEXT paper](). The purpose of this guide is to describe the necessary steps to launch an adaptive learning experiment on NEXT, starting from scratch. If you’re new to AWS or EC2, you can begin by following the AWS account set-up guide [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html).
+Given AWS credentials, within an hour of downloading our code, you can have a machine running on EC2 exactly replicating our experiments from the [NEXT paper](). The purpose of this guide is to describe the necessary steps to launch an adaptive learning experiment on NEXT, starting from scratch. If you’re new to AWS or EC2, you can begin by following our AWS account quickstart [here](https://github.com/kgjamieson/NEXT/wiki/AWS-Account-Quickstart) or the more in-depth official AWS account set-up guide [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html).
 
 ## Launching NEXT on EC2
 
@@ -33,7 +33,11 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
       - `[key-file]` is the private key file for your key pair
       - `[cluster-name]` is the custom name you create and assign to your cluster
 
-   This will print out another environment variable command `export AWS_BUCKET_NAME=[bucket_uid]`. Copy and paste this command into your terminal. 
+   This will print out another environment variable command:
+   ```
+   export AWS_BUCKET_NAME=[bucket_uid]
+   ```
+   Copy and paste this command into your terminal. 
 
 5. Now we can fire up the NEXT system using the `launch` command. This command will create a new EC2 instance, pull the NEXT repository to that instance, install all of the relevant Docker images, and finally run all Docker containers:
     ```
@@ -77,6 +81,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   ```
 
   Here you can view lots of information about past and current experiments, including learning curves, response times, query counts, and many other important metrics.
+
   ![Imgur](http://i.imgur.com/rJiNley.png)
 
 8. Since you're launching the NEXT system for the first time, you don’t have any experiments yet! To give you a taste of how these run, we have provided a testing script that simulates each type of experiment variety from the NEXT paper. Let’s navigate into that testing directory:
@@ -179,4 +184,4 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
   ![Imgur](http://i.imgur.com/BK0Y0At.png)
 
-16. This concludes the NEXT EC2 launch tutorial. We would love to hear feedback about your experience, so please contact us on GitHub via the issue tracker with any comments or questions you have! The next NEXT tutorial goes more in depth into the process to run your own experiments, starting from configuring and running a custom experiment, all the way to distributable query page URLs that can be used to adaptively collect data from anyone with the link.
+16. This concludes the NEXT EC2 launch tutorial. We would love to hear feedback about your experience, so please contact us on GitHub via the issue tracker with any comments or questions you have! The next [NEXT tutorial demonstrates how to replicate the experiments](https://github.com/kgjamieson/NEXT/wiki/Replicating-NEXT-Experiments) from the NEXT paper, starting from this point all the way to distributable query page URLs that can be used to adaptively collect data from anyone with the link.
