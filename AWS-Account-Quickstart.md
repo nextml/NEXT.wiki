@@ -6,9 +6,6 @@ The purpose of this quickstart is to clearly outline the steps involved in creat
 
 2. Follow the on-screen instructions until you are logged into the AWS console.
 
-3. For security purposes, create an IAM user in your AWS account. `http://docs.aws.amazon.com/IAM/latest/UserGuide/Using_SettingUpUser.html`
-
-4. Log out of AWS on the root account and log in with the IAM user. The login will be `https://AWS-account-ID.signin.aws.amazon.com/console`
 
 ### Create an access key
 
