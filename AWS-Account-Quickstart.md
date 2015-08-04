@@ -1,10 +1,14 @@
 The purpose of this quickstart is to clearly outline the steps involved in creating an AWS account from scratch, and obtaining the all of the account information and secure access keys necessary for launching NEXT. AWS provides their own getting started guide, so users should refer [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html) for a more in-depth introduction to AWS as desired.
 
-### Create an account
+### Create an account and an IAM user
 
 1. Go to `http://aws.amazon.com/` and click **Sign Up**.
 
 2. Follow the on-screen instructions until you are logged into the AWS console.
+
+3. For security purposes, create an IAM user in your AWS account. `http://docs.aws.amazon.com/IAM/latest/UserGuide/Using_SettingUpUser.html`
+
+4. Log out of AWS on the root account and log in with the IAM user. The login will be `https://_AWS-account-ID_.signin.aws.amazon.com/console`
 
 ### Create an access key
 
