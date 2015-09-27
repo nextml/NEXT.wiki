@@ -1,0 +1,45 @@
+While looking at the below troubleshooting hints, look at the output
+your script gives you, towards the end. The keywords you're looking for
+will probably be in the last couple lines.
+
+### I get errors like `InvalidKeyPair.NotFound` while trying to launch my cluster
+*Solution*: Change your AWS default region to Oregon. The image below
+shows how.
+
+![image](https://github.com/kgjamieson/NEXT-psych/blob/docs/pages/imgs/region.png)
+
+This is documented on GitHub with [NEXT issue
+\#11](https://github.com/kgjamieson/NEXT/issues/11).
+
+The `next_ec2.py` script defines a default region. The AWS EC2 keys are
+only in one region and are not global; this means that `--identity-file`
+and `--key-pair` can't find what they're looking for.
+
+### I get errors with Python's `print` statement
+
+Errors such as `SyntaxError: Missing parentheses in call to 'print'`
+
+*Solution*: Activate a
+[virtualenv](http://virtualenv.readthedocs.org/en/latest/) for Python 2
+(I would go with Python 2.7).
+
+To do that, you can either use `virtualenv` or `conda` (but only if you
+use the [Anaconda](https://store.continuum.io/cshop/anaconda/) Python
+distro.
+
+```shell
+# if using Anaconda. Can be run from anywhere
+create --name py26 python=2.6 anaconda
+
+# setup if using virtual env
+mkdir env      # making the environment folder
+virtualenv env # activating the virtualenv
+
+# virtualenv activation. Must have the path to `activate`
+source env/bin/activate
+
+# get rid of virtualenv (applies to both conda and virtualenv)
+source deactivate
+```
+
+Python 3 is not backwards compatible with Python 2, and our project uses Python 2. If this error happens, it's almost certainly because you're using Python 3 by default.
