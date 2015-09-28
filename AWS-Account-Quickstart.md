@@ -1,5 +1,9 @@
 The purpose of this quickstart is to clearly outline the steps involved in creating an AWS account from scratch, and obtaining the all of the account information and secure access keys necessary for launching NEXT. AWS provides their own getting started guide, so users should refer [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html) for a more in-depth introduction to AWS as desired.
 
+### Major Concepts
+* Key-pair/Identity File - An SSH private key file.
+* Key-pair name - Name of private key file on EC2.
+
 ### Create an account and an IAM user
 
 1. Go to `http://aws.amazon.com/` and click **Sign Up**.
