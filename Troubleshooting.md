@@ -2,7 +2,8 @@ While looking at the below troubleshooting hints, look at the output
 your script gives you, towards the end. The keywords you're looking for
 will probably be in the last couple lines.
 
-># `InvalidKeyPair.NotFound` error while trying to launch my cluster
+>### `InvalidKeyPair.NotFound` error while trying to launch my cluster
+
 *Solution*: Assuming that your key-pair and key-file are indeed correct, the error is most likely cause by a mismatch in region. The AWS EC2 keys are only in one region and are not global and the `next_ec2.py` script uses the default region `us-west-2`. 
 
 There are two solutions
