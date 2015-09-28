@@ -2,8 +2,12 @@ While looking at the below troubleshooting hints, look at the output
 your script gives you, towards the end. The keywords you're looking for
 will probably be in the last couple lines.
 
-### I get errors like `InvalidKeyPair.NotFound` while trying to launch my cluster
-*Solution*: Change your AWS default region to Oregon. The image below
+># `InvalidKeyPair.NotFound` error while trying to launch my cluster
+*Solution*: Assuming that your key-pair and key-file are indeed correct, the error is most likely cause by a mismatch in region. The AWS EC2 keys are only in one region and are not global and the `next_ec2.py` script uses the default region `us-west-2`. 
+
+There are two solutions
+
+1. Change your AWS region to Oregon and create a key pair there. The image below
 shows how.
 
 ![image](https://github.com/kgjamieson/NEXT-psych/blob/docs/pages/imgs/region.png)
@@ -11,9 +15,7 @@ shows how.
 This is documented on GitHub with [NEXT issue
 \#11](https://github.com/kgjamieson/NEXT/issues/11).
 
-The `next_ec2.py` script defines a default region. The AWS EC2 keys are
-only in one region and are not global; this means that `--identity-file`
-and `--key-pair` can't find what they're looking for.
+2. Specify a region using `--region=`. If you do this, you must also specify an AMI. We recommend an Ubuntu backed AMI, you can use the official Ubuntu [guide](http://cloud-images.ubuntu.com/locator/ec2/) to help you choose a volume.
 
 ### I get errors with Python's `print` statement
 
