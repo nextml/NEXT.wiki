@@ -1,4 +1,4 @@
-Given AWS credentials, within an hour of downloading our code, you can have a machine running on EC2 exactly replicating our experiments from the [NEXT paper](). The purpose of this guide is to describe the necessary steps to launch an adaptive learning experiment on NEXT, starting from scratch. If you’re new to AWS or EC2, you can begin by following our AWS account quickstart [here](https://github.com/kgjamieson/NEXT/wiki/AWS-Account-Quickstart) or the more in-depth official AWS account set-up guide [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html).
+Given AWS credentials, within an hour of downloading our code, you can have a machine running on EC2 exactly replicating our experiments from the [NEXT paper](http://www.cs.berkeley.edu/~kjamieson/resources/next.pdf). The purpose of this guide is to describe the necessary steps to launch an adaptive learning experiment on NEXT, starting from scratch. If you’re new to AWS or EC2, you can begin by following our AWS account quickstart [here](https://github.com/nextml/NEXT/wiki/AWS-Account-Quickstart) or the more in-depth official AWS account set-up guide [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html).
 
 ## Launching NEXT on EC2
 
@@ -12,7 +12,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 2. Clone the open-source NEXT repository using:
 
     ```
-    $ git clone https://github.com/kgjamieson/NEXT.git
+    $ git clone https://github.com/nextml/NEXT.git
     ```
   ![Imgur](http://i.imgur.com/DQq4uUs.png)
 
