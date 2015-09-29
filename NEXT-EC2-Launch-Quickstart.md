@@ -2,7 +2,7 @@
 
 NEXT is a system that makes it *easy* to develop, evaluate, and apply active learning.
 
-This quickstart contains the necessary steps to launch the NEXT system on EC2, and to replicate and launch the experiments from the [NEXT paper](). 
+This quickstart contains the necessary steps to launch the NEXT system on EC2, and to replicate and launch the experiments from the [NEXT paper](http://www.cs.berkeley.edu/~kjamieson/resources/next.pdf). 
 
 ### Getting the code
 
