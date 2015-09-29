@@ -2,14 +2,14 @@
 
 NEXT is a system that makes it *easy* to develop, evaluate, and apply active learning.
 
-This quickstartcontains the necessary steps to launch the NEXT system on EC2, and to replicate and launch the experiments from the [NEXT paper](). 
+This quickstart contains the necessary steps to launch the NEXT system on EC2, and to replicate and launch the experiments from the [NEXT paper](). 
 
 ### Getting the code
 
 You can download the latest version of NEXT from github with the following clone command:
 
 ```
-$ git clone https://github.com/kgjamieson/NEXT.git
+$ git clone https://github.com/nextml/NEXT.git
 ```
 
 We are actively working to develop and improve NEXT, but users should be aware of the following caveats: 
@@ -18,7 +18,7 @@ We are actively working to develop and improve NEXT, but users should be aware o
 
 ### Launching NEXT on EC2
 
-First, you must set your Amazon Web Services (AWS) account credentials as enviornment variables. If you don't already have AWS account, you can follow our AWS account quickstart [here](https://github.com/kgjamieson/NEXT/wiki/AWS-Account-Quickstart) or the official AWS account set-up guide [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html) for an in-depth introduction.
+First, you must set your Amazon Web Services (AWS) account credentials as enviornment variables. If you don't already have AWS account, you can follow our AWS account quickstart [here](https://github.com/nextml/NEXT/wiki/AWS-Account-Quickstart) or the official AWS account set-up guide [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html) for an in-depth introduction.
 
 Export your AWS credentials as environment variables using:
 ```
@@ -96,7 +96,7 @@ And obtain all logs for an experiment through our RESTful API, visit:
 
 Where, again, `[exp_uid]` corresponds to the unique Experiment ID shown on the experiment dashboard pages.
 
-If you'd like to backup your database to access your data later, refer to this [wiki](https://github.com/kgjamieson/NEXT/wiki/NEXT-EC2-Launch-Tutorial#instance-teardown-and-database-backups) for detailed steps.
+If you'd like to backup your database to access your data later, refer to this [wiki](https://github.com/nextml/NEXT/wiki/NEXT-EC2-Launch-Tutorial#instance-teardown-and-database-backups) for detailed steps.
 
 Finally, you can terminate your EC2 instance and shutdown NEXT using:
 ```
