@@ -17,7 +17,7 @@ And explore the query pages (e.g. user facing data collection pages) here:
 
 ## Some experiment information
 
-Interested users should refer to the [NEXT]() paper for an in-depth discussion, but some *very* high level information is provided here. 
+Interested users should refer to the [NEXT](http://www.cs.berkeley.edu/~kjamieson/resources/next.pdf) paper for an in-depth discussion, but some *very* high level information is provided here. 
 
 The `run_experiments.py` script initializes 3 experiments from `NEXT/examples/` using the `Experiment` resource from the NEXT API. Once initialized in EC2, the output URLs to the experiment query pages can be crowdsourced on [mechanical turk](https://www.mturk.com/mturk/welcome), or simply shared with colleagues and friends. 
 
