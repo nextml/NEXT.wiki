@@ -11,10 +11,10 @@ There are two solutions
 1. Change your AWS region to Oregon and create a key pair there. The image below
 shows how.
 
-![image](https://github.com/kgjamieson/NEXT-psych/blob/docs/pages/imgs/region.png)
+![image](https://github.com/nextml/NEXT-psych/blob/docs/pages/imgs/region.png)
 
 This is documented on GitHub with [NEXT issue
-\#11](https://github.com/kgjamieson/NEXT/issues/11).
+\#11](https://github.com/nextml/NEXT/issues/11).
 
 2. Specify a region using `--region=`. If you do this, you must also specify an AMI. We recommend an Ubuntu backed AMI, you can use the official Ubuntu [guide](http://cloud-images.ubuntu.com/locator/ec2/) to help you choose a volume.
 
