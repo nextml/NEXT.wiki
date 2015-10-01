@@ -10,3 +10,4 @@ The following guides are currently available:
 - [NEXT API Docs](/nextml/NEXT/wiki/NEXT-API-Docs)
 - [AWS Account Quickstart](/nextml/NEXT/wiki/AWS-Account-Quickstart)
 - [Troubleshooting](/nextml/NEXT/wiki/Troubleshooting)
+- [NEXT cheat sheet](/nextml/NEXT/wiki/NEXT-cheat-sheet)
