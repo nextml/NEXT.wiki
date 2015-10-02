@@ -5,7 +5,7 @@
 [NEXT EC2 Launch Quickstart]:/nextml/NEXT/wiki/AWS-Account-Quickstart
 
 * [Access keys] are required for the script to log in to Amazon's AWS
-    * no IAM user: AWS > Identity and Access Management > Users > Add user
+    * no IAM user: AWS > Identity and Access Management > Users > Add user > Download credentials
     * IAM user: AWS > IAM > Users > select username > User Actions > Manage Access Keys > Create Access Key > Download credentials
 * Keypairs are required to access an EC2 machine
     * Keyfiles: AWS > EC2 > Key Pairs > Create key pair
