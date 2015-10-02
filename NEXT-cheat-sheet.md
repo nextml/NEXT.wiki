@@ -7,8 +7,10 @@
 * [Access keys] are required for the script to log in to Amazon's AWS
     * no IAM user: AWS > Identity and Access Management > Users > Add user
     * IAM user: AWS > IAM > Users > select username > User Actions > Manage Access Keys > Create Access Key > Download credentials
-* Keyfiles: AWS > EC2 > Key Pairs > Create key pair
-* ".pem" is not included for `--key-pair`
+* Keypairs are required to access an EC2 machine
+    * Keyfiles: AWS > EC2 > Key Pairs > Create key pair
+    * ".pem" is not included for `--key-pair`
+    * You have to change permissions on the keyfile. Look at the official Amazon docs, but `chmod 400 /path/to/key.pem` worked for me.
 
 To launch the front end,
 
