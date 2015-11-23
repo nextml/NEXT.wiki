@@ -91,7 +91,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 8. Since you're launching the NEXT system for the first time, you don’t have any experiments yet! To give you a taste of how these run, we have provided a testing script that simulates each type of experiment variety from the NEXT paper. Let’s navigate into that testing directory:
 
     ```
-    $ cd next-discovery/next_backend/next/api/tests
+    $ cd next/api/tests
     ```
 
   This testing script utilizes the NEXT system RESTful API, so you can run it on your local computer and see your query responses coming into your EC2 instance. This script looks for the public-DNS and port for this API, so we’ll need to set those environment variables locally before we run:
