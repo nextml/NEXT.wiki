@@ -38,7 +38,7 @@ The purpose of this quickstart is to clearly outline the steps involved in creat
 
 ### Test it out
 
-We now have all of the AWS credentials we need to launch NEXT. To verify that your account is set up, let's create an S3 bucket in AWS. 
+We now have all of the AWS credentials we need to launch NEXT. But before we launch NEXT we need to create an S3 bucket on AWS, where all experiment backups will be stored. 
 
 If you haven't already, clone the repo and install the local requirements using:
 ```
