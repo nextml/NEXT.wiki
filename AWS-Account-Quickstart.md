@@ -42,7 +42,7 @@ We now have all of the AWS credentials we need to launch NEXT. To verify that yo
 
 If you haven't already, clone the repo and install the local requirements using:
 ```
-$ git clone https://github.com/kgjamieson/NEXT.git
+$ git clone https://github.com/nextml/NEXT.git
 $ cd NEXT
 $ sudo pip install -r local_requirements.txt
 ```
