@@ -197,6 +197,8 @@ class CardinalBanditsPureExplorationPrototype(object):
 
     Expected input:
       (next.resource_client.ResourceClient) resource : resource client, can cell resource.set(key,value), value=resource.get(key) 
+      (list of int) do_not_ask_list : indices in {0,...,n-1} that the algorithm must not return. If there does not exist an index that is not in do_not_ask_list then any index is acceptable (this changes for each participant so they are not asked the same question twice)
+
 
     Expected output (comma separated): 
       (int) target_index : idnex of arm to pull (in 0,n-1)
@@ -233,7 +235,7 @@ class CardinalBanditsPureExplorationPrototype(object):
 
 ### Write the algorithm
 
-Now open `SimpleUCB.py` in an editor and suppose we write this simple variation of UCB. Note that it satisfies the Prototype.py interface. 
+Now open `SimpleUCB.py` in an editor and suppose we write this simple variation of UCB. Note that it satisfies the Prototype.py interface but we will ignore `do_not_ask_list` for simplicity.
 
 ```python
 import numpy
@@ -253,7 +255,7 @@ class SimpleUCB(CardinalBanditsPureExplorationPrototype):
     return True
 
   
-  def getQuery(self,resource):
+  def getQuery(self,resource,do_not_ask_list):
     n = resource.get('n')
 
     key_list = ['R','failure_probability']
@@ -360,7 +362,7 @@ class AlternativeUCB(CardinalBanditsPureExplorationPrototype):
     resource.set('prec',tmp)
     return True
 
-  def getQuery(self,resource):
+  def getQuery(self,resource,do_not_ask_list):
     UCB = resource.get('UCB')
     index = numpy.argmax(UCB)
     return index
