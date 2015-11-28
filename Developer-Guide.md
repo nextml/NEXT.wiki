@@ -136,7 +136,11 @@ When `docker-compose up` is run for the very first time, it builds images of all
 One of the goals of NEXT is to encourage experimentation by making it easy to write and compare active learning algorithms. Let's assume that we have an implemented learning application called `CardinalBanditsPureExploration` but only a `RandomSampling` algorithm, and we would like to add a new algorithm called `SimpleUCB` to NEXT. 
 
 ### Create algorithm script
-Let's begin by creating the folder `SimpleUCB` that contains a file `SimpleUCB.py` and put it in `NEXT/next/apps/CardinalBanditsPureExploration/algs` so that your file structure looks like this (assume that a `RandomSamping` algorithm already exists):
+Create two Python scripts, `__init__.py` and `SimpleUCB.py`, and put these in a new folder named `SimpleUCB` at location `NEXT/next/apps/CardinalBanditsPureExploration/algs`. It is necessary that the script name and the folder name match. Let `__init__.py` be a one line script matching
+```
+from .SimpleUCB.py import *
+```
+We will fill in `SimpleUCB.py` next. Your file structure should now look like this (assume that a `RandomSamping` algorithm already exists):
 
 ```
 NEXT 
@@ -151,6 +155,7 @@ NEXT
     |   |   |   └───RandomSampling
     |   |   |   └───SimpleUCB
     |   |   |   |   |   SimpleUCB.py
+    |   |   |   |   |   __init__.py
     |   |   └───widgets
     |   |   └───dashboard
     |   |   |   CardinalBanditsPureExploration.py
@@ -167,6 +172,7 @@ NEXT
     ├───resource_client
     ├───utils
     │   constants.py
+    │   __init__.py
 ```
 
 ### Implement the Prototype
@@ -191,7 +197,7 @@ class CardinalBanditsPureExplorationPrototype(object):
     """
     return NotImplementedError
 
-  def getQuery(self,resource):
+  def getQuery(self,resource,do_not_ask_list):
     """
     A request to ask which index/arm to pull
 
@@ -235,7 +241,7 @@ class CardinalBanditsPureExplorationPrototype(object):
 
 ### Write the algorithm
 
-Now open `SimpleUCB.py` in an editor and suppose we write this simple variation of UCB. Note that it satisfies the Prototype.py interface but we will ignore `do_not_ask_list` for simplicity.
+Now open `SimpleUCB.py` in an editor and suppose we write this simple variation of UCB. Note that it inherits `Prototype.py` to emphasize the link. However, for the purposes of this tutorial we will ignore `do_not_ask_list` for simplicity.
 
 ```python
 import numpy
@@ -319,7 +325,7 @@ class SimpleUCB(CardinalBanditsPureExplorationPrototype):
         prec[i] = -1
       else:
         mu[i] = float(sumX[i]) / T[i]
-        prec[i] = numpy.sqrt( R*R  / T[i] )
+        prec[i] = numpy.sqrt( R*R  / float(T[i]) )
     
     return mu.tolist(),prec.tolist()
 ```
@@ -358,8 +364,8 @@ class AlternativeUCB(CardinalBanditsPureExplorationPrototype):
       mu.append(-1)
       prec.append(-1)
     resource.set('UCB',UCB)
-    resource.set('mu',tmp)
-    resource.set('prec',tmp)
+    resource.set('mu',mu)
+    resource.set('prec',prec)
     return True
 
   def getQuery(self,resource,do_not_ask_list):
@@ -371,7 +377,7 @@ class AlternativeUCB(CardinalBanditsPureExplorationPrototype):
     resource.increment('total_pulls',1)
     resource.append_list('answer_pairs',(target_index,target_reward))
     daemon_args_dict = {}
-    resource.daemonCompute(daemon_args_dict)    
+    resource.daemonProcess(daemon_args_dict)    
     return True
 
   def daemonProcess(self,resource,daemon_args_dict):
@@ -397,7 +403,7 @@ class AlternativeUCB(CardinalBanditsPureExplorationPrototype):
       else:
         mu[i] = sumX[i] / T[i]
         UCB[i] = mu[i] + 2.*numpy.sqrt( 2.0*R*R*numpy.log( 4*T[i]*T[i]/delta ) / T[i] )
-        prec[i] = numpy.sqrt( R*R  / T[i] )
+        prec[i] = numpy.sqrt( R*R  / float(T[i]) )
     
     resource.set('UCB',UCB.tolist())
     resource.set('mu',mu.tolist())
@@ -410,10 +416,62 @@ class AlternativeUCB(CardinalBanditsPureExplorationPrototype):
     return mu,prec
 ```
 
-These algorithms are implemented very differently but do essentially the same thing. However, one may be much more efficient than the other. Compare them using the test scripts and look at the timing comparisons on the dashboard!
+These algorithms are implemented very differently but do essentially the same thing. However, one may be much more efficient than the other. 
+
+### Testing the algorithms
+Now that the algorithms have been implemented, lets make sure they work as expected and compare their performance. Open up the file `NEXT/next/api/tests/test_api_cardinal_multiprocessing.py` and change the setting of `supported_alg_ids` to reflect
+```
+supported_alg_ids = ['SimpleUCB','AlternativeUCB']
+```
+and you may also note that you can set `num_clients` (the number of simulated, simultaneously operating participants) and the `total_pulls_per_client`. Using the workflow described above, stop the containers (with the option of removing the containers to delete all existing data), rsync up the new code, `docker-compose up` once the new code is uploaded, and point the relevant test script at the NEXT server. If everything is working, then the test script of *Terminal 3* will print lots of output and Docker in *Terminal 1* will print lots of logs. 
+
+In a browser, navigate to `[public_dns_name]:8000/dashboard/experiment_list` and click on the most recent experiment created. This is the dashboard of the test experiment you just started. There are many resources available to you here including any exceptions logged by the system and participant data that can be downloaded and anayzed offline. In addition you have timing information:
+
+![](http://nextml.github.io/NEXT/wiki_assets/NEXT-Developer-guide/alg_timing_1.png)
+
+
+Note how `daemonProcess` times only register for `AlternativeUCB` since `SimpleUCB` does not use any `daemonProcess` functionality. Also note that the enqueued time is not insignificant for `daemonProcess` of `AlternativeUCB`, the way that it has been implemented, everytime `daemonProcess` is called it is pulling *the latest data from the database at that time*. This means that even if a `daemonProcess` job sat in the queue for a while, other jobs were running bfore it computing on the latest data.
+
+
+
+
+### Troubleshooting  
+
+Below are a number of common issues people run into. But in general, when an error occurs and you are trying to track it down, its best to first check the Backend Exceptions endpoint on the dashboard, if possible, then if that fails look at the Docker logs (scroll up in *Terminal 1* or pull the logs through the Docker daemon). But oftentimes errors occur when running the test scripts and the error will be returned to the test script and printed out.
+
+#### When I run the test script I get the error 
+```
+requests.exceptions.ConnectionError: ('Connection aborted.', error(111, 'Connection refused'))
+``` 
+On the machine that is running the test script, did you remember to the enviornment variable pointing the test server at the running NEXT server with the command
+```
+export NEXT_BACKEND_GLOBAL_HOST=[public_dns_name]
+```
+where `[public_dns_name]` can be discovered by running
+```
+$ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] get-master [cluster-name]
+```
+
+#### When I run the test script I get the error
+```
+POST initExp response = {"meta": {"status": "FAIL", "message": "Failed to initialize experiment. Please verify that you have specified the correct application specific parameters.", "code": 400, "backend_error": "Traceback (most recent call last):\n  File \"/next_backend/next/apps/CardinalBanditsPureExploration/CardinalBanditsPureExploration.py\", line 327, in initExp\n    alg = utils.get_app_alg(self.app_id,alg_id)\n  File \"/next_backend/next/utils/utils.py\", line 138, in get_app_alg\n    return alg_class()\nTypeError: 'module' object is not callable\n"}}
+```
+Usually this occurs because something is wrong with the formatting of the script. For instance, `SimpleUCB.py` must be in a folder named `SimpleUCB`, the class name must be `SimpleUCB` that inherits `CardinalBanditsPureExplorationPrototype` and the `__init__.py` file must state `from .SimpleUCB import *`. If any of these are not satisfied then the algorithm will fail to import correctly and produce this error.
+
+#### Some of the plots on the dashboard do not show up for some algorithms
+Usually if this occurs, there will be exceptions that can be read using the endpoint on the dashboard. But if there are no exceptions but some plots are still not showing up, be careful that your algorithm never returns Infinity or NaN. This will prevent plots from rendering.
+
+#### How do I inspect the local variables of an algorithm?
+If your algorithm's output is very unexpected and staring at the code isn't helping, it can be useful to inspect what the internal state of the algorithm is, i.e. what it has saved in the database via the ResourceClient. At any time during the experiment you can navigate your browser to `[public_dns_name]:8000/api/experiment/[exp_uid]/[exp_key]` to see all the database data associated with your experiment, including the algorithms' local variables.
+
+
 
 ## Add a new application
-Coming soon.
+When adding a new application, we highly recommend you start with a copy of an existing application and edit its contents. The reason being that there are many places where logs are recorded that the system assumes will always be there across apps. Thus, in what follows we will start with one application and create another, highlighting the places where we make changes. Because we just finished describing how to add an algorithm to `CardinalBanditsPureExploration` it makes sense to use this as the template for our new application. 
+
+Before you start coding, think carefully about how you want your app to interact with the participant and what kinds of information you want to record and present on the dashboards. In this tutorial we will create a `PoolBasedClassification` app. An experiment 
+
+
 
 ## Modify NEXT's internal systems
 Coming soon.
