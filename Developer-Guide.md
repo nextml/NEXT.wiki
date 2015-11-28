@@ -430,7 +430,11 @@ In a browser, navigate to `[public_dns_name]:8000/dashboard/experiment_list` and
 ![](http://nextml.github.io/NEXT/wiki_assets/NEXT-Developer-guide/alg_timing_1.png)
 
 
-Note how `daemonProcess` times only register for `AlternativeUCB` since `SimpleUCB` does not use any `daemonProcess` functionality. Also note that the enqueued time is not insignificant for `daemonProcess` of `AlternativeUCB`, the way that it has been implemented, everytime `daemonProcess` is called it is pulling *the latest data from the database at that time*. This means that even if a `daemonProcess` job sat in the queue for a while, other jobs were running bfore it computing on the latest data.
+Note how `daemonProcess` times only register for `AlternativeUCB` since `SimpleUCB` does not use any `daemonProcess` functionality. Also note that the enqueued time is not insignificant for `daemonProcess` of `AlternativeUCB`. The way that it has been implemented, everytime `daemonProcess` is called it is pulling *the latest data* from the database at that time. This means that even if a `daemonProcess` job sat in the queue for a while, other identical jobs were run before it and computed on the latest data. Indeed, if you zoom in on the `daemonProcess` plot you can see that the jobs only take about 10 ms to complete:
+
+![](http://nextml.github.io/NEXT/wiki_assets/NEXT-Developer-guide/alg_timing_2.png)
+
+This means that the data or state being using to generate the queries is only stale by about 10 ms. 
 
 
 
