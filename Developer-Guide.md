@@ -1121,12 +1121,14 @@ if __name__ == '__main__':
 ```
 
 This file will test the app accessing it through the API. It will simulate multiple participants answering questions for the system. Following the three terminal work flow described above, run the test script and look at the dashboard. If you encounter any issues, use the troubleshooting tips from above.  
-<!-- 
+
 ### Creating a GUI for participants
 
-Open `NEXT/next/apps/PoolBasedBinaryClassification`
- -->
+In a browser, find the dashboard for this experiment at `[public_dns_name]:8000/dashboard/experiment_list` and open it. On the dashboard you will see `Query page: Open in new tab`. If you open it you will see:
 
+<img src="http://nextml.github.io/NEXT/wiki_assets/NEXT-Developer-guide/query_page.png"  width="500px" >
+
+which will allow you to answer questions. The question being asked is defined as the `context` in `test_api.py` and the data being sent to the rendered HTML (including `no` and `yes` answers) is in `NEXT/next/apps/PoolBasedBinaryClassification/widgets/widget_generator.py`. The actual HTML page is located at `NEXT/next/apps/PoolBasedBinaryClassification/widgets/getQuery_widget.html` which will allow you to customize the look and feel of what the participant sees. To have targets other than integers like those used in the test script (like text, images, or video) it is easiest to use our provided `launch_experiment.py` script located at `NEXT/examples`. Launching one of the examples that includes a zipped folder of images will make clear how to replicate your own custom experiments.
 
 ## Modify NEXT's internal systems
 Coming soon.
