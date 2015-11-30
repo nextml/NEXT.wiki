@@ -1,5 +1,37 @@
 # Developer Guide
 
+## Outline
+  * [What this guide covers](#what-this-guide-covers)
+  * [Suggested work flow for developing on NEXT](#suggested-work-flow-for-developing-on-next)
+    * [Launching NEXT](#launching-next)
+    * [Using docker_login](#using-docker_login)
+    * [Three terminals and a browser](#three-terminals-and-a-browser)
+      * [Executable code changes only](#executable-code-changes-only)
+      * [Installed software changes](#installed-software-changes)
+  * [Adding a new algorithm to an existing application](#adding-a-new-algorithm-to-an-existing-application)
+    * [Create algorithm script](#create-algorithm-script)
+    * [Implement the Prototype](#implement-the-prototype)
+    * [Write the algorithm](#write-the-algorithm)
+    * [ResourceClient](#resourceclient)
+    * [Alternative implementations](#alternative-implementations)
+    * [Testing the algorithms](#testing-the-algorithms)
+    * [Troubleshooting](#troubleshooting)
+      * [When I run the test script I get the error](#when-i-run-the-test-script-i-get-the-error)
+      * [When I run the test script I get the error](#when-i-run-the-test-script-i-get-the-error)
+      * [Some of the plots on the dashboard do not show up for some algorithms](#some-of-the-plots-on-the-dashboard-do-not-show-up-for-some-algorithms)
+      * [How do I inspect the local variables of an algorithm?](#how-do-i-inspect-the-local-variables-of-an-algorithm?)
+  * [Add a new application](#add-a-new-application)
+    * [The file structure of an app](#the-file-structure-of-an-app)
+    * [Defining the prototype](#defining-the-prototype)
+    * [Implement a simple algorithm](#implement-a-simple-algorithm)
+    * [Modifying the main app management file](#modifying-the-main-app-management-file)
+    * [Creating a custom dashboard](#creating-a-custom-dashboard)
+      * [Pull data and create plot](#pull-data-and-create-plot)
+      * [Render the plot in HTML](#render-the-plot-in-html)
+    * [Test script](#test-script)
+    * [Creating a GUI for participants](#creating-a-gui-for-participants)
+  * [Modify NEXT's internal systems](#modify-next's-internal-systems)
+
 ## What this guide covers
 This guide is intended to prepare someone to develop on NEXT. The guide is broken into three big pieces which build on each other:
 - Add a new algorithm for an existing application (e.g. adding 'UncertaintySampling' algorithm to 'BinaryClassification' application)
