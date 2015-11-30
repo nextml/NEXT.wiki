@@ -478,8 +478,13 @@ When adding a new application, we highly recommend you start with a copy of an e
 
 ### The file structure of an app
 
-Begin by making a copy of the `CardinalBanditsPureExploration` folder in NEXT/next/apps, rename the filenames appropriately, and delete the existing algorithms so that your file structure looks like this:
+Begin by making a copy of the `CardinalBanditsPureExploration` folder in NEXT/next/apps, rename the filenames appropriately, and delete the existing algorithms. In addition, open `NEXT/next/PoolBasedBinaryClassification/__init__.py` and set its contents equal to
+```
+from .PoolBasedBinaryClassification import *
+from .Info import *
+```
 
+Your file structure should now look like this:
 
 ```
 NEXT 
@@ -525,7 +530,9 @@ Clearly, every application will have this same file structure so let's take a mo
 - `/dashboard` is where custom dashboards for the specific application live. All applications will share some dashboard components like timing information, but for some applications it makes sense to have custom plots like showing test error or other statistical performance information about the algorithms. 
 - `PoolBasedClassification.py` is the main application file that will control how algorithms are allocated queries, what information is logged, participant interaction is logged, and how information passed to the NEXT API is processed and handed to the algorithms. 
 - `Info.py` provides information about the app that is accessible through the NEXT API that may be used to auto-generate experiment launch forms.
-- `Prototype.py` defines the interface for each algorithm that is implemented for this app. This is usually where one begins writing an ap: by defining the inputs and outputs of the algorithm.
+- `Prototype.py` defines the interface for each algorithm that is implemented for this app. This is usually where one begins writing an app: by defining the inputs and outputs of the algorithm.
+
+
 
 ### Defining the prototype
 
@@ -543,12 +550,13 @@ The algorithm decides which target to show from among a fixed set of targets set
 The objective is to predict the correct label (plus or minus 1) for all targets in the uploaded pool  
 """
 
-class PoolBasedClassificationPrototype(object):
+
+class PoolBasedBinaryClassificationPrototype(object):
   def __init__(self): 
     self.app_id = 'PoolBasedBinaryClassification'
 
   def initExp(self,resource,example_pool,failure_probability):
-    """
+    """ 
     initialize the experiment 
 
     Expected input:
@@ -567,6 +575,7 @@ class PoolBasedClassificationPrototype(object):
 
     Expected input:
       (next.resource_client.ResourceClient) resource : resource client, can cell resource.set(key,value), value=resource.get(key) 
+      (list of int) do_not_ask_list : indices in {0,...,n-1} that the algorithm must not return. If there does not exist an index that is not in do_not_ask_list then any index is acceptable (this changes for each participant so they are not asked the same question twice)
 
     Expected output (comma separated): 
       (int) target_index : index of of example (in 0,n-1) to show to the participant
@@ -598,6 +607,7 @@ class PoolBasedClassificationPrototype(object):
       (list +1/-1) predictions : predicted labels of the example_pool given all labels up to the current time
     """
     return NotImplementedError
+    
 ```  
 
 ### Implement a simple algorithm
@@ -606,7 +616,7 @@ To get off the ground, we will implement the simplest algorithm possible: `Rando
 
 ```python
 import numpy
-from next.apps.RandomSamplingLinearLeastSquares.Prototype import RandomSamplingLinearLeastSquaresPrototype
+from next.apps.PoolBasedBinaryClassification.Prototype import PoolBasedBinaryClassificationPrototype
 
 class RandomSamplingLinearLeastSquares(PoolBasedBinaryClassificationPrototype):
 
@@ -619,8 +629,8 @@ class RandomSamplingLinearLeastSquares(PoolBasedBinaryClassificationPrototype):
     """
     A = numpy.array(example_pool)
     n,d = A.shape
-    mu = numpy.mean(X,axis=0)
-    sigma = numpy.std(X,axis=0)
+    mu = numpy.mean(A,axis=0)
+    sigma = numpy.std(A,axis=0)
     for i in range(n):
       A[i] = (A[i]-mu)/sigma
     X = numpy.concatenate((A, numpy.ones( (n,1) ) ), axis=1)
@@ -631,9 +641,19 @@ class RandomSamplingLinearLeastSquares(PoolBasedBinaryClassificationPrototype):
     resource.set('example_pool',X.tolist())
     resource.set('failure_probability',failure_probability)
 
-  def getQuery(self,resource):
+  def getQuery(self,resource,do_not_ask_list):
     n = resource.get('n')
-    return numpy.random.choice(n)
+    priority_list = numpy.random.permutation(n)
+
+    k = 0
+    while k<len(priority_list) and (priority_list[k] in do_not_ask_list): 
+      k+=1
+    if k==len(priority_list):
+      index = numpy.random.randint(n)
+    else:
+      index = priority_list[k]
+
+    return index
   
   def processAnswer(self,resource,target_index,target_label):
     resource.append_list('answer_pairs',(target_index,target_label))
@@ -652,7 +672,7 @@ class RandomSamplingLinearLeastSquares(PoolBasedBinaryClassificationPrototype):
       y.append(target_label)
     X = numpy.array(X)
     y = numpy.array(y)
-    w = numpy.linalg.lstsq(X,y)[0]  # solves min_w ||X*w - y||_2
+    w = numpy.linalg.lstsq(X,y)[0]
     resource.set('w',w.tolist())
 
   def predict(self,resource):
@@ -670,7 +690,7 @@ Now we will modify `PoolBasedBinaryClassification.py` to make it compatible with
 - Decide on inputs and outputs, if some inputs are necessary (i.e. not optional) then add a try/except (see `initExp` for example). Edit the doc string to reflect the inputs and outputs.
 - Change code to reflect the expected behavior.
 
-Most changes that we will make are straightforward and self-explanatory. Thus, we just show the diff between `CardinalBanditsPureExploration.py` (what we started with) and `PoolBasedBinaryClassification.py` what we ended with. See the diff here: https://www.diffchecker.com/z4sw0g22
+Most changes that we will make are straightforward and self-explanatory. Thus, we just show the diff between `CardinalBanditsPureExploration.py` (what we started with) and `PoolBasedBinaryClassification.py` what we ended with. See the diff here: https://www.diffchecker.com/h0vial9b
 
 ### Creating a custom dashboard
 
@@ -844,10 +864,243 @@ Open `NEXT/next/apps/PoolBasedBinaryClassification/dashboard/PoolBasedBinaryClas
   );
 </script>
 
-{% endblock %}
+{% endblock %} 
+
 ```
 
 In this code, we first extend `basic.html` located at `NEXT/next/dashboard/templates/basic.html` which contains all the standard timing plots. We then use the MPLD3 package to plot the given data that is retrieved by `next_widget.js` located at  `NEXT/next/query_page/static/next_widget.js` which essentially just makes a POST request to the `getStats` method we implemented in `PoolBasedBinaryClassification.py`.  
+
+### Test script
+
+Navigate to `NEXT/next/api/tests` and add a new file called `test_api_binaryclassification_multiprocessing.py` and set its contents equal to
+
+```python
+import numpy
+import numpy.random
+import random
+import json
+import time
+from datetime import datetime
+import requests
+from scipy.linalg import norm
+import time
+from multiprocessing import Pool
+
+
+import os
+HOSTNAME = os.environ.get('NEXT_BACKEND_GLOBAL_HOST', 'localhost')+':'+os.environ.get('NEXT_BACKEND_GLOBAL_PORT', '8000')
+
+def run_all(assert_200):
+
+  num_examples = 1000
+  X = numpy.random.randn(num_examples,3)
+  app_id = 'PoolBasedBinaryClassification'
+  true_means = numpy.tanh(X[:,0])
+  total_pulls_per_client = 100
+
+  num_experiments = 1
+
+  # clients run in simultaneous fashion using multiprocessing library
+  num_clients = 10
+
+  pool = Pool(processes=num_clients)           
+
+
+  # input test parameters
+  delta = 0.05
+  example_pool = X.tolist()
+  test_labels = [ [i,numpy.sign(X[i,0])] for i in range(num_examples) ]
+  supported_alg_ids = ['RandomSamplingLinearLeastSquares']
+
+  alg_list = []
+  for alg_id in supported_alg_ids:
+    alg_item = {}
+    alg_item['alg_id'] = alg_id
+    alg_item['alg_label'] = alg_id
+    alg_item['params'] = {}
+    alg_list.append(alg_item)
+  params = {}
+  params['proportions'] = []
+  for algorithm in alg_list:
+    params['proportions'].append(  { 'alg_label': algorithm['alg_label'] , 'proportion':1./len(alg_list) }  )
+  algorithm_management_settings = {}
+  algorithm_management_settings['mode'] = 'fixed_proportions'
+  algorithm_management_settings['params'] = params
+
+
+
+  #################################################
+  # Test POST Experiment
+  #################################################
+  initExp_args_dict = {}
+  initExp_args_dict['args'] = {}
+  initExp_args_dict['args']['example_pool'] = example_pool
+  initExp_args_dict['args']['failure_probability'] = delta
+  initExp_args_dict['args']['test_labels'] = test_labels
+  initExp_args_dict['args']['participant_to_algorithm_management'] = 'one_to_many' # 'one_to_one'  #optional field
+  initExp_args_dict['args']['algorithm_management_settings'] = algorithm_management_settings #optional field
+  initExp_args_dict['args']['alg_list'] = alg_list #optional field
+  initExp_args_dict['args']['instructions'] = 'You want instructions, here are your test instructions'
+  initExp_args_dict['args']['debrief'] = 'You want a debrief, here is your test debrief'
+  initExp_args_dict['app_id'] = app_id
+  initExp_args_dict['site_id'] = 'replace this with working site id'
+  initExp_args_dict['site_key'] = 'replace this with working site key'
+
+  exp_info = []
+  for ell in range(num_experiments):
+    url = "http://"+HOSTNAME+"/api/experiment"
+    response = requests.post(url, json.dumps(initExp_args_dict), headers={'content-type':'application/json'})
+    print "POST initExp response =",response.text, response.status_code
+    if assert_200: assert response.status_code is 200
+    initExp_response_dict = json.loads(response.text)
+
+    exp_uid = initExp_response_dict['exp_uid']
+    exp_key = initExp_response_dict['exp_key']
+
+    exp_info.append( {'exp_uid':exp_uid,'exp_key':exp_key} )
+
+    #################################################
+    # Test GET Experiment
+    #################################################
+    url = "http://"+HOSTNAME+"/api/experiment/"+exp_uid+"/"+exp_key
+    response = requests.get(url)
+    print "GET experiment response =",response.text, response.status_code
+    if assert_200: assert response.status_code is 200
+    initExp_response_dict = json.loads(response.text)
+
+
+
+  ###################################
+  # Generate participants
+  ###################################
+
+  participants = []
+  pool_args = []
+  for i in range(num_clients):
+    participant_uid = '%030x' % random.randrange(16**30)
+    participants.append(participant_uid)
+
+    experiment = numpy.random.choice(exp_info)
+    exp_uid = experiment['exp_uid']
+    exp_key = experiment['exp_key']
+    pool_args.append( (exp_uid,exp_key,participant_uid,total_pulls_per_client,true_means,assert_200) )
+
+  results = pool.map(simulate_one_client, pool_args)
+
+  for result in results:
+    print result
+
+
+def simulate_one_client( input_args ):
+  exp_uid,exp_key,participant_uid,total_pulls,true_means,assert_200 = input_args
+  avg_response_time = 1.
+
+
+  getQuery_times = []
+  processAnswer_times = []
+  for t in range(total_pulls):
+    
+
+    print t,participant_uid
+    #######################################
+    # test POST getQuery #
+    #######################################
+    getQuery_args_dict = {}
+    getQuery_args_dict['exp_uid'] = exp_uid
+    getQuery_args_dict['exp_key'] = exp_key
+    getQuery_args_dict['args'] = {}
+    # getQuery_args_dict['args']['participant_uid'] = numpy.random.choice(participants)
+    getQuery_args_dict['args']['participant_uid'] = participant_uid
+
+    url = 'http://'+HOSTNAME+'/api/experiment/getQuery'
+    response,dt = timeit(requests.post)(url, json.dumps(getQuery_args_dict),headers={'content-type':'application/json'})
+    print "POST getQuery response = ", response.text, response.status_code
+    if assert_200: assert response.status_code is 200
+    print "POST getQuery duration = ", dt
+    getQuery_times.append(dt)
+    print 
+    
+
+    query_dict = json.loads(response.text)
+    query_uid = query_dict['query_uid']
+    targets = query_dict['target_indices']
+    target_index = targets[0]['index']
+
+    # generate simulated reward #
+    #############################
+    # sleep for a bit to simulate response time
+    ts = time.time()
+
+    time.sleep(  avg_response_time*numpy.random.rand()  )
+    target_reward = 2.*((numpy.random.rand()<( (1.+true_means[target_index])/2. ))-0.5)
+
+    response_time = time.time() - ts
+
+
+    #############################################
+    # test POST processAnswer 
+    #############################################
+    processAnswer_args_dict = {}
+    processAnswer_args_dict["exp_uid"] = exp_uid
+    processAnswer_args_dict["exp_key"] = exp_key
+    processAnswer_args_dict["args"] = {}
+    processAnswer_args_dict["args"]["query_uid"] = query_uid
+    processAnswer_args_dict["args"]["target_winner"] = target_index
+    processAnswer_args_dict["args"]['target_reward'] = target_reward
+    processAnswer_args_dict["args"]['response_time'] = response_time
+
+    url = 'http://'+HOSTNAME+'/api/experiment/processAnswer'
+    print "POST processAnswer args = ", processAnswer_args_dict
+    response,dt = timeit(requests.post)(url, json.dumps(processAnswer_args_dict), headers={'content-type':'application/json'})
+    print "POST processAnswer response", response.text, response.status_code
+    if assert_200: assert response.status_code is 200
+    print "POST processAnswer duration = ", dt
+    processAnswer_times.append(dt)
+    print
+    processAnswer_json_response = eval(response.text)
+
+  processAnswer_times.sort()
+  getQuery_times.sort()
+  return_str = '%s \n\t getQuery\t : %f (5),    %f (50),    %f (95)\n\t processAnswer\t : %f (5),    %f (50),    %f (95)\n' % (participant_uid,getQuery_times[int(.05*total_pulls)],getQuery_times[int(.50*total_pulls)],getQuery_times[int(.95*total_pulls)],processAnswer_times[int(.05*total_pulls)],processAnswer_times[int(.50*total_pulls)],processAnswer_times[int(.95*total_pulls)])
+  return return_str
+
+
+
+def timeit(f):
+  """ 
+  Utility used to time the duration of code execution. This script can be composed with any other script.
+
+  Usage::\n
+    def f(n): 
+      return n**n  
+
+    def g(n): 
+      return n,n**n 
+
+    answer0,dt = timeit(f)(3)
+    answer1,answer2,dt = timeit(g)(3)
+  """
+  def timed(*args, **kw):
+    ts = time.time()
+    result = f(*args, **kw)
+    te = time.time()
+    if type(result)==tuple:
+      return result + ((te-ts),)
+    else:
+      return result,(te-ts)
+  return timed
+
+if __name__ == '__main__':
+  print HOSTNAME
+  run_all(False)
+```
+
+This file will test the app accessing it through the API. It will simulate multiple participants answering questions for the system. Following the three terminal work flow described above, run the test script and look at the dashboard. If you encounter any issues, use the troubleshooting tips from above.  
+<!-- 
+### Creating a GUI for participants
+
+Open `NEXT/next/apps/PoolBasedBinaryClassification`
+ -->
 
 
 ## Modify NEXT's internal systems
