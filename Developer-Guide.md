@@ -191,6 +191,7 @@ NEXT
     |   |   |   |   __init__.py
     |   |   └───widgets
     |   |   └───dashboard
+    |   |   └───tests
     |   |   |   CardinalBanditsPureExploration.py
     |   |   |   Info.py
     |   |   |   Prototype.py
@@ -537,6 +538,9 @@ NEXT
     |   |   |   |   __init__.py
     |   |   |   |   PoolBasedClassification.html
     |   |   |   |   Dashboard.py
+    |   |   └───tests
+    |   |   |   |   __init__.py
+    |   |   |   |   test_api.html
     |   |   |   PoolBasedClassification.py
     |   |   |   Info.py
     |   |   |   Prototype.py
@@ -904,7 +908,7 @@ In this code, we first extend `basic.html` located at `NEXT/next/dashboard/templ
 
 ### Test script
 
-Navigate to `NEXT/next/apps/PoolBasedBinaryClassification/tests` and add a new file called `test_api.py` and set its contents equal to
+Navigate to `NEXT/next/apps/PoolBasedBinaryClassification/tests` and open the file called `test_api.py` and set its contents equal to
 
 ```python
 import numpy
