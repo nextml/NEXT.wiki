@@ -976,8 +976,10 @@ def run_all(assert_200):
   initExp_args_dict['args']['participant_to_algorithm_management'] = 'one_to_many' # 'one_to_one'  #optional field
   initExp_args_dict['args']['algorithm_management_settings'] = algorithm_management_settings #optional field
   initExp_args_dict['args']['alg_list'] = alg_list #optional field
-  initExp_args_dict['args']['instructions'] = 'You want instructions, here are your test instructions'
-  initExp_args_dict['args']['debrief'] = 'You want a debrief, here is your test debrief'
+  initExp_args_dict['args']['instructions'] = 'Please answer the yes or no question to the best of your ability.'
+  initExp_args_dict['args']['debrief'] = 'Thank you for participating'
+  initExp_args_dict['args']['context'] = 'Is the target a positive example?'
+  initExp_args_dict['args']['context_type'] = 'text'
   initExp_args_dict['app_id'] = app_id
   initExp_args_dict['site_id'] = 'replace this with working site id'
   initExp_args_dict['site_key'] = 'replace this with working site key'
