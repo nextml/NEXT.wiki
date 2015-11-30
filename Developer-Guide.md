@@ -125,14 +125,14 @@ $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] get-master 
 
 and record the ``public_dns_name`` which we will denote as `[public_dns_name]`. 
 
-*Terminal 3* Open a local terminal in `NEXT/next/api/tests` and set the environment variable:
+*Terminal 3* Open a local terminal and set the environment variable:
 
 ```
 $ export NEXT_BACKEND_GLOBAL_HOST=[public_dns_name]
 ```
-followed by executing
+and now navigate to `NEXT/next/apps/[app_id]/tests` where `[app_id]` is an app name like `CardinalBanditsPureExploration` and execute
 ```
-$ python test_api_cardinal_multiprocessing.py
+$ python test_api.py
 ```
 which will create a new experiment of app-type `CardinalBanditsPureExploration` with a number of algorithms and start simulating many simultaneous users interacting with the server. While this script is executing, open a web-browser and navigate to `[public_dns_name]:8000/dashboard/experiment_list`. You should see an experiment listed there, click on it to see its dashboard. This dashboard gives all sorts of timing information useful for tuning algorithm performance as well as API end points allowing you to download all participant data or view any exceptions that happened while executing this experiment, a crucial component in debugging your code. Inspecting the Docker logs in *Terminal 1* is also useful for diagnosing bugs.
 
@@ -453,7 +453,7 @@ class AlternativeUCB(CardinalBanditsPureExplorationPrototype):
 These algorithms are implemented very differently but do essentially the same thing. However, one may be much more efficient than the other. 
 
 ### Testing the algorithms
-Now that the algorithms have been implemented, lets make sure they work as expected and compare their performance. Open up the file `NEXT/next/api/tests/test_api_cardinal_multiprocessing.py` and change the setting of `supported_alg_ids` to reflect
+Now that the algorithms have been implemented, lets make sure they work as expected and compare their performance. Open up the file `NEXT/next/apps/CardinalBanditsPureExploration/tests/test_api.py` and change the setting of `supported_alg_ids` to reflect
 ```
 supported_alg_ids = ['SimpleUCB','AlternativeUCB']
 ```
@@ -904,7 +904,7 @@ In this code, we first extend `basic.html` located at `NEXT/next/dashboard/templ
 
 ### Test script
 
-Navigate to `NEXT/next/api/tests` and add a new file called `test_api_binaryclassification_multiprocessing.py` and set its contents equal to
+Navigate to `NEXT/next/apps/PoolBasedBinaryClassification/tests` and add a new file called `test_api.py` and set its contents equal to
 
 ```python
 import numpy
