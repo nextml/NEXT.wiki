@@ -666,3 +666,50 @@ One of the objectives of NEXT was to be simultaneously flexible to different act
 
 #### Legacy database cache support
 As discussed above, NEXT was setup with a distributed environment in mind but we found that a single machine almost always suffices for most applications. In a distributed environment we invisioned a permanant store that required network communication to access and a local cache on each minion worker that would sync with the permanent store on the master. This would improve performance as a local copy of the database was always available in memory (the cache was implemented in Redis). You can see in the above docker-compose file that the database cache is commented out because we found no performance gain when the entire system is on a single machine. This makes sense as our permanent store (MongoDB) has its own in-memory cache thus Redis was just a duplicate. We chose to leave the cache code in so you may see it show up certain places as it is easy to get it up and working again in a distributed environment. 
+
+### Job queue management
+
+We manage job management with [Celery](www.celeryproject.org) and [RabbitMQ](https://www.rabbitmq.com). The celery workers are on the `minionworker` container. Results as well as other temporary queue information is stored in Redis in the `rabbitmqreddis` container. The actual queues are maintained by RabbitMQ in the `rabbitmq` container. The `rabbitmqmonitor` container continuously makes sure workers are active and will automatically start sending work to new workers that subscribe to the queues in RabbitMQ (e.g. perhaps additional slave machines). 
+
+The file structure relevant to job management is given as follows:
+```
+NEXT 
+└───local
+└───examples
+└───ec2
+└───next
+    ├───api
+    ├───apps
+    ├───base_docker_image
+    ├───broker
+    |   └───celery_app
+    |   |   |   celery_broker.py
+    |   |   |   tasks.py
+    |   |   |   __init__.py
+    |   |   broker.py
+    |   |   cluster_monitor.py
+    |   |   next_worker_startup.sh
+    |   |   __init__.py
+    ├───dashboard
+    ├───query_page
+    ├───database
+    ├───database_client
+    ├───logging_client
+    ├───resource_client
+    ├───utils
+    │   constants.py
+    │   __init__.py
+```
+
+#### Asynchronous versus synchronous
+
+`getQuery` and `processAnswer` requests are treated as asynchronous because multiple participants could be interacting with the system and each request does not need to be handled in any particular order, it just needs to be served. Jobs of this kind are initialized by a call to `applyAsync` in `NEXT/next/broker/broker.py`. See an example in `NEXT/next/api/resources/get_query.py` or the last lines of `predict` in `NEXT/next/apps/PoolBasedTripletMDS/PoolBasedTripletMDS.py`.
+
+Other times, one wants to submit jobs to a queue that must be performed in order, one after the other so that one job is started only after the last job is finished. These special kind of queues are managed by a `namespace` keyword (often this will be a unique identifier of a particular implemented algorithm). Jobs of this type are initialized by a call to `applySyncByNamespace` in `NEXT/next/broker/broker.py`. See an example in `NEXT/next/resource_client/ResourceClient.py`. 
+
+#### Celery workers and the database
+The workers receive jobs in `NEXT/next/broker/celery_app/tasks.py`. One notes that a `DatabaseAPI` and a `LoggerAPI` are initialized here and passed into the method evaluated by the worker. This may seem strange so an explanation is necessary. When celery workers are started up, they run this script once meaning the  `DatabaseAPI` and a `LoggerAPI` objects are initialized once and the connections to the database are *maintained*. If a connection was closed and opened every time a request was made there would be significant delays. For similar reasons, the `DatabaseAPI` object also supports job submission which is used in  the last lines of `predict` in `NEXT/next/apps/PoolBasedTripletMDS/PoolBasedTripletMDS.py` and `NEXT/next/resource_client/ResourceClient.py`. 
+
+#### Configuration  
+
+The job management configuration (e.g. for Celery + RabbitMQ + Redis) is spread throughout many files. The number of asynchronous and synchronous workers are set in the `docker-compose.yml` file that are initially set in the `next_ec2.py` script. Some Celery, RabbitMQ, and Redis settings are set in `NEXT/next/constants.py`. Celery worker configurations are set in `NEXT/next/broker/next_worker_startup.sh`.  
