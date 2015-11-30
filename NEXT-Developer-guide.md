@@ -707,9 +707,17 @@ NEXT
 
 Other times, one wants to submit jobs to a queue that must be performed in order, one after the other so that one job is started only after the last job is finished. These special kind of queues are managed by a `namespace` keyword (often this will be a unique identifier of a particular implemented algorithm). Jobs of this type are initialized by a call to `applySyncByNamespace` in `NEXT/next/broker/broker.py`. See an example in `NEXT/next/resource_client/ResourceClient.py`. 
 
+Namespaces are assigned to workers in a round-robbin fashion. Each algorithm is assigned a unique namespace and the first time a `daemonProcess` job is submitted, it is assigned to a worker. So as long as the number of algorithms is no more than the number of synchronous workers, each algorithm has a dedicated worker to process its `daemonProcess` jobs. Otherwise, multiple algorithms might share the same worker and the jobs will be processed in the order in which they are received (i.e. they are not necessarily given equal time). See below on the relevant knobs to tune for workers. 
+
 #### Celery workers and the database
 The workers receive jobs in `NEXT/next/broker/celery_app/tasks.py`. One notes that a `DatabaseAPI` and a `LoggerAPI` are initialized here and passed into the method evaluated by the worker. This may seem strange so an explanation is necessary. When celery workers are started up, they run this script once meaning the  `DatabaseAPI` and a `LoggerAPI` objects are initialized once and the connections to the database are *maintained*. If a connection was closed and opened every time a request was made there would be significant delays. For similar reasons, the `DatabaseAPI` object also supports job submission which is used in  the last lines of `predict` in `NEXT/next/apps/PoolBasedTripletMDS/PoolBasedTripletMDS.py` and `NEXT/next/resource_client/ResourceClient.py`. 
 
 #### Configuration  
 
 The job management configuration (e.g. for Celery + RabbitMQ + Redis) is spread throughout many files. The number of asynchronous and synchronous workers are set in the `docker-compose.yml` file that are initially set in the `next_ec2.py` script. Some Celery, RabbitMQ, and Redis settings are set in `NEXT/next/constants.py`. Celery worker configurations are set in `NEXT/next/broker/next_worker_startup.sh`.  
+
+For different workloads, it is not obvious what the optimal settings are for Celery workers. At of writing this, the configuration for a c3.8xlarge machine with 32 cores is specified with
+- 6 synchronous workers each with concurrency 1, prefetch multiplier 1
+- 2 asynchronous workers each with concurrency 22, prefetch multiplier 4
+
+Note that this amount of concurrency exceeds the number of cores but stress tests do not indicate a slow down suggesting that some workers may be using the CPU while others wait on IO or communication with the queues. This configuration was reached by a very unscientific process of trial and error, your application may enjoy a better configuration. Optimizing the configuration for a given number of cores is an open problem for NEXT.
