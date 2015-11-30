@@ -156,12 +156,14 @@ NEXT
     |   |   |   └───SimpleUCB
     |   |   |   |   |   SimpleUCB.py
     |   |   |   |   |   __init__.py
+    |   |   |   |   __init__.py
     |   |   └───widgets
     |   |   └───dashboard
     |   |   |   CardinalBanditsPureExploration.py
     |   |   |   Info.py
     |   |   |   Prototype.py
-	|   └─── ...
+    |   |   |   __init__.py
+    |   └─── ...
     ├───base_docker_image
     ├───broker
     ├───dashboard
@@ -471,10 +473,381 @@ If your algorithm's output is very unexpected and staring at the code isn't help
 
 
 ## Add a new application
-When adding a new application, we highly recommend you start with a copy of an existing application and edit its contents. The reason being that there are many places where logs are recorded that the system assumes will always be there across apps. Thus, in what follows we will start with one application and create another, highlighting the places where we make changes. Because we just finished describing how to add an algorithm to `CardinalBanditsPureExploration` it makes sense to use this as the template for our new application. 
+When adding a new application, we highly recommend you start with a copy of an existing application and edit its contents. The reason being that there are many places where logs are recorded that the system assumes will always be there across apps. Thus, in what follows we will start with one application and create another, highlighting the places where we make changes. Because we just finished describing how to add an algorithm to `CardinalBanditsPureExploration` it makes sense to use this as the template for our new application: `PoolBasedClassification`. 
 
-Before you start coding, think carefully about how you want your app to interact with the participant and what kinds of information you want to record and present on the dashboards. In this tutorial we will create a `PoolBasedClassification` app. An experiment 
 
+### The file structure of an app
+
+Begin by making a copy of the `CardinalBanditsPureExploration` folder in NEXT/next/apps, rename the filenames appropriately, and delete the existing algorithms so that your file structure looks like this:
+
+
+```
+NEXT 
+└───local
+└───examples
+└───ec2
+└───next
+    ├───api
+    ├───apps
+    |   └───PoolBasedClassification
+    |   |   └───algs
+    |   |   |   |   __init__.py
+    |   |   └───widgets
+    |   |   |   |   __init__.py
+    |   |   |   |   getQuery_widget.html
+    |   |   |   |   widget_generator.py
+    |   |   └───dashboard
+    |   |   |   |   __init__.py
+    |   |   |   |   PoolBasedClassification.html
+    |   |   |   |   Dashboard.py
+    |   |   |   PoolBasedClassification.py
+    |   |   |   Info.py
+    |   |   |   Prototype.py
+    |   |   |   __init__.py
+    |   └─── ...
+    ├───base_docker_image
+    ├───broker
+    ├───dashboard
+    ├───query_page
+    ├───database
+    ├───database_client
+    ├───logging_client
+    ├───resource_client
+    ├───utils
+    │   constants.py
+    │   __init__.py
+```
+
+Clearly, every application will have this same file structure so let's take a moment to discuss what these files do:
+
+- `/algs` contains all the algorithms implemented for this app and each algorithm gets its own folder (see above)
+- `/widgets` is where the GUI display for the participants is created for this application. This folder is optional in the sense that you need not provide a GUI for the participant to answer queries, NEXT could be used merely as an API. Widgets are for convenience only. 
+- `/dashboard` is where custom dashboards for the specific application live. All applications will share some dashboard components like timing information, but for some applications it makes sense to have custom plots like showing test error or other statistical performance information about the algorithms. 
+- `PoolBasedClassification.py` is the main application file that will control how algorithms are allocated queries, what information is logged, participant interaction is logged, and how information passed to the NEXT API is processed and handed to the algorithms. 
+- `Info.py` provides information about the app that is accessible through the NEXT API that may be used to auto-generate experiment launch forms.
+- `Prototype.py` defines the interface for each algorithm that is implemented for this app. This is usually where one begins writing an ap: by defining the inputs and outputs of the algorithm.
+
+### Defining the prototype
+
+`Prototype.py` tells algorithm developers what their algorithms should expect and what they must return for each main function. For this app, we will define the following `prototype.py`:
+
+```python
+"""
+PoolBasedBinaryClassification app of the Online Learning Library for Next.Discovery
+
+PoolBasedBinaryClassificationPrototype
+
+This interface must be implemented by an algorithm that for PoolBasedBinaryClassification. 
+In this task, the user is shown a target and asked to answer a binary question about the target (e.g. 'Is this a cat, yes or no').  
+The algorithm decides which target to show from among a fixed set of targets set at the initialization of the algorithm.
+The objective is to predict the correct label (plus or minus 1) for all targets in the uploaded pool  
+"""
+
+class PoolBasedClassificationPrototype(object):
+  def __init__(self): 
+    self.app_id = 'PoolBasedBinaryClassification'
+
+  def initExp(self,resource,example_pool,failure_probability):
+    """
+    initialize the experiment 
+
+    Expected input:
+      (next.resource_client.ResourceClient) resource : resource client, can cell resource.set(key,value), value=resource.get(key) 
+      (float[n][d]) example_pool : n-by-d Python list of lists of floats describing the n examples from which the algorithm can choose to show the the participant 
+      (float) failure_probability : confidence parameter
+
+    Expected output (comma separated):
+      (boolean) didSucceed : did everything execute correctly
+    """
+    return NotImplementedError
+
+  def getQuery(self,resource):
+    """
+    A request to ask which index/arm to pull
+
+    Expected input:
+      (next.resource_client.ResourceClient) resource : resource client, can cell resource.set(key,value), value=resource.get(key) 
+
+    Expected output (comma separated): 
+      (int) target_index : index of of example (in 0,n-1) to show to the participant
+    """
+    return NotImplementedError
+  
+  def processAnswer(self,resource,target_index,target_label):
+    """
+    reporting back the reward of pulling the arm suggested by getQuery
+
+    Expected input:
+      (next.resource_client.ResourceClient) resource : resource client, can cell resource.set(key,value), value=resource.get(key) 
+      (int) target_index : index of example shown
+      (int) target_reward : provided label of example shown (+1/-1)
+
+    Expected output (comma separated): 
+      (boolean) didSucceed : did everything execute correctly
+    """
+    return NotImplementedError
+
+  def predict(self,resource):
+    """
+    uses current model to return empirical estimates with uncertainties
+
+    Expected input:
+      (next.resource_client.ResourceClient) resource : resource client, can cell resource.set(key,value), value=resource.get(key) 
+
+    Expected output: 
+      (list +1/-1) predictions : predicted labels of the example_pool given all labels up to the current time
+    """
+    return NotImplementedError
+```  
+
+### Implement a simple algorithm
+
+To get off the ground, we will implement the simplest algorithm possible: `RandomSamplingLinearLeastSquares` that randomly samples indices and defines a classifier as solving the least squares objective on the labels. Using the steps described above, implement the following algorithm `RandomSamplingLinearLeastSquares.py`:
+
+```python
+import numpy
+from next.apps.RandomSamplingLinearLeastSquares.Prototype import RandomSamplingLinearLeastSquaresPrototype
+
+class RandomSamplingLinearLeastSquares(PoolBasedBinaryClassificationPrototype):
+
+  def initExp(self,resource,example_pool,failure_probability):
+    """
+    Begin by normalizing examples so that they are zero mean and variance 1. If A is this normalized example example_pool 
+    then let X = [A, ones(n,1)] be the matrix appended with a row of ones. 
+    If labels is an array corresponding to observed labels of indices in another array idx, if we solve 
+    argmin_w ||X[idx,:]*w-Y[idx]||^2 for w then sign(X*w) provides predictions for all the other labels.  
+    """
+    A = numpy.array(example_pool)
+    n,d = A.shape
+    mu = numpy.mean(X,axis=0)
+    sigma = numpy.std(X,axis=0)
+    for i in range(n):
+      A[i] = (A[i]-mu)/sigma
+    X = numpy.concatenate((A, numpy.ones( (n,1) ) ), axis=1)
+    w = numpy.zeros(d+1)
+
+    resource.set('n',n)
+    resource.set('w',w.tolist())
+    resource.set('example_pool',X.tolist())
+    resource.set('failure_probability',failure_probability)
+
+  def getQuery(self,resource):
+    n = resource.get('n')
+    return numpy.random.choice(n)
+  
+  def processAnswer(self,resource,target_index,target_label):
+    resource.append_list('answer_pairs',(target_index,target_label))
+    daemon_args_dict = {}
+    resource.daemonProcess(daemon_args_dict)    
+    return True
+
+  def daemonProcess(self,resource,daemon_args_dict):
+    example_pool = resource.get('example_pool')
+    answer_pairs = resource.get_list('answer_pairs')
+    X = []
+    y = []
+    for answer in answer_pairs:
+      target_index,target_label = answer
+      X.append(example_pool[target_index])
+      y.append(target_label)
+    X = numpy.array(X)
+    y = numpy.array(y)
+    w = numpy.linalg.lstsq(X,y)[0]  # solves min_w ||X*w - y||_2
+    resource.set('w',w.tolist())
+
+  def predict(self,resource):
+    w = resource.get('w')
+    w = numpy.array(w)
+    example_pool = resource.get_list('example_pool')
+    labels = numpy.sign( numpy.dot(example_pool,w) )
+    return labels
+```
+
+### Modifying the main app management file
+
+Now we will modify `PoolBasedBinaryClassification.py` to make it compatible with the algorithm we just implemented that implements `Prototype.py`. Open `PoolBasedBinaryClassification.py` and start by performing a find-and-replace of `CardinalBanditsPureExploration` with `PoolBasedBinaryClassification` (recall we are assuming you began by copying and pasting this app). Now that the easy part is over, we will go through each main function and describe the necessary changes. But there is a pattern:
+- Edit, do not delete. There are many things in this file that you may not fully understand why they exist, but there is probably a good reason. If something is truly puzzling, ask us and we can discuss a modification.
+- Decide on inputs and outputs, if some inputs are necessary (i.e. not optional) then add a try/except (see `initExp` for example). Edit the doc string to reflect the inputs and outputs.
+- Change code to reflect the expected behavior.
+
+Most changes that we will make are straightforward and self-explanatory. Thus, we just show the diff between `CardinalBanditsPureExploration.py` (what we started with) and `PoolBasedBinaryClassification.py` what we ended with. See the diff here: https://www.diffchecker.com/z4sw0g22
+
+### Creating a custom dashboard
+
+We first need to pull the relevant data from the logs and create the plot in Python. We use the MPLD3 plotting library to create a JSON object on the backend that decribes the plot and sends it forward to `PoolBasedBinaryClassification.html` which renders it.
+
+#### Pull data and create plot
+Open `NEXT/next/apps/PoolBasedBinaryClassification/dashboard/Dashboard.py` and replace its contents with the following:
+
+```python
+import json
+import numpy
+from datetime import datetime
+from datetime import timedelta
+from next.utils import utils
+from next.dashboard.AppDashboard import AppDashboard
+
+class PoolBasedBinaryClassificationDashboard(AppDashboard):
+
+    def __init__(self,db,ell):
+        AppDashboard.__init__(self,db,ell)
+
+    def get_app_supported_stats(self):
+        """
+        Returns a list of dictionaries describing the identifier (stat_id) and 
+        necessary params inputs to be used when calling getStats
+
+        Expected output (list of dicts, each with fields):
+            (string) stat_id : the identiifer of the statistic
+            (string) description : docstring of describing outputs
+            (list of string) necessary_params : list where each string describes the type of param input like 'alg_label' or 'task'
+        """
+        stat_list = self.get_supported_stats()
+
+        stat = {}
+        stat['stat_id'] = 'test_error_multiline_plot'
+        stat['description'] = self.most_current_ranking.__doc__
+        stat['necessary_params'] = ['alg_label']
+        stat_list.append(stat)
+        
+        return stat_list
+
+
+    def test_error_multiline_plot(self,app_id,exp_uid):
+        """
+        Description: Returns multiline plot where there is a one-to-one mapping lines to 
+        algorithms and each line indicates the error on the validation set with respect to number of reported answers
+
+        Expected input:
+          None
+
+        Expected output (in dict):
+          mpld3 plot object
+        """
+
+        # get list of algorithms associated with project
+        alg_list,didSucceed,message = self.db.get(app_id+':experiments',exp_uid,'alg_list')
+
+        x_min = numpy.float('inf')
+        x_max = -numpy.float('inf')
+        y_min = numpy.float('inf')
+        y_max = -numpy.float('inf')
+        list_of_alg_dicts = []
+
+        for algorithm in alg_list:
+            alg_id = algorithm['alg_id']
+            alg_uid = algorithm['alg_uid']
+            alg_label = algorithm['alg_label']
+
+            list_of_log_dict,didSucceed,message = self.ell.get_logs_with_filter(app_id+':ALG-EVALUATION',{'alg_uid':alg_uid})
+            list_of_log_dict = sorted(list_of_log_dict, key=lambda item: utils.str2datetime(item['timestamp']) )
+
+            x = []
+            y = []
+            for item in list_of_log_dict:
+                num_reported_answers = item['num_reported_answers']
+                err = item['error']
+                x.append(num_reported_answers)
+                y.append(err)
+
+        
+            alg_dict = {}
+            alg_dict['legend_label'] = alg_label
+            alg_dict['x'] = x
+            alg_dict['y'] = y
+            try:
+                x_min = min(x_min,min(x))
+                x_max = max(x_max,max(x))
+                y_min = min(y_min,min(y))
+                y_max = max(y_max,max(y))
+            except:
+                pass
+
+            list_of_alg_dicts.append(alg_dict)
+
+        return_dict = {}
+        return_dict['data'] = list_of_alg_dicts
+        return_dict['plot_type'] = 'multi_line_plot'
+        return_dict['x_label'] = 'Number of answered triplets'
+        return_dict['x_min'] = x_min
+        return_dict['x_max'] = x_max
+        return_dict['y_label'] = 'Error on hold-out set'
+        return_dict['y_min'] = y_min
+        return_dict['y_max'] = y_max
+
+        # return return_dict
+
+        import matplotlib.pyplot as plt
+        import mpld3
+        fig, ax = plt.subplots(subplot_kw=dict(axisbg='#EEEEEE'))
+        for alg_dict in list_of_alg_dicts:
+            ax.plot(alg_dict['x'],alg_dict['y'],label=alg_dict['legend_label'])
+        ax.set_xlabel('Number of answered triplets')
+        ax.set_ylabel('Error on hold-out set')
+        ax.set_xlim([x_min,x_max])
+        ax.set_ylim([y_min,y_max])
+        ax.grid(color='white', linestyle='solid')
+        ax.set_title('Triplet Test Error', size=14)
+        legend = ax.legend(loc=2,ncol=3,mode="expand")
+        for label in legend.get_texts():
+          label.set_fontsize('small')
+        plot_dict = mpld3.fig_to_dict(fig)
+
+
+        return plot_dict
+```
+Note that it is pulling the data created during `predict` calls. 
+
+#### Render the plot in HTML
+
+Open `NEXT/next/apps/PoolBasedBinaryClassification/dashboard/PoolBasedBinaryClassification.html` and replace its contents with the following:
+
+```
+{% extends "basic.html" %}
+
+{% block custom_dashboard %}
+
+<!--###################### test_error_multiline_plot ###################-->
+<div class="container-fluid" style ='padding-bottom: 1cm'>
+    <div class="col-lg-10 col-lg-offset-1">
+        <h2> Test Error Plot
+            <button type="button" class="btn btn-primary btn-xs"
+                  onclick="popup_alert('The error against a hold out set. That is, each algorithm learns a classifier based on its training data that it has collected and is evaluated based on the evaluation set supplied to the algorithm on initialization.')">?</button>
+        </h2>
+    </div>
+  <div class="col-lg-10 col-lg-offset-1" style='text-align: center'>
+    <div id="test_error_multiline_plot"></div>
+  </div>
+</div>
+<script>
+
+  plot_response = function(data) {
+    data.json['width'] = 800
+    data.json['height'] = 350
+    mpld3.draw_figure("test_error_multiline_plot", data.json);
+  }
+
+
+
+  data = next_widget.getWidget(
+  {
+  'app_id': "{{ app_id }}",
+  'exp_uid': "{{ exp_uid }}",
+  'name': 'getStats',
+  'widget_key': "{{ perm_key }}",
+  'args':{
+  'stat_id' : 'test_error_multiline_plot',
+  'params'  : {'task':''}
+  }
+  },
+  plot_response
+  );
+</script>
+
+{% endblock %}
+```
+
+In this code, we first extend `basic.html` located at `NEXT/next/dashboard/templates/basic.html` which contains all the standard timing plots. We then use the MPLD3 package to plot the given data that is retrieved by `next_widget.js` located at  `NEXT/next/query_page/static/next_widget.js` which essentially just makes a POST request to the `getStats` method we implemented in `PoolBasedBinaryClassification.py`.  
 
 
 ## Modify NEXT's internal systems
