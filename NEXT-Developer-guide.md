@@ -654,7 +654,7 @@ The directory `NEXT/next/database` contains utility files for automatically back
 
 #### Database client
 
-If you want to access the database generally from anywhere in NEXT, you want to use `NEXT/next/database_client/DatabaseAPI.py`. `DatabaseAPI.py` abstracts `PermStore.py` for historical reasons having to do with abstracting the use of a cache versus a permanent store to the application. By default, the cache store is turned off so `DatabaseAPI.py` merely acts as a pass-through to `PermStore.py` (see [Legacy database cache support](#Legacy database cache support)). 
+If you want to access the database generally from anywhere in NEXT, you want to use `NEXT/next/database_client/DatabaseAPI.py`. `DatabaseAPI.py` abstracts `PermStore.py` for historical reasons having to do with abstracting the use of a cache versus a permanent store to the application. By default, the cache store is turned off so `DatabaseAPI.py` merely acts as a pass-through to `PermStore.py` (see [Legacy database cache support](#Legacy-database-cache-support)). 
 
 #### Logging client
 
