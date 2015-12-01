@@ -177,15 +177,3 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   ```
   http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
   ```
-
-## Updating the code and conclusion
-
-15. Finally, if you are interested in changing the code (and we hope you are), whether that means adding your own algorithm, running a custom experiment, or even helping us build out our testing framework, we want it to be easy to iteratively change code. To accomplish this aim, most of us develop on our local computers using a text editor like EMACS or Sublime Text. After we are happy with our changes and want to test them out on our running NEXT system in EC2, we use the following rsync command:
-  ```
-  $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] rsync [cluster-name]
-  ```
-  This command hot-swaps out the NEXT repository currently in use in /usr/local on EC2 with the one you have been working on locally, and all changes should immediately be reflected in your running NEXT system without a restart.
-
-  ![Imgur](http://i.imgur.com/BK0Y0At.png)
-
-16. This concludes the NEXT EC2 launch tutorial. We would love to hear feedback about your experience, so please contact us on GitHub via the issue tracker with any comments or questions you have! The next [NEXT tutorial demonstrates how to replicate the experiments](https://github.com/kgjamieson/NEXT/wiki/Replicating-NEXT-Experiments) from the NEXT paper, starting from this point all the way to distributable query page URLs that can be used to adaptively collect data from anyone with the link.
