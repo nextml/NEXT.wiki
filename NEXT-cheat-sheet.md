@@ -53,19 +53,9 @@ These commands should be run locally in the folder `NEXT/ec2/` because they're b
 
 These commands should be run on the remote machine EC2 instance.
 
-* `docker-compose start` will start the server.
-* `docker-compose stop` will stop the server.
+* `docker-compose up` will start and, if necessary build, the containers.
+* `docker-compose stop` will stop the containers.
 * `docker-compose logs` and `docker-compose logs [tag]` will view all the logs and logs only relevant to `[tag]` respectively.
 * `docker-compose ps` will list docker containers.
 
 
-### Development workflow
-*This is my personal development workflow.*
-
-1. Make local changes.
-2. Run `next_ec2 rsync [cluster-name]` locally to rsync your files up to the EC2 instance.
-3. Play with the changes. The web server should propagate your changes automatically, but if you're running into trouble you can remotely run `docker-compose stop; docker-compose start`.
-4. You can get error messages with `docker-compose logs` or `docker-compose logs [tag]`. This will help you go back to step 1 to make changes.
-
-### Little notes
-* Don't worry about stopping the command `next_ec2 launch [cluster-name]`. It will stop automatically when `docker-compose stop` is run.
