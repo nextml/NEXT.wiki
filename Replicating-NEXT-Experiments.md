@@ -2,6 +2,8 @@
 
 Because NEXT aims to make it easy to reproduce empirical active learning results, we provide a simple command to initialize the experiments performed in [this study](http://www.cs.berkeley.edu/~kjamieson/resources/next.pdf). 
 
+The following assumes you have already successfully launched a NEXT machine on EC2. If you have not done that yet, see the [NEXT EC2 Launch Tutorial](https://github.com/nextml/NEXT/wiki/NEXT-EC2-Launch-Tutorial).
+
 First, in a new terminal, export your AWS credentials and use `get-master` to obtain your public EC2 DNS.
 ```
 $ export AWS_SECRET_ACCESS_KEY=[your_secret_aws_access_key_here]
