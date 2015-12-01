@@ -66,69 +66,20 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] [action] [cluster-name]
   ```
 
-## Simulating Experiments on NEXT
+## Replicating Experiments on NEXT
 
-6. Once your terminal shows a stream of many multi-colored docker appliances, you are now running the NEXT system. Using a *new terminal*, export your AWS credentials then obtain the public-DNS of your new instance and other relevant AWS info, use the following command:
-
-    ```
-    $ export AWS_SECRET_ACCESS_KEY = [your_secret_aws_access_key_here]
-    $ export AWS_ACCESS_KEY_ID = [your_aws_access_key_id_here]
-    $ export AWS_BUCKET_NAME=[bucket_uid]
-    $ cd NEXT/ec2/
-    $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] get-master [cluster-name]
-    ```
-  ![Imgur](http://i.imgur.com/399tEht.png)
-
-7. Using the public-DNS from the previous step, we can now navigate to the NEXT system experiment page:
-  ```
-  http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
-  ```
-
-  Here you can view lots of information about past and current experiments, including learning curves, response times, query counts, and many other important metrics.
-
-  ![Imgur](http://i.imgur.com/rJiNley.png)
-
-8. Since you're launching the NEXT system for the first time, you don’t have any experiments yet! To give you a taste of how these run, we have provided a testing script that simulates each type of experiment variety from the NEXT paper. Let’s navigate into that testing directory:
-
-    ```
-    $ cd next/api/tests
-    ```
-
-  This testing script utilizes the NEXT system RESTful API, so you can run it on your local computer and see your query responses coming into your EC2 instance. This script looks for the public-DNS and port for this API, so we’ll need to set those environment variables locally before we run:
-
-  ```
-  $ export NEXT_BACKEND_GLOBAL_HOST=your_public_ec2_DNS_here
-  $ export NEXT_BACKEND_GLOBAL_PORT=8000
-  ```
-  Finally, you can go ahead and run this script to visualize some results:
-
-  ```
-  $ python run_all_tests.py
-  ```
-
-  ![Imgur](http://i.imgur.com/2tjkLOv.png)
-
-9. You will now see lots of data streaming in your terminal. This script goes through the process of initializing an experiment in NEXT, and then providing that experiment with thousands of queries and responses. We can navigate back to our experiment dashboard to view this:
-  ```
-  http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
-  ```
-
-  ![Imgur](http://i.imgur.com/oTJ01ny.png)
-
-  Click on an Experiment ID to view the experiment graphs and metrics:
-
-  ![Imgur](http://i.imgur.com/PJrt9x2.png)
+The next [NEXT tutorial demonstrates how to replicate the experiments](https://github.com/kgjamieson/NEXT/wiki/Replicating-NEXT-Experiments) from the NEXT paper which will help you get your feet wet in starting experiments. It will be easy to modify experiments for your own purposes. If you wish to add your own algorithms or applications, take a look at our [Developer's guide](https://github.com/kgjamieson/NEXT/wiki/NEXT-Developer-Guide)
 
 ## Instance teardown and database backups
 
-10. You have simulated your first active learning experiments on the NEXT system. The rest of this tutorial is optional, but covers key topics including:
+6. You have simulated your first active learning experiments on the NEXT system. The rest of this tutorial is optional, but covers key topics including:
   - stopping and restarting your EC2 machine for later
   - immediate data backups to S3
   - terminating your EC2 machine
   - database recovery from S3
   - rsyncing local code changes to your EC2 machine.
 
-11. If you desire to stop your EC2 machine so you can bring it back later, you can use the following command in the usual format:
+7. If you desire to stop your EC2 machine so you can bring it back later, you can use the following command in the usual format:
 
   ```
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] stop [cluster-name]
@@ -137,7 +88,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   ```
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] start [cluster-name]
   ```
-12. If you desire instead to terminate your machine, you can save all of the database records for future use by doing a database backup to AWS S3:
+8. If you desire instead to terminate your machine, you can save all of the database records for future use by doing a database backup to AWS S3:
 
   ```
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] --backup-filename=[backup-filename] backup [cluster-name]
@@ -153,7 +104,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] destroy [cluster-name]
   ```
 
-13. When it comes time to access the data you backed up, you can fire up a new EC2 instance and launch the NEXT system using, again, the following command:
+9. When it comes time to access the data you backed up, you can fire up a new EC2 instance and launch the NEXT system using, again, the following command:
 
     ```
     $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] launch [cluster-name]
@@ -173,7 +124,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
   ```
   where `[cluster-name]` is the name of your recently launched instance.
 
-14. Navigate back to our experiment dashboard to see that all of your backed up experiments are available:
+10. Navigate back to our experiment dashboard to see that all of your backed up experiments are available:
   ```
   http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
   ```
