@@ -11,4 +11,4 @@ NEXT is a system that makes it *easy* to develop, evaluate, and apply active lea
 - [NEXT API Docs](/nextml/NEXT/wiki/NEXT-API-Docs)
 
 ##### Guide for implementing new active learning applications and algorithms on NEXT:
-- [NEXT Developer Guide](/nextml/NEXT/wiki/NEXT-Developer-Guide) Add 
+- [NEXT Developer Guide](/nextml/NEXT/wiki/NEXT-Developer-Guide) 
