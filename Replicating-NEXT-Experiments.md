@@ -34,13 +34,10 @@ Navigate to the `strange_fruit_triplet` query link (the last one that printed ou
 
 ### Accessing NEXT experiment results, dashboards, and data visualizations
 
-You can access interactive experiment dashboards and data visualizations at by clicking experiments at:
+You can access interactive experiment dashboards and data visualizations by selecting the experiments at:
 - `http://[your_public_ec2_DNS]:8000/dashboard/experiment_list`
 
-And obtain all logs for an experiment through our RESTful API, visit:
-- `http://[your_public_ec2_DNS]:8000/api/experiment/[exp_uid]/[exp_key]/logs`
-
-Where, again, `[exp_uid]` corresponds to the unique Experiment ID shown on the experiment dashboard pages.
+On the experiment dashboard pages you will have access to many details about the experiment as well as links to the query page of above, experiment data, logs, and downloadable participant data.
 
 ## Some experiment information
 
