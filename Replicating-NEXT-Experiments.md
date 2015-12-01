@@ -4,7 +4,7 @@ Because NEXT aims to make it easy to reproduce empirical active learning results
 
 The following assumes you have already successfully launched a NEXT machine on EC2. If you have not done that yet, see the [NEXT EC2 Launch Tutorial](https://github.com/nextml/NEXT/wiki/NEXT-EC2-Launch-Tutorial).
 
-First, in a new terminal, export your AWS credentials and use `get-master` to obtain your public EC2 DNS.
+First, in a new terminal (just on your local machine or any machine with the NEXT code repository and Python), export your AWS credentials and use `get-master` to obtain your public EC2 DNS.
 ```
 $ export AWS_SECRET_ACCESS_KEY=[your_secret_aws_access_key_here]
 $ export AWS_ACCESS_KEY_ID=[your_aws_access_key_id_here]
