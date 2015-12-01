@@ -1,19 +1,44 @@
-## Single-command research replication
+## Simple active learning experiment replication
 
-Replicating the NEXT experiments is easy. Once you have NEXT running on an EC2 instance, you can launch the NEXT experiment replicas in one command:
-  ```
-  $ cd NEXT/examples/
-  $ python run_examples.py
-  ```
-You can view these experiments dashboard pages at:
-  ```
-  http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
-  ```
+Because NEXT aims to make it easy to reproduce empirical active learning results, we provide a simple command to initialize the experiments performed in [this study](http://www.cs.berkeley.edu/~kjamieson/resources/next.pdf). 
 
-And explore the query pages (e.g. user facing data collection pages) here:
-  ```
-  http://your_public_ec2_DNS_here:8000/query/query_page/query_page/[exp_uid]/[exp_key]
-  ```
+First, in a new terminal, export your AWS credentials and use `get-master` to obtain your public EC2 DNS.
+```
+$ export AWS_SECRET_ACCESS_KEY=[your_secret_aws_access_key_here]
+$ export AWS_ACCESS_KEY_ID=[your_aws_access_key_id_here]
+$ export AWS_BUCKET_NAME=[your_aws_bucket_name_here]
+$ cd NEXT/ec2
+$ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] get-master [cluster-name]
+```
+
+Then export this public EC2 DNS.
+```
+$ export NEXT_BACKEND_GLOBAL_HOST=[your_public_ec2_DNS_here]
+$ export NEXT_BACKEND_GLOBAL_PORT=8000
+```
+
+Now you can execute `./examples/run_examples.py` to initialize and launch the NEXT experiments.
+```
+$ cd ../examples
+$ python run_examples.py
+```
+Once initialized, this script will return a link that you can distribute yourself or post as a HIT on [Mechanical Turk](https://www.mturk.com/mturk/welcome). Visit:
+
+`http://[your_public_ec2_DNS_here]:8000/query/query_page/query_page/[exp_uid]/[exp_key]` 
+
+where `[exp_uid]` and `[exp_key]` are unique identifiers for each of the respective Dueling Bandits Pure Exploration, Active Non-Metric Multidimensional Scaling (MDS), and Tuple Bandits Pure Exploration experiments respectively. See this [wiki page](https://github.com/kgjamieson/NEXT/wiki/Replicating-NEXT-Experiments#some-experiment-information) for a little more information.
+
+Navigate to the `strange_fruit_triplet` query link (the last one that printed out to your terminal) and answer some questions! Doing so will provide the system with data you can view and interact with in the next step.
+
+### Accessing NEXT experiment results, dashboards, and data visualizations
+
+You can access interactive experiment dashboards and data visualizations at by clicking experiments at:
+- `http://[your_public_ec2_DNS]:8000/dashboard/experiment_list`
+
+And obtain all logs for an experiment through our RESTful API, visit:
+- `http://[your_public_ec2_DNS]:8000/api/experiment/[exp_uid]/[exp_key]/logs`
+
+Where, again, `[exp_uid]` corresponds to the unique Experiment ID shown on the experiment dashboard pages.
 
 ## Some experiment information
 
