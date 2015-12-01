@@ -605,6 +605,12 @@ rabbitmqmonitor:
 
 While NEXT was designed to be used in a distributed environment, we found that for the vast majority of use cases one large machine more than suffices (e.g. a c3.8xlarge on EC2 with 32 cores). Thus, while very possible, at the moment it requires a couple extra manual steps to setup a distributed version of NEXT. Essentially, one would have several clones of the `MINION MACHINE` container while all other containers could be on another, single machine. These minion workers are where actual computation is done to compute new queries and perform model updates. The Docker ecosystem provides tools to automate this process, but it is not too bad to launch separate machines manually (assuming they don't go down!) and set them up appropriately. The easiest way to do this is to make a master and minion docker-compose file and rsync accordingly. 
 
+### API
+
+For our API we use [Flask](flask.pocoo.org) with the [Blueprints](http://flask.pocoo.org/docs/0.10/blueprints/) extension served by [gunicorn](http://gunicorn.org/). The top of the API hierarchy is `NEXT/next/api/api.py` which will route requests to `NEXT/next/api/resources`, `NEXT/next/dashboard/` (the experiment dashboards), and `NEXT/next/query_page` (the optional GUI page participants can use to answer queries). The files `resource_manager.py` and `api_util.py` are merely helper functions for the API scripts.  
+
+We did not put our gunicorn workers behind [NGINX](https://www.nginx.com/) as is sometimes recommended because we saw no performance difference and the simplicity of our system did not warrant complex routing. However, it is very easy to add NGINX as an additional Docker container and configure it appropriately for your specific application.
+
 ### Database
 
 NEXT uses MongoDB as its primary data store which stores application data and logs. The schema for the document structure for most of the apps is documented in this [spreadsheet](https://docs.google.com/spreadsheets/d/1a6BUiH8Cf6K2PrWft6UECskCE7A3ZSPinzQzBepPtdE/edit?usp=sharing). We are aware that people have very strong opinions on databases, so to the best of our ability we abstracted away the specific database API to a general API defined in `NEXT/next/database_client/PermStore/PermStore.py`. Thus, if one wants to switch out MongoDB for some other database, they merely need to implement and replace the functions of `PermStore.py` and replace the `mongodb` Docker container. 
