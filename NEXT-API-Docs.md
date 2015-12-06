@@ -4,6 +4,7 @@ This goal of this document is to define and discuss the key resources and endpoi
 - We have generally followed [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) API development guidelines, so NEXT serves queries using a stateless API that implements the basic HTTP request types (e.g. `GET` and/or `POST`) for as necessary API resources. 
 - All data payloads in NEXT  should utilize standard `JSON` encoding. 
 - The required `POST` arguments for some resources are *highly* application specific, so users should consult the `learningLibrary` for specific usage details.
+- The API blueprint is laid out in [api_blueprint.py](https://github.com/nextml/NEXT/blob/master/next/api/api_blueprint.py).
 
 ### Experiments
 
@@ -23,15 +24,19 @@ The `getQuery` resource implements a RESTful interface for serving active querie
 
   - `POST`: Request an adaptive query
 
-      endpoint: `http://my_ec2_DNS:8000/api/experiment/getQuery`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/getQuery`, `http://my_ec2_DNS:8000/api/experiment/[string:exp_uid]/[string:exp_key]/getQuery`
 
-### reportAnswer
+### processAnswer
 
-The `reportAnswer` resource facilitates the answering or labeling of a query.
+The `processAnswer` resource facilitates the answering or labeling of a query.
 
   - `POST`: Report the answer to a `getQuery` for processing and `modelUpdate`
 
       endpoint: `http://my_ec2_DNS:8000/api/experiment/reportAnswer`
+
+### About
+
+endpoint: `http://my_ec2_DNS:8000/api/about`
 
 ### Stats
 
