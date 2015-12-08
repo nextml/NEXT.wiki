@@ -24,7 +24,7 @@ The `getQuery` resource implements a RESTful interface for serving active querie
 
   - `POST`: Request an adaptive query
 
-      endpoint: `http://my_ec2_DNS:8000/api/experiment/getQuery`, `http://my_ec2_DNS:8000/api/experiment/[string:exp_uid]/[string:exp_key]/getQuery`
+      endpoint:  `http://my_ec2_DNS:8000/api/experiment/getQuery`
 
 ### processAnswer
 
@@ -32,7 +32,7 @@ The `processAnswer` resource facilitates the answering or labeling of a query.
 
   - `POST`: Report the answer to a `getQuery` for processing and `modelUpdate`
 
-      endpoint: `http://my_ec2_DNS:8000/api/experiment/reportAnswer`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/processAnswer`
 
 ### About
 
@@ -52,15 +52,15 @@ endpoint: `http://my_ec2_DNS:8000/api/about`
 
 ### Logs
 
-  - `GET`: Request all system and participant data logs for a given experiment
+  - `GET`: Request all system and participant data logs for a given experiment. Accepts an additional query string key, 'zip'. If true, a zip file of the data is returned.
 
       endpoint: `http://my_ec2_DNS:8000/api/experiment/[string:exp_uid]/[string:exp_key]/logs`
 
 ### Participants
 
-  - `GET`: Request all system and participant data logs for a given experiment
+  - `GET`: Request all system and participant data logs for a given experiment. Accepts an additional query string key, 'zip'. If true, a zip file of the data is returned.
 
-      endpoint: `http://my_ec2_DNS:8000/api/experiment/[string:exp_uid]/[string:exp_key]/participants`
+      endpoint: `http://my_ec2_DNS:8000/api/experiment/[string:exp_uid]/[string:exp_key]/participants?zip=True`
 
 ### Targets
 
@@ -82,8 +82,8 @@ In NEXT jargon, `Targets` refer to the particular data objects studied in a give
 
       endpoint: `http://my_ec2_DNS:8000/api/widgets/getwidget`
 
-### WidgetKeys
+//### WidgetKeys
 
-  - `POST`: request temporary widget access keys
+//  - `POST`: request temporary widget access keys
 
-      endpoint: `http://my_ec2_DNS:8000/api/temp-widget-keys`
+//     endpoint: `http://my_ec2_DNS:8000/api/temp-widget-keys`
