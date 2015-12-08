@@ -34,21 +34,22 @@ The `processAnswer` resource facilitates the answering or labeling of a query.
 
       endpoint: `http://my_ec2_DNS:8000/api/experiment/processAnswer`
 
-### About
 
-endpoint: `http://my_ec2_DNS:8000/api/about`
-
-### Stats
+### stats
 
   - `POST`: Request various statistics or plots computed on experiment data
 
       endpoint: `http://my_ec2_DNS:8000/api/experiment/stats`
 
-### Predict
+### predict
 
   - `POST`: Request predictions for the given objects of interest
 
       endpoint: `http://my_ec2_DNS:8000/api/experiment/predict`
+
+### About
+
+endpoint: `http://my_ec2_DNS:8000/api/about`
 
 ### Logs
 
