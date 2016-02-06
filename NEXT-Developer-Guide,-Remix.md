@@ -38,6 +38,7 @@ An application consists of many pieces:
 * The main application code, whose jobs are:
   * To take inputs precisely as described in the configuration file and pass them on to the functions in the algorithms
   * To aggregate statistics on algorithm behaviour
+* A **target manager**: Which is a piece of code to manage the objects you are asking the 
 
 Optionally, an application may also include: 
 
@@ -60,7 +61,12 @@ NEXT itself consists of several major components:
 
 ### Application Structure
 
-A NEXT application is We will walk through the construction of a new app called FooApp.  This is an applica
+A NEXT application consists of 
 
-An application consists of two major pieces: 
+### Configuration File
 
+### Application Code
+
+### Target Manager
+
+### 
