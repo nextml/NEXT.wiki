@@ -33,19 +33,12 @@ We will start from the bottom up with algorithms.
 
 An "algorithm" in NEXT is the code that implements an active learning algorithm, i.e. an algorithm that asks questions to users in order to learn about something, and that can intelligently decide what question to ask next in order to get the most information.  To this end, an algorithm must support four basic operations: 
 
-* Receive the initial parameters with which to run an experiment (e.g. what are the objects it should ask about)
-* Get the next question to ask
-* Receive an answer to a question
-* Provide its guess for the answer using the information it has received thus far
+* `initExp`: Receive the initial parameters with which to run an experiment (e.g. what are the objects it should ask about)
+* `getQuery`: Get the next question to ask
+* `processAnswer`: Receive an answer to a question
+* `getModel`: Provide its guess for the answer using the information it has received thus far
 
-These are implemented in four functions that any algorithm in NEXT must have: 
-
-* initExp: The function by which 
-* getQuery: The function that returns the next question to ask.
-* processAnswer: The function by which the user's answer is provided to the algorithm.
-* getModel: The function that returns the current model (i.e. the guess as to the answer)
-
-We will cover how to implement these functions in a later section, but broadly you can 
+We will cover how to implement these functions in a later section, but broadly speaking, their inputs and outputs are mostly unconstrained.
 
 ### Applications
 
@@ -61,14 +54,16 @@ An application consists of many pieces:
 
 Optionally, an application may also include: 
 
-* *Widgets*: Interactive web pages to allow users to answer queries
-* *Dashboards*: Web pages to display graphs of the timing information and generated models
-
-### Algorithms
-
+* **Widgets**: Interactive web pages to allow users to answer queries
+* **Dashboards**: Web pages to display graphs of the timing information and generated models
 
 ### Internals
 
+NEXT itself consists of several major components: 
+
+* A REST API: NEXT runs a server that has the ability to take HTTP requests such as `your.next.server.com/<experiment_id>/getQuery` and return the response from the appropriate algorithm in JSON format.
+* A database: NEXT runs a database in which information about queries may be stored.  For example, your application will send a query in response to a getQuery call.  When it later gets a corresponding processAnswer call, it needs to have stored the queries it sent out so that it can match up the answer with the query and update itself accordingly.
+* A **butler**: To aid in accessing the database, all application and algorithm code has access to a "butler" object, which provides easy access to all data stored in the database, as well as the ability to start up secondary jobs in the background.
 
 ## Running NEXT in dev mode on EC2
 ## Adding a new algorithm to an existing application
