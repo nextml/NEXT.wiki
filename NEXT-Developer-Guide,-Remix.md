@@ -69,4 +69,6 @@ A NEXT application consists of
 
 ### Target Manager
 
-### 
+### Widgets
+
+### Dashboard
