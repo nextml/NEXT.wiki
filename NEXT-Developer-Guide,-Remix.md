@@ -2,6 +2,7 @@ TODO:
 
 * Document the [butler](Butler)
 * Include data-flow diagrams
+* do_not_ask_list
 
 # Overview
 
@@ -93,6 +94,32 @@ Then, to store this information, we can use the [butler](Butler):
     butler.algorithms.set('failure_probability',failure_probability)
     butler.algorithms.set('R',R)
 ```
+
+### `getQuery`
+
+Again, the first input to our `getQuery` function will be the butler. But that is it! In an active learning system, the query that is served should be completely determined by the settings of the experiment and the model state at a given point. Don't worry, you will have a chance to manipulate the output of the `getQuery` call before sending the query to the user at the App level.
+
+Here is an example of an implementation of `getQuery` in our case:
+
+```
+def getQuery(self,butler):
+    n = butler.get('n')
+    index = numpy.random.randint(n)
+    return index
+```
+That's it!
+
+### `processAnswer`
+```
+def getQuery(self,butler):
+    n = butler.get('n')
+    index = numpy.random.randint(n)
+    return index
+```
+
+
+
+### `getModel`
 
 
 
