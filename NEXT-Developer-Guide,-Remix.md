@@ -33,8 +33,8 @@ An "application" refers to any particular experimental setup, such as "show the 
 
 An application consists of many pieces: 
 
-* One or more algorithms (as above)
-* A configuration file describing the required inputs to the four functions 
+* One or more **algorithms** (as above)
+* A **yaml configuration file** describing the required inputs to the four functions 
 * The main application code, whose jobs are:
   * To take inputs precisely as described in the configuration file and pass them on to the functions in the algorithms
   * To aggregate statistics on algorithm behaviour
@@ -49,8 +49,8 @@ Optionally, an application may also include:
 
 NEXT itself consists of several major components: 
 
-* A REST API: NEXT runs a server that has the ability to take HTTP requests such as `your.next.server.com/<experiment_id>/getQuery` and return the response from the appropriate algorithm in JSON format.
-* A database: NEXT runs a database in which information about queries may be stored.  For example, your application will send a query in response to a getQuery call.  When it later gets a corresponding processAnswer call, it needs to have stored the queries it sent out so that it can match up the answer with the query and update itself accordingly.
+* A **REST API**: NEXT runs a server that has the ability to take HTTP requests such as `your.next.server.com/<experiment_id>/getQuery` and return the response from the appropriate algorithm in JSON format.
+* A **database**: NEXT runs a database in which information about queries may be stored.  For example, your application will send a query in response to a getQuery call.  When it later gets a corresponding processAnswer call, it needs to have stored the queries it sent out so that it can match up the answer with the query and update itself accordingly.
 * A **butler**: To aid in accessing the database, all application and algorithm code has access to a "butler" object, which provides easy access to all data stored in the database, as well as the ability to start up secondary jobs in the background.
 
 ## How to add a new algorithm to an existing application
