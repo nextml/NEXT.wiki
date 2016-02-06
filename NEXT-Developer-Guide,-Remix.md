@@ -87,20 +87,20 @@ The data that comes in is the number of targets, the failure probability, and th
   def initExp(self,butler,n,R,failure_probability):
 ```
 
-Then, to store this information, we can use the [butler](Butler):
+Then, to store this information, we can use the [butler](Butler). When developing an algorithm you can use the methods of `butler.algorithms` (link).
 
 ```
     butler.algorithms.set('n',n)
     butler.algorithms.set('failure_probability',failure_probability)
     butler.algorithms.set('R',R)
-    butler.set('n',n)
-    butler.set('failure_probability',failure_probability)
-    butler.set('R',R)
-    butler.increment('total_pulls',0)
+    butler.algorithms.set('n',n)
+    butler.algorithms.set('failure_probability',failure_probability)
+    butler.algorithms.set('R',R)
+    butler.algorithms.increment('total_pulls',0)
     for i in range(n):
-      butler.increment('Xsum_'+str(i),0.)
-      butler.increment('X2sum_'+str(i),0.)
-      butler.increment('T_'+str(i),0)
+      butler.algorithms.increment('Xsum_'+str(i),0.)
+      butler.algorithms.increment('X2sum_'+str(i),0.)
+      butler.algorithms.increment('T_'+str(i),0)
     return True
 ```
 
