@@ -93,8 +93,18 @@ Then, to store this information, we can use the [butler](Butler):
     butler.algorithms.set('n',n)
     butler.algorithms.set('failure_probability',failure_probability)
     butler.algorithms.set('R',R)
+    butler.set('n',n)
+    butler.set('failure_probability',failure_probability)
+    butler.set('R',R)
+    butler.increment('total_pulls',0)
+    for i in range(n):
+      butler.increment('Xsum_'+str(i),0.)
+      butler.increment('X2sum_'+str(i),0.)
+      butler.increment('T_'+str(i),0)
+    return True
 ```
 
+In this case, `Xsum_i` and `X2sum_i` will represent the mean and standard deviations of the rewards of the `i`th arm.
 ### `getQuery`
 
 Again, the first input to our `getQuery` function will be the butler. But that is it! In an active learning system, the query that is served should be completely determined by the settings of the experiment and the model state at a given point. Don't worry, you will have a chance to manipulate the output of the `getQuery` call before sending the query to the user at the App level.
