@@ -55,7 +55,7 @@ NEXT itself consists of several major components:
 
 ## How to add a new algorithm to an existing application
 
-
+An algorithm is a python file consisting of the four functions mentioned [above](#algorithms).  A standard 
 
 ## How to add a new application to NEXT
 
