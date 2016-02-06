@@ -27,10 +27,29 @@ NEXT consists of three main layers of code:
 * Applications
 * Algorithms
 
-We will start with applications, since the internals and the algorithms exist solely to support the applications.
+We will start from the bottom up with algorithms.
+
+### Algorithms
+
+An "algorithm" in NEXT is the code that implements an active learning algorithm, i.e. an algorithm that asks questions to users in order to learn about something, and that can intelligently decide what question to ask next in order to get the most information.  To this end, an algorithm must support four basic operations: 
+
+* Receive the initial parameters with which to run an experiment (e.g. what are the objects it should ask about)
+* Get the next question to ask
+* Receive an answer to a question
+* Provide its guess for the answer using the information it has received thus far
+
+These are implemented in four functions that any algorithm in NEXT must have: 
+
+* initExp: The function by which 
+* getQuery: The function that returns the next question to ask.
+* processAnswer: The function by which the user's answer is provided to the algorithm.
+* getModel: 
 
 ### Applications
-1
+
+An "application" refers to any particular experimental setup, such as "show the user two images and ask them to choose which is better" (which is the Dueling Bandits application that comes with NEXT) or "show the user an image and ask them to select which of several text descriptions best matches it" (the Cardinal Bandits application).  
+
+An application consists 
 
 ### Algorithms
 
