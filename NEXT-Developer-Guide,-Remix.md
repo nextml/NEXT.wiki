@@ -1,3 +1,8 @@
+TODO: 
+
+* Document the [butler](Butler)
+* Include data-flow diagrams
+
 # Overview
 
 ## Table of contents
