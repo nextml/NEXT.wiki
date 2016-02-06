@@ -2,24 +2,11 @@
 
 ## Table of contents
 * [Developer Guide](#developer-guide)
-  * [Architecture](#architecture)
-  * [Running NEXT in dev mode on EC2](#running-next-in-dev-mode-on-ec2)
-  * [Adding a new algorithm to an existing application](#adding-a-new-algorithm-to-an-existing-application)
-  * [Add a new application](#add-a-new-application)
-  * [NEXT internals](#next-internals)
-    * [Docker](#docker)
-    * [API](#api)
-    * [Database](#database)
-      * [Database Hierarchy](#database-hierarchy)
-      * [Database client](#database-client)
-      * [Logging client](#logging-client)
-      * [Resource Client](#resource-client)
-    * [Job queue management](#job-queue-management)
-      * [Asynchronous versus synchronous](#asynchronous-versus-synchronous)
-      * [Celery workers and the database](#celery-workers-and-the-database)
-      * [Configuration](#configuration)
+  * [NEXT Architecture](#next-architecture)
+  * [How to add a new algorithm to an existing application](#how-to-add-a-new-algorithm-to-an-existing-application)
+  * [How to add a new application to NEXT](#how-to-add-a-new-application-to-next)
 
-## Architecture and Goals
+## NEXT Architecture
 
 NEXT consists of three main layers of code: 
 
@@ -65,9 +52,11 @@ NEXT itself consists of several major components:
 * A database: NEXT runs a database in which information about queries may be stored.  For example, your application will send a query in response to a getQuery call.  When it later gets a corresponding processAnswer call, it needs to have stored the queries it sent out so that it can match up the answer with the query and update itself accordingly.
 * A **butler**: To aid in accessing the database, all application and algorithm code has access to a "butler" object, which provides easy access to all data stored in the database, as well as the ability to start up secondary jobs in the background.
 
-## Running NEXT in dev mode on EC2
-## Adding a new algorithm to an existing application
-## Add a new application
+## How to add a new algorithm to an existing application
+
+
+
+## How to add a new application to NEXT
 
 ### Application Structure
 
@@ -75,6 +64,3 @@ A NEXT application is We will walk through the construction of a new app called 
 
 An application consists of two major pieces: 
 
-
-
-## NEXT internals
