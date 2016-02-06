@@ -43,13 +43,26 @@ These are implemented in four functions that any algorithm in NEXT must have:
 * initExp: The function by which 
 * getQuery: The function that returns the next question to ask.
 * processAnswer: The function by which the user's answer is provided to the algorithm.
-* getModel: 
+* getModel: The function that returns the current model (i.e. the guess as to the answer)
+
+We will cover how to implement these functions in a later section, but broadly you can 
 
 ### Applications
 
 An "application" refers to any particular experimental setup, such as "show the user two images and ask them to choose which is better" (which is the Dueling Bandits application that comes with NEXT) or "show the user an image and ask them to select which of several text descriptions best matches it" (the Cardinal Bandits application).  
 
-An application consists 
+An application consists of many pieces: 
+
+* One or more algorithms (as above)
+* A configuration file describing the required inputs to the four functions 
+* The main application code, whose jobs are:
+  * To take inputs precisely as described in the configuration file and pass them on to the functions in the algorithms
+  * To aggregate statistics on algorithm behaviour
+
+Optionally, an application may also include: 
+
+* *Widgets*: Interactive web pages to allow users to answer queries
+* *Dashboards*: Web pages to display graphs of the timing information and generated models
 
 ### Algorithms
 
