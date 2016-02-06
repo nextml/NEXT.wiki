@@ -81,7 +81,7 @@ The data that comes in is the number of targets, the failure probability, and th
   def initExp(self,butler,n,R,failure_probability):
 ```
 
-Then, to store this information, we can use the [butler]:
+Then, to store this information, we can use the [butler](Butler):
 
 ```
     butler.algorithms.set('n',n)
