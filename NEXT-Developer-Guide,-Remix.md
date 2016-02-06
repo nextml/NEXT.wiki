@@ -1,7 +1,7 @@
 # Developer Guide
 
 ## Table of contents
-* [Developer Guide](#developer-guide)
+* [Overview](#developer-guide)
   * [NEXT Architecture](#next-architecture)
   * [How to add a new algorithm to an existing application](#how-to-add-a-new-algorithm-to-an-existing-application)
   * [How to add a new application to NEXT](#how-to-add-a-new-application-to-next)
@@ -55,7 +55,7 @@ NEXT itself consists of several major components:
 
 ## How to add a new algorithm to an existing application
 
-An algorithm is a python file consisting of the four functions mentioned [above](#algorithms).  A standard 
+
 
 ## How to add a new application to NEXT
 
