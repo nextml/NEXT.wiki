@@ -1,4 +1,4 @@
-# Developer Guide
+# Overview
 
 ## Table of contents
 * [Overview](#developer-guide)
@@ -55,13 +55,41 @@ NEXT itself consists of several major components:
 
 ## How to add a new algorithm to an existing application
 
-
+An algorithm is implemented in a single python file which contains the four functions described above [above](#algorithms).  
 
 ## How to add a new application to NEXT
 
 ### Application Structure
 
 A NEXT application consists of 
+
+### Algorithms
+
+When implementing an algorithm: 
+
+1. What pieces of information do I need to create an experiment with this algorithm?
+For example, when working on a multi-armed bandits algorithm, you would need to know the number of arms.  
+2. What does delivering a query to a user mean for your problem.  What information do you need to generate a query?
+3. What does an answer look like?  For example, in the case of multi-armed bandits, it is the index of the arm pulled and the corresponding reward.
+4. What is the internal representation of the model?
+
+#### `initExp`
+
+The data that comes in is the number of targets, the failure probability, and the standard deviation for the reward distribution on the arms.  Since we will need this information to generate queries and respond to answers, we store these in the database.  To do this, we use the butler, which is passed to every function in the algorithm as the first argument.  Indeed, the function is defined like:
+
+```
+  def initExp(self,butler,n,R,failure_probability):
+```
+
+Then, to store this information, we can use the butler:
+
+```
+    butler.algorithms.set('n',n)
+    butler.algorithms.set('failure_probability',failure_probability)
+    butler.algorithms.set('R',R)
+```
+
+
 
 ### Configuration File
 
