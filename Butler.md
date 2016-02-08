@@ -3,7 +3,7 @@ A butler object gets passed to all application and algorithm functions to provid
 * Access to stored data
 * Make calls to other algorithm and application functions, either synchronously or asynchronously.
 
-### Access to stored data
+### Access to stored data--Theory
 
 Stored data is divided into collections, each of which stores dictionaries.  Each dictionary has a unique id that can be used to access it, and certain default behaviour: 
 
@@ -43,4 +43,31 @@ Information about participants, such as how many answers each participant has pr
 
 #### `other`
 
-This collection is for anything else that needs storing.  It is not used in the default setup at all.
+This collection is for anything else that needs storing.  It is not used in the default setup at 
+
+### Access to stored data--Practice
+
+Each collection can be accessed from app and algorithm functions as `butler.experiment`, `butler.queries`, etc.  They all have the following functions: 
+
+* `get(uid, key, pattern)`
+  Get an object from the collection (possibly by pattern), or an entry (or entries) from an object in the collection.
+  * key == None and pattern == None:                         return collection[uid]
+  * key != None and pattern == None and type(key) != list:   return collection[uid][key]
+  * key != None and pattern == None and type(key) == list:   return [collection[uid][k] for k in key]
+  * pattern != None:                                         return collection[uid] matching pattern
+* `set(uid, key, value)`
+  Set an object in the collection, or an entry in an object in the collection.
+  * key == None:    collection[uid] = value
+  * key != None:    collection[uid][key] = value
+* `exists(uid)`
+  Check if an object with the specified uid exists
+* `increment(uid, key)`
+  Increment a value (or values) in the collection.
+  * type(key) != list:   increment collection[uid][key]
+  * type(key) == list:   increment collection[uid][k] for k in key
+* `append(uid, key, value)`
+  Append a value to collection[uid][key] (which is assumed to be a list)
+
+
+
+### 
