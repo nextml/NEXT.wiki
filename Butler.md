@@ -11,7 +11,7 @@ Stored data is divided into collections, each of which stores dictionaries.  Eac
 
 Where the information about the currently running experiment is stored (for example, the information passed in when the experiment is initialised)
 
-**Default behaviours:** 
+*Default behaviours:* 
 
 * When `MyApp.initExp` is called, the value it returns is stored in this collection.
 
@@ -19,7 +19,7 @@ Where the information about the currently running experiment is stored (for exam
 
 Information about the various algorithms being tested in a given experiment (for instance, the type of each algorithm)
 
-**Default behaviours:** 
+*Default behaviours:*
 
 * When `MyApp.initExp` is called, it returns a dictionary describing the experiment, including information about the algorithms involved.  If this dictionary is called `exp_dict`, then it is assumed that `exp_dict.args.alg_list` contains a list of dictionaries describing the algorithms.  These are stored in the `algorithms` collection when `MyApp.initExp` returns.
 
@@ -27,7 +27,7 @@ Information about the various algorithms being tested in a given experiment (for
 
 The `queries` collection contains information about each query that has been sent out in response to a `getQuery` call.  
 
-**Default behaviours:** 
+*Default behaviours:* 
 
 * Every time MyApp.getQuery is called, its return value is stored into the queries collection under a unique ID called `query_uid`.  
 * Every time MyApp.processAnswer is called, its return value is a dictionary whose `query_update` key contains a dictionary whose entries are added to the query dictionary for the corresponding query_uid.
@@ -36,7 +36,7 @@ The `queries` collection contains information about each query that has been sen
 
 Information about participants, such as how many answers each participant has provided.  
 
-**Default behaviours:** 
+*Default behaviours:* 
 
 * If a getQuery call is made with a participant_uid that has not been seen before, an entry in this collection is created for that participant and they are assigned an algorithm that will be used to supply them with queries according to the experiment specification.
 * Every time MyApp.processAnswer is called, the participant providing the answer has their `num_reported_answers` value incremented.
