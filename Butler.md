@@ -1,6 +1,7 @@
 A butler object gets passed to all application and algorithm functions to provide the following capabilities:
 
 * Access to stored data
+* Access to target information
 * Make calls to other algorithm and application functions, either synchronously or asynchronously.
 
 ### Access to stored data--Theory
@@ -43,7 +44,7 @@ Information about participants, such as how many answers each participant has pr
 
 #### `other`
 
-This collection is for anything else that needs storing.  It is not used in the default setup at 
+This collection is for anything else that needs storing.  It is not used in the default setup.
 
 ### Access to stored data--Practice
 
@@ -68,6 +69,25 @@ Each collection can be accessed from app and algorithm functions as `butler.expe
 * `append(uid, key, value)`
   Append a value to collection[uid][key] (which is assumed to be a list)
 
+### Access to targets information
 
+The butler has a reference to the target manager, called `targets`.  Each application may use a custom target manager, but in the case of SimpleTargetManager, which has functions:
 
-### 
+* `set_targetset(exp_uid, targetset)`: Adds `targetset` to the targets database associated with the experiment with id `exp_uid`.  
+* `get_target_item(exp_uid, target_id)`: Get a particular item from the experiment's targets with id `target_id`.  
+* `get_targetset(exp_uid)`: Get the entire target set for the specified experiment.  
+* `get_target_mapping(exp_uid)`: Get the whole list of targets, ordered by target_id
+
+### Make sync/async calls
+
+The butler also has a function for starting jobs: `job(task_name, task_args, ignore_result=True, time_limit=0)`.  This function will run the function named in `task_name` with arguments `task_args`.  More precisely: 
+
+* `task_name` is the string name of the function to be called.  If `job` is invoked from an application function, then `task_name` must be the name of another application function.  If from an algorithm function, then `task_name` must be the name of another algorithm function.  
+* `task_args` is a string which is the JSON-serialisation of a dictionary containing the arguments to the function named in `task_name`
+* `ignore_result` is a boolean specifying whether this function should return the result of the function call (will turn non-blocking calls into blocking calls).
+* `time_limit` is an int specifying how many seconds the function should be allowed to run for, if the call is blocking.  If it does not complete in the specified time limit, then the process running the function will raise an exception, and shortly thereafter be terminated at whatever stage of execution it happened to be in.  
+
+The choice between blocking/non-blocking behaviour is simple:
+
+* If you call `butler.job` from an application function, the call will be non-blocking unless ignore_result=False is specified.
+* If you call `butler.job` from an algorithm function, the call will be blocking.
