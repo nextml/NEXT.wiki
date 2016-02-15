@@ -65,6 +65,8 @@ An algorithm is implemented in a single python file which contains the four func
 
 ## How to add a new application to NEXT
 
+We will discuss the implementation of an application to run "cardinal bandits" type experiments.  These are experiments with 
+
 ### Application Structure
 
 A NEXT application consists of 
