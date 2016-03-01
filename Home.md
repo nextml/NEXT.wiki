@@ -5,6 +5,9 @@ NEXT is a system that makes it *easy* to develop, evaluate, and apply active lea
 ##### Amazon Web-services (AWS) help:
 - [AWS Account Quickstart](/nextml/NEXT/wiki/AWS-Account-Quickstart)
 
+#### Butler documentation
+- [Butler](/nextml/NEXT/wiki/Butler) is the interface to data
+
 ##### Reproducing experiments and using the implemented applications and algorithms on NEXT: 
 - [NEXT EC2 Launch Tutorial](/nextml/NEXT/wiki/NEXT-EC2-Launch-Tutorial)
 - [Replicating NEXT Experiments](/nextml/NEXT/wiki/Replicating-NEXT-Experiments)
