@@ -1,18 +1,10 @@
 # Overview
 
-## Table of contents
-* [Overview](#developer-guide)
-  * [NEXT Architecture](#next-architecture)
-
-## NEXT Architecture
-
 NEXT consists of three main layers of code: 
 
-* Internals
-* Applications
-* Algorithms
-
-We will start from the bottom up with algorithms.
+* [Algorithms](#algorithms): The code that does the maths
+* [Applications](#applications): The gateway code to the algorithms
+* [Internals](#internals): The code holding everything together
 
 ### Algorithms
 
@@ -22,7 +14,7 @@ An **algorithm** in NEXT is the code that implements an active learning algorith
 
 #### Algorithm Functions
 
-Every algorithm must include four basic functions: 
+Every algorithm must include four basic functions: z
 
 * `initExp`: Receive the initial parameters with which to run an experiment (e.g. what are the objects it should ask about)
 * `getQuery`: Get the next question to ask
@@ -38,10 +30,11 @@ An **application** is code that implements a particular experimental setup.  For
 * "Show the user two images and ask them to choose which is better" (the built-in Dueling Bandits application)
 * "Show the user an image and ask them to select which of several text descriptions best matches it" (the Cardinal Bandits application).  
 
+#### Application components
+
 An application consists of many pieces, each of which lives in a separate file (or set of files): 
 
 * One or more **algorithms** (as above)
-* 
 * A **yaml configuration file** describing the required inputs to the four functions 
 * The **main application code**, which includes:
   * Four functions corresponding to the algorithm functions each of which:
