@@ -41,7 +41,7 @@ An application consists of many pieces, each of which lives in a separate file (
     * Receives inputs that conform to the specification in the configuration file
     * Decides which algorithm to invoke
     * Passes the inputs on to the selected algorithm
-    * Aggregate statistics on algorithm behaviour/timing
+    * Aggregates statistics on algorithm behaviour/timing
 * A **target manager**: Which is a piece of code to manage the objects you are asking the questions about (whether pictures with metadata, strings, or some more complex object)
 
 Optionally, an application may also include: 
