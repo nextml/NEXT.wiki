@@ -1,4 +1,4 @@
-# Overview
+## NEXT Overview
 
 NEXT consists of three main layers of code: 
 
@@ -6,31 +6,31 @@ NEXT consists of three main layers of code:
 * [Applications](#applications): The gateway code to the algorithms
 * [Internals](#internals): The code holding everything together
 
-### Algorithms
+## Algorithms
 
-#### What is an Algorithm in NEXT?
+### What is an Algorithm in NEXT?
 
 An **algorithm** in NEXT is the code that implements an active learning algorithm.  Usually, this is an algorithm that asks questions to users in order to learn about something, and that can intelligently decide what question to ask next in order to get the most information.  
 
-#### Algorithm Functions
+### Algorithm Functions
 
-Every algorithm must include four basic functions: z
+Every algorithm must include four basic functions: 
 
 * `initExp`: Receive the initial parameters with which to run an experiment (e.g. what are the objects it should ask about)
 * `getQuery`: Get the next question to ask
 * `processAnswer`: Receive an answer to a question
 * `getModel`: Provide its guess for the answer using the information it has received thus far
 
-### Applications
+## Applications
 
-#### What is an Application in NEXT?
+### What is an Application in NEXT?
 
 An **application** is code that implements a particular experimental setup.  For example: 
 
 * "Show the user two images and ask them to choose which is better" (the built-in Dueling Bandits application)
 * "Show the user an image and ask them to select which of several text descriptions best matches it" (the Cardinal Bandits application).  
 
-#### Application components
+### Application components
 
 An application consists of many pieces, each of which lives in a separate file (or set of files): 
 
@@ -49,7 +49,7 @@ Optionally, an application may also include:
 * **Widgets**: Interactive web pages to allow users to answer queries
 * **Dashboards**: Web pages to display graphs of the timing information and generated models
 
-### Internals
+## Internals
 
 NEXT itself consists of several major components: 
 
