@@ -14,6 +14,12 @@ When we're writing an algorithm,
 * `getModel` will return the classifier (appropriately specified) as best we can compute it from the data obtained thus far
 * `initExp` will be called at the start of the experiment.
 
+For a specific example, we will implement an algorithm which will present to each participant the image that has been least asked about.  
+
 ### `initExp`: 
 
-A PBBC 
+### `getQuery`: 
+
+### `processAnswer`: 
+
+### `getModel`: 
