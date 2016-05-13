@@ -8,6 +8,8 @@
   * [1.4: Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.4:-Widget)
   * [1.5 Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.5:-Dashboard)
 * [2: Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-2:-EC2-Launch)
+* [3: Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-3:-Running-an-Experiment)
+* [4: Debugging](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-4:-Debugging)
 
 ### Dataflows
 
