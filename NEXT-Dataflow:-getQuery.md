@@ -5,13 +5,16 @@
 	node[shape=box];  
 	"User" -> "API" [label=" 1: args  "];
 	"API" -> "App" [label=" 2: args  "];
-	"App" -> "App" [label=" 3: Select alg  "];
-	"App" -> "Alg" [label=" 4: args  "];
-	"Alg" -> "App" [label=" 5: query  "];
-	"App" -> "MyApp" [label=" 6: query  "];
-	"MyApp" -> "App" [label=" 7: final_query  "];
-	"App" -> "API" [label=" 8: final_query  "];
-	"API" -> "render_widget" [label=" 9: final_query  "];
-	"render_widget" -> "API" [label=" 10: HTML  "];
-	"API" -> User [label=" 11: HTML  "];
-}](http://i.imgur.com/bPTKFiA.png)
+	"participants db" -> "App" [label=" 3: participant_doc  "];
+	"App" -> "App" [label=" 4: select alg        "];
+	"App" -> "Alg" [label=" 5: participant_doc,args  "];
+	"Alg" -> "App" [label=" 6: query  "];
+	"App" -> "MyApp" [label=" 7: query  "];
+	"MyApp" -> "App" [label=" 8: query (modified)  "];
+	"App" -> "App" [label=" 9: query += exp_uid,\nparticipant_uid,\nalg_id,alg_label,\nquery_uid"];
+	"App" -> "query db" [label=" 10: query"];
+	"App" -> "API" [label=" 11: query  "];
+	"API" -> "Widget" [label=" 12: query  "];
+	"Widget" -> "API" [label=" 13: HTML  "];
+	"API" -> User [label=" 14: HTML  "];
+}](http://i.imgur.com/hFJ8MLd.png)

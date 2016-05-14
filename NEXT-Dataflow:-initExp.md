@@ -3,13 +3,14 @@
 ![digraph {
 	graph [label="initExp"];
 	node[shape=box];  
-	"User" -> "API" [label=" 1: args_dict  "];
-	"API" -> "App" [label=" 2: args_dict  "];
-	"App" -> "MyApp" [label=" 3: args_dict  "];
-	"MyApp" -> "App" [label=" 4: modified_args  "];
-	"App" -> "Algs" [label=" 5: modified_args  "];
-}](http://i.imgur.com/JgIhtQr.png)
+	"User" -> "API" [label=" 1: args  "];
+	"API" -> "App" [label=" 2: args  "];
+	"App" -> "App" [label=" 3: args += exp_uid  "];
+	"App" -> "MyApp" [label=" 4: args  "];
+	"MyApp" -> "App" [label=" 5: args (modified)  "];
+	"App" -> "algorithms db" [label=" 6: args.alg_list  "];
+	"App" -> "experiments db" [label=" 7: args  "];
+	"App" -> "Algs" [label=" 8: args  "];
+}](http://i.imgur.com/wbFI2QN.png)
 
-Code for this is under "edit wiki" and it the alt-text (aka on the edit page).
-
-This source code is GraphViz. It only draws boxes, specifies arrows and labels the arrows/boxes. There's prolly a tool online to compile the GraphViz code.
+(NB: Graphviz source is the alt-text.  Edit this document to see it.)
