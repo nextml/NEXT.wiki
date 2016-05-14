@@ -182,7 +182,7 @@ classifier.  In this case, that is simply the list of results:
 
 ```
    def getModel(self, butler):
-      return butler.algorithms.get(key='results')
+      return {'results':butler.algorithms.get(key='results')}
 ```
 
 ### Equal Sampling with Linear Regression
@@ -217,9 +217,8 @@ progresses.  Finally, as we get responses, we will store them in an
 array called `results`:
 
 ```
-   def initExp(self, butler, n=0, labels=[]):
+   def initExp(self, butler, n=0):
       butler.algorithms.set(key='n', value=n)
-      butler.algorithms.set(key='labels', value=labels)
       butler.algorithms.set(key='num_answers', value=[0 for i in range(n)])
       butler.algorithms.set(key='results', value=[])
 ```
