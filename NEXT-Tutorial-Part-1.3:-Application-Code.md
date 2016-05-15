@@ -15,7 +15,7 @@ algorithm function calls.
 This code goes in
 `/next/apps/Apps/PoolBasedBinaryClassification/PoolBasedBinaryClassification.py`
 
-```
+``` python
 import json
 import next.utils as utils
 import next.apps.SimpleTargetManager
@@ -137,7 +137,7 @@ We now go through the implementation of each of these functions in turn:
 
 ### `initExp`: 
 
-```
+``` python
     def initExp(self, butler, args):
         # Save the target set
         if 'targetset' in args['args']['targets'].keys():
@@ -160,7 +160,7 @@ We now go through the implementation of each of these functions in turn:
 
 ### `getQuery`: 
 
-```
+``` python
     def getQuery(self, butler, query_request, alg_response):
         # Get the information about the target they want
         target  = self.TargetManager.get_target_item(exp_uid, alg_response)
@@ -173,7 +173,7 @@ We now go through the implementation of each of these functions in turn:
 
 ### `processAnswer`:
 
-```
+``` python
     def processAnswer(self, butler, query, answer):
         target = query['target']
         target_label = answer['args']['target_label']
@@ -190,7 +190,7 @@ We now go through the implementation of each of these functions in turn:
 
 ### `getModel`:
 
-```
+``` python
     def getModel(self, butler, args, alg_response):
         return alg_response
 ```
