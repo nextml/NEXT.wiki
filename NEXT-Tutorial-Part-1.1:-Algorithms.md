@@ -46,7 +46,7 @@ The code for this algorithm would go in
 `/next/apps/Apps/PoolBasedBinaryClassification/algs/RoundRobinSurvey/RoundRobinSurvey.py`,
 and will contain one class with (at a minimum) the main four functions:
 
-```
+``` python
 import random, time
 
 class RoundRobinSurvey:
@@ -73,7 +73,7 @@ API](NEXT-Reference:-Butler.md).  To store data that is global to our
 algorithm, we use the `butler.algorithms` collection, with its `set`
 and `get` functions.
 
-```
+``` python
    def initExp(self, butler, n=0, labels=[]):
       butler.algorithms.set(key='n', value=n)
       butler.algorithms.set(key='results', value=[{l:0 for l in labels} for i in range(n)])
@@ -102,7 +102,7 @@ session, so if they refresh the page they will be assigned a new
 arguments, so the function begins:
 
 
-```
+``` python
    def getQuery(self, butler, participant_doc):
       ...
 ```
@@ -124,7 +124,7 @@ We'll store the image index for each participant in the
 Thus we can tell if a participant exists by checking `'image_index' in participant_doc`:
 
 
-```
+``` python
    def getQuery(self, butler, participant_doc):
       participant_uid = participant_doc['participant_uid']
       if not 'image_index' in participant_doc:
@@ -160,7 +160,7 @@ The logic then will then be: As long as `image_index` is present for
 this participant, simply increment it modulo `n` and return True.
 Otherwise, return False.  To wit: 
 
-```
+``` python
    def processAnswer(self, butler, participant_doc, query_index=-1, label=None):
       n = butler.algorithms.get(key='n')
       if label is None or not (0 <= query_index and query_index < n) or not 'image_index' in participant_doc:
@@ -180,7 +180,7 @@ Otherwise, return False.  To wit:
 `getModel` is intended to return the data that comprises the
 classifier.  In this case, that is simply the list of results:
 
-```
+``` python
    def getModel(self, butler):
       return {'results':butler.algorithms.get(key='results')}
 ```
@@ -192,7 +192,7 @@ The code for this algorithm would go in
 and will again contain one class with (at a minimum) the main four
 functions:
 
-```
+``` python
 import random, time, numpy
 
 class EqualSamplingLinearRegression:
@@ -216,7 +216,7 @@ also an array of `n` 0's which we shall modify as the experiment
 progresses.  Finally, as we get responses, we will store them in an
 array called `results`:
 
-```
+``` python
    def initExp(self, butler, n=0):
       butler.algorithms.set(key='n', value=n)
       butler.algorithms.set(key='num_answers', value=[0 for i in range(n)])
@@ -228,7 +228,7 @@ array called `results`:
 To get a query, we don't have to care about the participant for this
 algorithm--we may simply pick a random index out of 
 
-```
+``` python
    def getQuery(self, butler, participant_doc):
       answers = butler.algorithms.get(key='num_answers')
       smallest = min(answers)
@@ -242,7 +242,7 @@ The only thing we'll care about for the answer that comes back is
 which index it is about.  Then we will return True.  If the index is
 outside the valid range, return False
 
-```
+``` python
    def processAnswer(self, butler, participant_doc, query_index=-1, label=None):
       n = butler.algorithms.get(key='n')
       if label is None or not (0 <= query_index and query_index < n):
@@ -281,7 +281,7 @@ targetset is a list of dictionaries of the form
 
 Then we can run 
 
-```
+``` python
    def getModel(self, butler):
       # Get the pairs of (index, label) that we have stored
       answer_pairs = butler.algorithms.get(key='results')
@@ -332,7 +332,7 @@ up the machine, we put a time limit on each update call of 30 seconds.
 This parameter may need tuning to ensure best performance):
 
 
-```      
+``` python
    def processAnswer(self, butler, participant_doc, query_index=-1, label=None):
       n = butler.algorithms.get(key='n')
       if label is None or not (0 <= query_index and query_index < n):
@@ -382,7 +382,7 @@ This parameter may need tuning to ensure best performance):
 Then, as promised, `getModel` becomes a very fast and simple lookup:
 
 
-```
+``` python
    def getModel(self, butler):
       return {'weights':butler.algorithms.get(key='weights'),
               'num_reported_answers':butler.algorithms.get(key='num_reported_answers')}
