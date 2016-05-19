@@ -18,3 +18,6 @@
 	"Widget" -> "API" [label=" 13: HTML  "];
 	"API" -> User [label=" 14: HTML  "];
 }](http://i.imgur.com/hFJ8MLd.png)
+
+* `participant_doc = self.butler.participants.get(uid=participant_uid)`.
+* Query gets processed by the HTML. Typically, the alg returns some index and myApp returns a dictionary (which gets processed by the HTML using Jinja).
