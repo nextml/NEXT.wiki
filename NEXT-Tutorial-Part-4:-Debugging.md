@@ -9,12 +9,13 @@ python next_ec2.py --key-pair=$KEY_PAIR --identity-file=$KEY_FILE docker_login a
 # also viewable (with other stuff) on the AWS console
 ```
 
-* after you `docker_login` to your machine, you can allow your changes to propagate by running
+By default, the below will assume you are `docker_login`'d unless explicitly mentioned otherwise.
+
+* To sync any changes you make locally on your machine to the remote ec2 machine, run the command `python next_ec2.py ... rsync amazon_machine_name`.
+* We have a method to have your changes propagate instantly using the command line environment variable `CELERY_ON`.
+* You can also allow your changes to propagate using a slower method by running
 
 ``` shell
-# local machine
-python next_ec2.py ... rsync amazon_machine_name
-
 # remote machine
 docker-compose stop # typically via cntrl-c
 # docker-compose rm # pro: don't rerun experiment_*.script. con: not as safe.
