@@ -1,13 +1,34 @@
-#### Little tips
-* after you `docker_login` to your machine, you can view the changes to your code by running
+
+* Logging into a machine:
 
 ``` shell
+cd NEXT/ec2
+python next_ec2.py --key-pair=$KEY_PAIR --identity-file=$KEY_FILE docker_login amazon_machine_name
+
+# amazon machine name from `python next_ec2.py ... launch amazon_machine_name`
+# also viewable (with other stuff) on the AWS console
+```
+
+* after you `docker_login` to your machine, you can allow your changes to propagate by running
+
+``` shell
+# local machine
+python next_ec2.py ... rsync amazon_machine_name
+
+# remote machine
 docker-compose stop # typically via cntrl-c
 # docker-compose rm # pro: don't rerun experiment_*.script. con: not as safe.
 docker-compose up
 ```
 
 This allows the changes to propagate with all current experiments in place. You don't have to rerun your experiment script.
+
+* When `docker_login`'d, NEXT prints out a lot of stuff, meaning it's hard to see debugging printing information. We have developed a `utils` function just for this and the usage is given below:
+
+``` python
+import next.utils as utils
+utils.debug_print("This will be bold and yellow!")
+```
 
 #### TODO
 This should cover: 
