@@ -12,7 +12,7 @@ python next_ec2.py --key-pair=$KEY_PAIR --identity-file=$KEY_FILE docker_login a
 By default, the below will assume you are `docker_login`'d unless explicitly mentioned otherwise.
 
 * To sync any changes you make locally on your machine to the remote ec2 machine, run the command `python next_ec2.py ... rsync amazon_machine_name`.
-* We have a method to have your changes propagate instantly using the command line environment variable `CELERY_ON`.
+* We have a method to have your changes propagate instantly using the command line environment variable `CELERY_ON`. To use this, on the remote machine run `export CELERY_ON=False` (capitalization important) *before* running `docker-compose up`.
 * You can also allow your changes to propagate using a slower method by running
 
 ``` shell
