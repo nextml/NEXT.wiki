@@ -26,7 +26,7 @@
 
 ### Builtin Apps
 
-* [PoolBasedTripletsMDS](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-PoolBasedTripletsMDS)
+* [PoolBasedTripletMDS](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-PoolBasedTripletMDS)
 * [DuelingBanditsPureExploration](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-DuelingBanditsPureExploration)
 * [CardinalBanditsFeatures](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-CardinalBanditsFeatures)
 * [CardinalBanditsPureExploration](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-CardinalBanditsPureExploration)
