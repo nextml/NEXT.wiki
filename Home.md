@@ -29,3 +29,10 @@ This tutorial will walk through creating and deploying a NEXT application
 * [Butler API](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Butler): The Butler is the mechanism for storing and accessing stored data in a NEXT application
 * [Base Interface](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Required-Inputs): All NEXT applications must implement this basic interface (and may extend it)
 * [AWS Account Quickstart](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-AWS-Account-Quickstart): How to get set up with an Amazon Web Services account
+
+### Builtin Apps Documentation
+
+* [PoolBasedTripletsMDS](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-PoolBasedTripletsMDS)
+* [DuelingBanditsPureExploration](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-DuelingBanditsPureExploration)
+* [CardinalBanditsFeatures](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-CardinalBanditsFeatures)
+* [CardinalBanditsPureExploration](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-CardinalBanditsPureExploration)
