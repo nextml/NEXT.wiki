@@ -23,3 +23,10 @@
 * [Butler API](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Butler)
 * [Base Interface](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Required-Inputs)
 * [AWS Account Quickstart](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-AWS-Account-Quickstart)
+
+### Builtin Apps
+
+* [PoolBasedTripletsMDS](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-PoolBasedTripletsMDS)
+* [DuelingBanditsPureExploration](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-DuelingBanditsPureExploration)
+* [CardinalBanditsFeatures](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-CardinalBanditsFeatures)
+* [CardinalBanditsPureExploration](https://github.com/nextml/NEXT/wiki/NEXT-Apps:-CardinalBanditsPureExploration)
