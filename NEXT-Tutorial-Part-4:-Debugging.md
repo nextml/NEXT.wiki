@@ -31,8 +31,10 @@ import next.utils as utils
 utils.debug_print("This will be bold and yellow!")
 ```
 
+### Important tips
+* Disable CELERY_ON. When `docker_login`'d to the machine, edit the file `docker-compose.yml` and change the line `CELERY_ON: True` to `CELERY_ON: False` before running `docker-compose up`. This will allow you to view your changes by `rsync`ing up and allow them to propagate. Every time you rsync, `docker-compose.yml` changes and takes effect when you rerun `docker-compose up`.
+
 #### TODO
 This should cover: 
-* disabling CELERY_ON (subject to debugging whatever issue Scott has been having with this)
 * docker_login (maybe subject to packaging next_ec2.py and dependencies as an RPM or similar)
 * utils documentation (specifically at least utils.debug_print)
