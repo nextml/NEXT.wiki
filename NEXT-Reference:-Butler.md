@@ -4,7 +4,7 @@ A butler object gets passed to all application and algorithm functions to provid
 * Access to target information
 * Make calls to other algorithm and application functions, either synchronously or asynchronously.
 
-**Note:** The butler can store *arbitrary* variables using (for example) `butler.algorithms.set(key='foo', value='bar')` and get these variables with `foo = butler.algorithms.get(key='foo')`.
+**Note:** *(mostly for algorithm developers)* The butler can store *arbitrary* variables using (for example) `butler.algorithms.set(key='foo', value='bar')` and get these variables with `foo = butler.algorithms.get(key='foo')`.
 
 ### Access to stored data – Theory
 
