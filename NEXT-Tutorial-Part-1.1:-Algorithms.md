@@ -106,7 +106,7 @@ the corresponding code would look something like below. The following code snipp
 ``` python
 class FooAlg:
     def initExp(self, butler, n, params):
-        # setup variables needed later
+        # setup variables needed later. I can set any value with this.
         butler.algorithms.set(key='ask_about_this_target', value=42)
         return True
     def getQuery(self, butler):
@@ -114,9 +114,11 @@ class FooAlg:
         # ...
         return butler.algorithms.get(key='ask_about_this_target')
     def processAnswer(self, butler, reward):
+        # I may update variables stored in the butler here
         # ...
         return True
     def getModel(self, butler):
+        # when type(key) == list, butler.algorithms.get returns a dictionary
         dict_ = butler.algorithms.get(key=['means', 'precision'])
         return dict_['means']
 ```
