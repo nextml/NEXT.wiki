@@ -2,6 +2,16 @@ NEXT is a system that makes it *easy* to develop, evaluate, and apply
 active learning. The purpose of this wiki is to provide tutorials and
 documentation for NEXT users.
 
+NEXT users are either
+
+* algorithm developers that want to use/test/evaluate some algorithm. These 
+algorithms should fit into an existing interface (e.g., pairwise comparisons)
+ and have their inputs and outputs specified exactly by `Algs.yaml`.
+* application (or interface) developers that determine the type of question
+ being asked the user (e.g., pairwise comparisons vs triplets).
+
+We anticipate NEXT users being primarily algorithm developers.
+
 ### Tutorial
 
 This tutorial will walk through creating and deploying a NEXT application
