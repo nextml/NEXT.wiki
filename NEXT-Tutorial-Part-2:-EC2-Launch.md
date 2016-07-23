@@ -4,27 +4,27 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
 1. We’ll begin by setting our AWS secret access key and access key ID as environment variables using:
 
-    ```
+    ``` shell
     $ export AWS_SECRET_ACCESS_KEY = [your_secret_aws_access_key_here]
     $ export AWS_ACCESS_KEY_ID = [your_aws_access_key_id_here]
     ```
 
 2. Clone the open-source NEXT repository using:
 
-    ```
+    ``` shell
     $ git clone https://github.com/nextml/NEXT.git
     ```
   ![Imgur](http://i.imgur.com/DQq4uUs.png)
 
 3. Navigate to our EC2 launch folder with:
 
-    ```
+    ``` shell
     $ cd NEXT
     $ sudo pip install -r local_requirements.txt
     ```
 
 4. For persistent data storage, we first need to create a bucket in AWS S3 using `createbucket`:
-   ```
+   ``` shell
    $ cd ec2
    $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] createbucket [cluster-name]
    ```
@@ -34,19 +34,19 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
       - `[cluster-name]` is the custom name you create and assign to your cluster
 
    This will print out another environment variable command:
-   ```
+   ``` shell
    export AWS_BUCKET_NAME=[bucket_uid]
    ```
    Copy and paste this command into your terminal. 
 
 5. Now we can fire up the NEXT system using the `launch` command. This command will create a new EC2 instance, pull the NEXT repository to that instance, install all of the relevant Docker images, and finally run all Docker containers:
-    ```
+    ``` shell
     $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] launch [cluster-name]
     ```
 
   For example, if you would like to fire up a c3.8xlarge instance type, after filling in your credentials, your launch command will look something like this:
 
-  ```
+  ``` shell
   $ python next_ec2.py --key-pair=my_aws_key --identity-file=/home/username/Downloads/my_aws_key.pem \
   --instance-type=c3.8xlarge launch next_test_instance
   ```
@@ -62,7 +62,7 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
     - `restore`: restore your database from s3
 
   This script is pretty simple to use. You can interact with all of these functions in the terminal with the following format:
-  ```
+  ``` shell
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] [action] [cluster-name]
   ```
 
@@ -81,32 +81,32 @@ The next [NEXT tutorial demonstrates how to replicate the experiments](https://g
 
 7. If you desire to stop your EC2 machine so you can bring it back later, you can use the following command in the usual format:
 
-  ```
+  ``` shell
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] stop [cluster-name]
   ```
   and to restart that same instance and launch the NEXT system:
-  ```
+  ``` shell
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] start [cluster-name]
   ```
 8. If you desire instead to terminate your machine, you can save all of the database records for future use by doing a database backup to AWS S3:
 
-  ```
+  ``` shell
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] --backup-filename=[backup-filename] backup [cluster-name]
   ```
 
   For example, your command should look like the following:
-  ```
+  ``` shell
   $ python next_ec2.py --key-pair=my_aws_key --identity-file=/home/username/Downloads/my_aws_key.pem \
   --backup-filename=next_tutorial_backup_db backup next_test_instance
   ```
   Once completed, you can safely terminate your EC2 instance using:
-  ```
+  ``` shell
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] destroy [cluster-name]
   ```
 
 9. When it comes time to access the data you backed up, you can fire up a new EC2 instance and launch the NEXT system using, again, the following command:
 
-    ```
+    ``` shell
     $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] launch [cluster-name]
     ```
   After a few minutes, when the system is back online, you can verify that this is a fresh NEXT installation, navigate to the experiment dashboard and see that it does not reflect our past simulations:
@@ -114,11 +114,11 @@ The next [NEXT tutorial demonstrates how to replicate the experiments](https://g
   http://your_public_ec2_DNS_here:8000/dashboard/experiment_list
   ```
   You can restore your database with the contents of your previous backup using:
-  ```
+  ``` shell
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] --backup-filename=[backup-filename] restore [cluster-name]
   ```
   Using our previous backup example, the command is:
-  ```
+  ``` shell
   $ python next_ec2.py --key-pair=my_aws_key --identity-file=/home/username/Downloads/my_aws_key.pem \
   --backup-filename=next_tutorial_backup_db.tar.gz restore [cluster-name]
   ```
