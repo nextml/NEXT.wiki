@@ -10,6 +10,19 @@ The purpose of this quickstart is to clearly outline the steps involved in creat
 
 2. Follow the on-screen instructions until you are logged into the AWS console.
 
+### Summary
+Running the below will get you set up to run NEXT experiments. Each step is described in detail below.
+
+``` shell
+export AWS_ACCESS_KEY_ID=[access-key]
+export AWS_SECRET_ACCESS_KEY=[secret-key]
+export KEY_FILE=/Users/scott/Classes/security/AWS/next_key_scott.pem  # the path to the key
+export KEY_PAIR=next_key_scott  # the key I downloaded is next_key_scott.pem
+export AWS_BUCKET_NAME=[buckid]
+```
+
+Running these commands will get you setup to use NEXT, and prepared to run the examples.
+
 ### Create an access key
 
 1. Go to the **Security Credentials** in the dropdown under your name.
