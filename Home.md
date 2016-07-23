@@ -24,8 +24,11 @@ This tutorial will walk through creating and deploying a NEXT application
   * [1.4: Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.4:-Widget): Widgets are HTML pages that display NEXT queries
   * [1.5 Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.5:-Dashboard): Dashboards are HTML pages that display any desired statistics about your application, including monitoring and timing information as well as mathematical statistics such as a computed embedding
 * [2: Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-2:-EC2-Launch): One way to deploy a NEXT application is on Amazon's EC2
+    * [2.1: EC2 account quick start], a short guide about how to interact with AWS and obtain the key pair/secret access key/etc.
 * [3: Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-3:-Running-an-Experiment): Once NEXT is running, we want to launch an experiment
 * [4: Debugging](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-4:-Debugging): If your code does not work, here's how we debug it
+
+[2.1: EC2 account quick start]:https://github.com/nextml/NEXT/wiki/NEXT-Reference:-AWS-Account-Quickstart
 
 ### Dataflows
 
