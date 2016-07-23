@@ -10,7 +10,6 @@ The purpose of this quickstart is to clearly outline the steps involved in creat
 
 2. Follow the on-screen instructions until you are logged into the AWS console.
 
-
 ### Create an access key
 
 1. Go to the **Security Credentials** in the dropdown under your name.
@@ -61,8 +60,12 @@ where:
 - `[key-file]` is the private `.pem` key file for your key pair
 - `[cluster-name]` is the custom name you create and assign to your cluster
 
-This will print out another environment variable command `export AWS_BUCKET_NAME=[bucket_uid]`.
+This will print out another environment variable command, `export AWS_BUCKET_NAME=[bucket_uid]`.
 
 Once it does, navigate to the S3 Management Console and verify that a bucket named `[bucket_uid]` from above created. 
 
    ![Imgur](http://i.imgur.com/8hoUCe6.png)
+
+Than we run `export NEXT_BACKEND_GLOBAL_HOST=[public-dns]` where `[public-dns]` can be found at `AWS > EC2 > [click on launched instance] > Public DNS` (it's viewable in the footer/menu for the instance).
+
+Once this is done, we are ready to run the examples found in `NEXT/examples`.
