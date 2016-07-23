@@ -14,11 +14,11 @@ The purpose of this quickstart is to clearly outline the steps involved in creat
 
 1. Go to the **Security Credentials** in the dropdown under your name.
 
-   ![Imgur](http://i.imgur.com/rbL5Rg2.png)
+   ![Imgur](http://i.imgur.com/QyWXhpX.png)
 
 2. Click on the **Access Keys (Access Key ID and Secret Access Key)** tab.
 
-   ![Imgur](http://i.imgur.com/z0Ms8ys.png)
+   ![Imgur](http://i.imgur.com/B2vIraP.png)
 
 3. Click the **create new access key** button. In the corresponding pop-up, click **show access keys**. Write your Access Key ID and Secret Access Key down or save them to a secure location for later reference.
 
@@ -28,7 +28,7 @@ The purpose of this quickstart is to clearly outline the steps involved in creat
 
 2. Click on **Security Groups** in the left navbar.
 
-   ![Imgur](http://i.imgur.com/Lxf5bfC.png)
+   ![Imgur](http://i.imgur.com/bleuLq9.png)
 
 3. Click **Create Key Pair** and download your private `.pem` key file. Then use the following command to set the permissions of your private key file so that only you can read it:
    ```
@@ -64,7 +64,7 @@ This will print out another environment variable command, `export AWS_BUCKET_NAM
 
 Once it does, navigate to the S3 Management Console and verify that a bucket named `[bucket_uid]` from above created. 
 
-   ![Imgur](http://i.imgur.com/8hoUCe6.png)
+   ![Imgur](http://i.imgur.com/Z3eAbOm.png)
 
 Than we run `export NEXT_BACKEND_GLOBAL_HOST=[public-dns]` where `[public-dns]` can be found at `AWS > EC2 > [click on launched instance] > Public DNS` (it's viewable in the footer/menu for the instance).
 
