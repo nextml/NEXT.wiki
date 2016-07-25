@@ -40,7 +40,7 @@ format, as described
 
 In our case, this looks like:
 
-```
+``` yaml
 initExp:
   description: Dictionary for initialization of experiment.
   type: dict
