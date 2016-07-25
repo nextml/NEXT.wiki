@@ -1,15 +1,17 @@
 ### Tutorial
 
-* [0: Overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview)
-* [1: Application Development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development)
-  * [1.1: Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms)
-  * [1.2: Interface](https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface)
-  * [1.3: Application Code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code)
-  * [1.4: Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget)
-  * [1.5 Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard)
-* [2: Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-EC2-Launch)
-* [3: Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment)
-* [4: Debugging](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Debugging)
+1. [Overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview)
+3. [Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-EC2-Launch)
+4. [Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment)
+5. [Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms)
+  * [Arguments](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms-Arguments)
+  * [Example](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms-Example)
+6. [Application Development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development)
+  * [Interface](https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface)
+  * [Application Code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code)
+  * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget)
+  * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard)
+7. [Debugging](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Debugging)
 
 ### Dataflows
 
