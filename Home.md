@@ -23,12 +23,14 @@ This tutorial will walk through creating and deploying a NEXT application
 
 ### Documentation
 1. [Algorithm development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms): Algorithms are the mathematical heart of an appliction
-2. [Application development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development): Here we cover the steps to writing a NEXT application
+  * [Arguments](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Arguments)
+  * [Example](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Example)
+3. [Application development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development): Here we cover the steps to writing a NEXT application
   * [Interface](https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface): The interface defines your application's required inputs and outputs
   * [Application Code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code): The application code itself is the glue that allows a single uniform interface across many algorithms within an application
   * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget): Widgets are HTML pages that display NEXT queries
   * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard): Dashboards are HTML pages that display any desired statistics about your application, including monitoring and timing information as well as mathematical statistics such as a computed embedding
-2. [Debugging](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Debugging): If your code does not work, here's how we debug it
+4. [Debugging](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Debugging): If your code does not work, here's how we debug it
 
 [EC2 account quick start]:https://github.com/nextml/NEXT/wiki/NEXT-Reference:-AWS-Account-Quickstart
 
