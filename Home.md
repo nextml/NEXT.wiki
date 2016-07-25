@@ -21,28 +21,46 @@ This tutorial will walk through creating and deploying a NEXT application
     * [EC2 account quick start], a short guide about how to interact with AWS and obtain the key pair/secret access key/etc.
 3. [Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment): Once NEXT is running, we want to launch an experiment
 
-### Documentation
+### Development tutorial
 An *application* defines the interface the user sees: should they answer
 pairwise comparisions or triplets?
 
 An *algorithm* decides which target index to show the user.
 
-1. [Algorithm
-   development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms):
-   Algorithms are the mathematical heart of an appliction. Here we describe the
-   basics of an algorithm and how one may adapt for NEXT.
-  * [Arguments](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Arguments):
-    We verify that all arguments and return statements to algorithms take a
-    particular form.
-  * [Example](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Example):
-  We have developed an example algorithm for use in NEXT.
-3. [Application development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development): Here we cover the steps to writing a NEXT application
-  * [Interface](https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface): The interface defines your application's required inputs and outputs
-  * [Application Code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code): The application code itself is the glue that allows a single uniform interface across many algorithms within an application
-  * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget): Widgets are HTML pages that display NEXT queries
-  * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard): Dashboards are HTML pages that display any desired statistics about your application, including monitoring and timing information as well as mathematical statistics such as a computed embedding
-4. [Debugging](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Debugging): If your code does not work, here's how we debug it
+1. [Develop new application]: Here we cover the steps to writing a NEXT application
+  * [Algorithm]: We describe how an algorithm is called.
+  * [Interface]: The interface defines your application's required inputs and outputs
+  * [Application Code]: The application code itself is the glue that allows a
+    single uniform interface across many algorithms within an application
+  * [Widgets]: Widgets are HTML pages that display NEXT queries
+  * [Dashboard]: Dashboards are HTML pages that display any desired statistics
+    about your application, including monitoring and timing information as well
+    as mathematical statistics such as a computed embedding
+2. [Add algorithms to existing application]:
+   Here we cover adding an algorithm to an existing app and  describe the
+   basics of an algorithm and how one may adapt an existing algorithm for NEXT
+   use (including a brief description of the arguments).
+  * To develop an algorithm we need 4 functions: [initExp], [getQuery],
+    [processAnswer], [getModel]. We describe what how these function operatate
+    and what they do.
+  * [Example]: We have developed an example algorithm for use in NEXT.
+3. [Debugging]: If your code does not work, here's how we debug it
 
+
+[Develop new application]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development
+[Interface]:https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface
+[Application Code]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code
+[Widgets]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget
+[Dashboard]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard
+[Add algorithms to existing application]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms
+[Algorithm]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-interface
+[initExp]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-initExp
+[getQuery]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-getQuery
+[processAnswer]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-processAnswer
+[getModel]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-getModel
+[Arguments]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Arguments
+[Example]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Example
+[Debugging]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Debugging
 [EC2 account quick start]:https://github.com/nextml/NEXT/wiki/NEXT-Reference:-AWS-Account-Quickstart
 
 ### Dataflows
