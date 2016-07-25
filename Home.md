@@ -16,17 +16,17 @@ We anticipate NEXT users being primarily algorithm developers.
 
 This tutorial will walk through creating and deploying a NEXT application
 
-* [0: Overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-0:-Overview): Start here to get a broad overview of the concepts and components involved in NEXT
-* [1: Application Development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.0:-Application-Development): Here we cover the steps to writing a NEXT application
-  * [1.1: Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.1:-Algorithms): Algorithms are the mathematical heart of an appliction
-  * [1.2: Interface](https://github.com/nextml/NEXT/wiki/Next-Tutorial-Part-1.2:-Interface): The interface defines your application's required inputs and outputs
-  * [1.3: Application Code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.3:-Application-Code): The application code itself is the glue that allows a single uniform interface across many algorithms within an application
-  * [1.4: Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.4:-Widget): Widgets are HTML pages that display NEXT queries
-  * [1.5 Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.5:-Dashboard): Dashboards are HTML pages that display any desired statistics about your application, including monitoring and timing information as well as mathematical statistics such as a computed embedding
-* [2: Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-2:-EC2-Launch): One way to deploy a NEXT application is on Amazon's EC2
+* [0: Overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview): Start here to get a broad overview of the concepts and components involved in NEXT
+* [1: Application Development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development): Here we cover the steps to writing a NEXT application
+  * [1.1: Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms): Algorithms are the mathematical heart of an appliction
+  * [1.2: Interface](https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface): The interface defines your application's required inputs and outputs
+  * [1.3: Application Code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code): The application code itself is the glue that allows a single uniform interface across many algorithms within an application
+  * [1.4: Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget): Widgets are HTML pages that display NEXT queries
+  * [1.5 Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard): Dashboards are HTML pages that display any desired statistics about your application, including monitoring and timing information as well as mathematical statistics such as a computed embedding
+* [2: Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-EC2-Launch): One way to deploy a NEXT application is on Amazon's EC2
     * [2.1: EC2 account quick start], a short guide about how to interact with AWS and obtain the key pair/secret access key/etc.
-* [3: Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-3:-Running-an-Experiment): Once NEXT is running, we want to launch an experiment
-* [4: Debugging](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-4:-Debugging): If your code does not work, here's how we debug it
+* [3: Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment): Once NEXT is running, we want to launch an experiment
+* [4: Debugging](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Debugging): If your code does not work, here's how we debug it
 
 [2.1: EC2 account quick start]:https://github.com/nextml/NEXT/wiki/NEXT-Reference:-AWS-Account-Quickstart
 
