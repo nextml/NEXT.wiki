@@ -22,9 +22,20 @@ This tutorial will walk through creating and deploying a NEXT application
 3. [Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment): Once NEXT is running, we want to launch an experiment
 
 ### Documentation
-1. [Algorithm development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms): Algorithms are the mathematical heart of an appliction
-  * [Arguments](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Arguments)
-  * [Example](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Example)
+An *application* defines the interface the user sees: should they answer
+pairwise comparisions or triplets?
+
+An *algorithm* decides which target index to show the user.
+
+1. [Algorithm
+   development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms):
+   Algorithms are the mathematical heart of an appliction. Here we describe the
+   basics of an algorithm and how one may adapt for NEXT.
+  * [Arguments](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Arguments):
+    We verify that all arguments and return statements to algorithms take a
+    particular form.
+  * [Example](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Example):
+  We have developed an example algorithm for use in NEXT.
 3. [Application development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development): Here we cover the steps to writing a NEXT application
   * [Interface](https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface): The interface defines your application's required inputs and outputs
   * [Application Code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code): The application code itself is the glue that allows a single uniform interface across many algorithms within an application
