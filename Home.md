@@ -22,10 +22,11 @@ This tutorial will walk through creating and deploying a NEXT application
 3. [Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment): Once NEXT is running, we want to launch an experiment
 
 ### Development tutorial
-An *application* defines the interface the user sees: should they answer
+* An *application* defines the interface the user sees: should they answer
 pairwise comparisions or triplets?
-
-An *algorithm* decides which target index to show the user.
+* An *algorithm* decides which target index to show the user.
+* *Targets* are the items a user sees, with potentially more information (e.g., both
+a filename and a feature vector for that target).
 
 1. [Develop new application]: Here we cover the steps to writing a NEXT application
   * [Algorithm]: We describe how an algorithm is called.
