@@ -1,3 +1,4 @@
+## Basics
 Recall that an algorithm consists of 4 basic functions: 
 
 * `initExp`: Receive the initial parameters with which to run an experiment
@@ -30,6 +31,9 @@ getModel()
 ```
 
 This is how converting simulation code to NEXT code goes; do this step first.
+
+#### Debugging note
+You can use `utils.debug_print` to print when `docker_login`'d. This prints in yellow, and optionally any color.
 
 ### Arguments
 *note: use other algorithms inside your app as an example!*
