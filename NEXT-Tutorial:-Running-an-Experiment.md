@@ -30,8 +30,11 @@ The experiment list:<br>
 The question that a participant in your experiment will see:<br>
 <img src="http://i.imgur.com/jfPoNKK.png" width="20%" />
 
-## Other experiments
-### Algorithm designer
+*Note: many examples of launching experiments are available at [`NEXT/examples`],
+for example [`NEXT/examples/cartoon_dueling/experiment_dueling.py`]. Running these
+files will launch an experiment for you.*
+
+## Notes for algorithm designer
 Launching other experiments can be adapted from the examples. Given that you want to run under a specific app, the `experiment_<app>.py` shouldn't change too much -- values should be changed. To add your algorithm to the algorithms this experiment chooses from, add your algorithm in `alg_list` by editing the list that includes algorithm titles.
 
 ``` python
@@ -43,6 +46,7 @@ alg_ids = ['RandomSampling', 'CrowdKernel', 'yourAlg']
 ```
 
 More documentation on developing an algorithm can be found in [Algorithms].
-
+[`NEXT/examples/cartoon_dueling/experiment_dueling.py`]:https://github.com/nextml/NEXT/blob/master/examples/cartoon_dueling/experiment_dueling.py
+[`NEXT/examples`]:https://github.com/nextml/NEXT/tree/master/examples
 [Algorithms]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.1:-Algorithms
 [AWS account quickstart]:https://github.com/nextml/NEXT/wiki/NEXT-Reference:-AWS-Account-Quickstart
