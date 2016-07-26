@@ -15,6 +15,9 @@ Note that it is possible to define algorithms custom to your algorithm. We discu
 
 More detail on how values are specified in Algs.yaml can be found at [pijemont], a library that Daniel developed.
 
+## Return value
+Note that the return value is also specified in Algs.yaml. See pijemont for more detail.
+
 ## Using specific values later
 *Note: this is a brief description of the [Butler API].*
 
