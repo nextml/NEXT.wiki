@@ -60,6 +60,27 @@ depending on the function.  We describe all of these things now:
   * A dictionary of arguments that will be passed on to each of the
   algorithms' `initExp` functions in turn as keyword arguments.
 
+``` python
+    def initExp(self, butler, args):
+        # Save the target set
+        if 'targetset' in args['args']['targets'].keys():
+            n  = len(args['args']['targets']['targetset'])
+            self.TargetManager.set_targetset(exp_uid, args['args']['targets']['targetset'])
+
+            # Compute the number of targets and dimension of features
+            # from the targetset and save them as well
+	    
+            d = len(args['args']['targets']['targetset'][0]['meta']['features'])
+            args['args']['n'] = n
+            args['args']['d'] = d
+            del args['args']['targets']
+
+        # Algorithm initExp functions need only n as an argument, 
+        alg_args = {'n':args['args']['n']}
+	
+        return args,alg_args
+```
+
 ### `getQuery`: 
 
 The application-level `getQuery` function is called **after** an
@@ -84,6 +105,17 @@ algorithm has been selected to handle the query and that algorithm's
   metadata about the query (its uid, participant uid, experiment uid,
   etc.), stored in `butler.queries`, and passed on to the user
   (possibly via a widget if requested--see the next section).
+
+``` python
+    def getQuery(self, butler, query_request, alg_response):
+        # Get the information about the target they want
+        target  = self.TargetManager.get_target_item(exp_uid, alg_response)
+	
+	# Don't pass on the feature vector information, since this is probably large
+        del target['meta']
+	
+        return {'target':target,'labels':butler.experiment.get(key='labels')}
+```
 
 ### `processAnswer`:
 
@@ -111,6 +143,22 @@ the answer is passed to the appropriate algorithm.
     appropriate algorithm's `processAnswer` function as keyword
     arguments.
   
+``` python
+    def processAnswer(self, butler, query, answer):
+        target = query['target']
+        target_label = answer['args']['target_label']
+     
+        # Log the model for each algorithm every ~25 queries
+        num_reported_answers = butler.experiment.increment(key='num_reported_answers_for_' + query['alg_label'])
+        if (num_reported_answers + 1) % 25 == 0:
+            butler.job('getModel', json.dumps({'exp_uid':exp_uid,'args':{'alg_label':query['alg_label'], 'logging':True}}))
+
+        algs_args_dict = {'target_index':target['target_id'],'target_label':target_label}
+        query_update = {'target_index':target['target_id'],'target_label':target_label}
+        return query_update,algs_args_dict
+```
+
+
 ### `getModel`: 
 
 The application-level `getModel` function is called **after** the
@@ -131,64 +179,6 @@ algorithm's `getModel` function has been called.
   * A dictionary containing all the information needed to display the
   model to an experimenter (either as a string or on a dashboard--see
   section 1.5).  
-
-
-We now go through the implementation of each of these functions in turn: 
-
-### `initExp`: 
-
-``` python
-    def initExp(self, butler, args):
-        # Save the target set
-        if 'targetset' in args['args']['targets'].keys():
-            n  = len(args['args']['targets']['targetset'])
-            self.TargetManager.set_targetset(exp_uid, args['args']['targets']['targetset'])
-
-            # Compute the number of targets and dimension of features
-            # from the targetset and save them as well
-	    
-            d = len(args['args']['targets']['targetset'][0]['meta']['features'])
-            args['args']['n'] = n
-            args['args']['d'] = d
-            del args['args']['targets']
-
-        # Algorithm initExp functions need only n as an argument, 
-        alg_args = {'n':args['args']['n']}
-	
-        return args,alg_args
-```
-
-### `getQuery`: 
-
-``` python
-    def getQuery(self, butler, query_request, alg_response):
-        # Get the information about the target they want
-        target  = self.TargetManager.get_target_item(exp_uid, alg_response)
-	
-	# Don't pass on the feature vector information, since this is probably large
-        del target['meta']
-	
-        return {'target':target,'labels':butler.experiment.get(key='labels')}
-```
-
-### `processAnswer`:
-
-``` python
-    def processAnswer(self, butler, query, answer):
-        target = query['target']
-        target_label = answer['args']['target_label']
-     
-        # Log the model for each algorithm every ~25 queries
-        num_reported_answers = butler.experiment.increment(key='num_reported_answers_for_' + query['alg_label'])
-        if (num_reported_answers + 1) % 25 == 0:
-            butler.job('getModel', json.dumps({'exp_uid':exp_uid,'args':{'alg_label':query['alg_label'], 'logging':True}}))
-
-        algs_args_dict = {'target_index':target['target_id'],'target_label':target_label}
-        query_update = {'target_index':target['target_id'],'target_label':target_label}
-        return query_update,algs_args_dict
-```
-
-### `getModel`:
 
 ``` python
     def getModel(self, butler, args, alg_response):
