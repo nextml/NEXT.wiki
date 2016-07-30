@@ -51,6 +51,6 @@ The components of the application are:
 
 * [Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms), found in the `/algs` directory
 * [Application interface](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-interface), found in `PoolBasedBinaryClassification.yaml`
-* [Application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code), found in PoolBasedBinaryClassification.py
+* [Application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code), found in `PoolBasedBinaryClassification.py`
 * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widgets), found in `widgets/`.
 * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard), found in `dashboard/`
