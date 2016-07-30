@@ -11,13 +11,14 @@
   * [Application Code]
   * [Widgets]
   * [Dashboard]
+  * [Writing your own application](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-New)
 2. [Add algorithms to existing application]
   * [initExp], [getQuery], [processAnswer], [getModel]
   * [Example]
 3. [Debugging]
 
 
-[Algorithm]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-interface
+[Algorithm]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms
 [initExp]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-initExp
 [getQuery]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-getQuery
 [processAnswer]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-processAnswer
