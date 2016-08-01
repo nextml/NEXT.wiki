@@ -1,50 +1,79 @@
 ## NEXT Overview
 
-NEXT consists of three main layers of code: 
+NEXT is a framework for running active learning experiments--that is,
+machine learning experiments that cleverly decide what question to ask
+next.
 
-* [Applications](#applications): An application corresponds to a specific machine learning task, such as classification. 
-* [Algorithms](#algorithms): A specific implementation of an active (or passive) learning _algorithm_ for a specific machine learning application. For example, a pool based active SVM[[insert link]] is an _algorithm_ for a classification application.
-* [Internals](#internals): 
+### NEXT Architecture
 
-## Algorithms
+**Applications:** The fundamental notion in NEXT is an **application**, which
+corresponds to a particular machine learning task such as
+classification or ((another example)).
 
-### What is an Algorithm in NEXT?
+**Algorithms:** The particular mathematical computations that an application uses to
+choose the next question to ask are contained in that application's
+various **algorithms**.  For example, an implementation of active SVM
+could be an *algorithm* for the NEXT classification *application*.
 
-An **algorithm** in NEXT is the code that implements an active learning algorithm.  Usually, this is an algorithm that asks questions to users in order to learn about something, and that can intelligently decide what question to ask next in order to get the most information.  
+**Experiments:** After you get NEXT is running, you can then start up an **experiment**
+which is an instance of a particular application that can serve
+queries and receive and process responses to those queries.  For
+example, one running experiment might serve pages that look like this:
 
-### Algorithm Functions
+![Example of cardinal bandits experiment](https://github.com/nextml/caption-contest-data/blob/master/adaptive-only-contests/528/example_query.png)
 
-Every algorithm must include four basic functions: 
+**The five functions:** To this end, every application supports five functions:
 
-* `initExp`: Receive the initial parameters with which to run an experiment (e.g. what are the objects it should ask about)
-* `getQuery`: Get the next question to ask
-* `processAnswer`: Receive an answer to a question
-* `getModel`: Provide its guess for the answer using the information it has received thus far
+* `initExp`: This function starts a new experiment using supplied
+  initial parameters (e.g. the objects we are classifying and the list
+  of possible classes)
 
-## Applications
+* `getQuery`: This function returns the next question that the user
+  should answer
 
-### What is an Application in NEXT?
+* `processAnswer`: This function is called when the user answers a
+  question
 
-An **application** is code that implements a particular experimental setup.  For example: 
+* `getModel`: This function returns the current best guess for the
+  final answer (whatever that means for a given application) using the
+  information it has received thus far (e.g. the current guess for the
+  classification of all the objects)
 
-* "Show the user two images and ask them to choose which is better" (the built-in Dueling Bandits application)
-* "Show the user an image and ask them to select which of several text descriptions best matches it" (the Cardinal Bandits application).  
+* `getStats`: This function is used to access any information that was
+  stored during the course of the experiment, such as timing
+  information (to help analyze whether the system is being overloaded
+  with too many queries), the current state of the predictive model
+  generated from the experiment, as well as other information specific
+  to the application.
 
-NEXT has a few applications built in, which can be found in `/next/apps/Apps`:
+### NEXT system overview
 
-* `PoolBasedTripletMDS`: "Here is an object (image, text, whatever);
-  which of these other two objects is more similar to it?"
+In the top-level NEXT directory, you find five folders:
 
-* `PoolBasedBinaryClassification`: "Here is an object and a
-  description.  Choose 'yes' or 'no' according to whether the object
-  satisfies the description (for example, "Here are a bunch of
-  pictures; say whether each one has a cat in it").
+* `/ec2`: This folder contains scripts that will take your Amazon AWS
+  credentials and start a machine on EC2 running NEXT.  You can learn
+  how to use these
+  [here](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-EC2-Launch)
 
-* `CardinalBanditsPureExploration`: "Here is an object; rate it on a
-  scale of 1-10"
+* `/examples`: This follder contains scripts that will take in the
+  hostname of a machine running NEXT (such as a machine started with
+  the scripts mentioned above).  A tutorial covering how to use these
+  is
+  [here](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment)
 
-* `DuelingBanditsPureExploration`: "Here are two objects; pick one of
-  them (according to some specified rule)."
+* `/apps`: This folder contains all of the applications built into
+  NEXT.  If you want to add an algorithm, you will put it in a new
+  directory inside this folder.  A tutorial 
+
+* `/next`: NEXT internals live here.  
+
+* `/local`: This folder contains some experimental scripts for
+  launching NEXT on a non-EC2 machine (with the right permissions,
+  dependencies installed, etc.)
+
+## DELETE EVERYTHING AFTER THIS LINE
+
+******************************
 
 ### Application components
 

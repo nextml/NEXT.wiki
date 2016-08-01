@@ -1,4 +1,4 @@
-### Tutorial
+### First steps
 
 1. [Overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview)
 2. [Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-EC2-Launch)
