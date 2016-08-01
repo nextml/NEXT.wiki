@@ -24,8 +24,7 @@ tests/
 
 The components of the application are: 
 
-*`PoolBasedBinaryClassification.yaml`: In this yaml file, we specify and document the interface, for each of the major NEXT api functions, namely `initExp`, `getQuery`, `processAnswer`, `getModel`, `getStats` contained in the main application file, `PoolBasedBinaryClassification.py`.
-[Learn more about the application interface](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Interface).
+* `PoolBasedBinaryClassification.yaml`: In this yaml file, we specify and document the interface, for each of the major NEXT api functions, namely `initExp`, `getQuery`, `processAnswer`, `getModel`, `getStats` contained in the main application file, `PoolBasedBinaryClassification.py`. [Learn more about the application interface](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Interface).
 * `PoolBasedBinaryClassification.py`: This is the main application file and contains the majority of the code that stores [targets](), calls [algorithms](), runs [asynchronous jobs](), updates [internal models](), initializes [internal variables](), among other tasks. 
 [Learn more about the application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code)
 * `algs/Algs.yaml`: Analogous to `PoolBasedBinaryClassification.yaml`, this file defines the interface for the four algorithm functions `initExp`, `getQuery`, `processAnswer`, and `getModel`, which get called by the corresponding functions in `PoolBasedBinaryClassification.py` and are defined in the algorithm files.  
