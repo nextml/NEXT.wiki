@@ -1,20 +1,6 @@
 ![Example of cardinal bandits experiment](https://github.com/nextml/caption-contest-data/blob/master/adaptive-only-contests/528/example_query.png)
 
-NEXT has a few applications built in, which can be found in `/next/apps/Apps`:
 
-* `PoolBasedTripletMDS`: "Here is an object (image, text, whatever);
-  which of these other two objects is more similar to it?"
-
-* `PoolBasedBinaryClassification`: "Here is an object and a
-  description.  Choose 'yes' or 'no' according to whether the object
-  satisfies the description (for example, "Here are a bunch of
-  pictures; say whether each one has a cat in it").
-
-* `CardinalBanditsPureExploration`: "Here is an object; rate it on a
-  scale of 1-10"
-
-* `DuelingBanditsPureExploration`: "Here are two objects; pick one of
-  them (according to some specified rule)."
 
 In this tutorial, we will walk through the implementation of
 PoolBasedBinaryClassification.
