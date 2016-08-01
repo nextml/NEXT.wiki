@@ -12,14 +12,14 @@ PoolBasedBinaryClassification.py
 algs/
   Algs.yaml
   RandomSamplingLinearLeastSquares/
-    RandomSamplingLinearLeastSquares.py    
+    RandomSamplingLinearLeastSquares.py  
+widgets/
+  getQuery_widget.html  
 dashboard/
   Dashboard.py
   PoolBasedBinaryClassification.html
 tests/
   test_api.py
-widgets/
-  getQuery_widget.html
 ```
 
 The components of the application are: 
@@ -30,9 +30,7 @@ The components of the application are:
 ~~[Application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code), found in `PoolBasedBinaryClassification.py`~~
 * `algs/Algs.yaml`: Analogous to `PoolBasedBinaryClassification.yaml`, this file defines the interface for the four algorithm functions `initExp`, `getQuery`, `processAnswer`, and `getModel`, which get called by the corresponding functions in `PoolBasedBinaryClassification.py` and are defined in the algorithm files.  
 * `algs/RandomSamplingLinearLeastSquares/RandomSamplingLinearLeastSquares.py`: This is the algorithm file for the specific algorithm called RandomSamplingLinearLeastSquares, which implements the interface from `Algs.yaml`.  In general, one can define several different algorithms for a given application, and these files are where all the mathematics happens.  
-* 
-
-
+* `widgets/getQuery_widget.html`: As explained in the overview, widgets are a graphical, more user-friendly interface for displaying queries. This file is an HTML template that specifies how a query for the PoolBasedBinaryClassification app should appear.  
 [Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms), found in the `/algs` directory
 * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widgets), found in `widgets/`.
 * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard), found in `dashboard/`.
