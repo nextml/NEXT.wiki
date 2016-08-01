@@ -9,7 +9,7 @@ This directory contains:
 ```
 PoolBasedBinaryClassification.py
 PoolBasedBinaryClassification.yaml
-algs
+algs/
   Algs.yaml
   RandomSamplingLinearLeastSquares/
     RandomSamplingLinearLeastSquares.py    
@@ -28,4 +28,5 @@ The components of the application are:
 * [Application interface](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-interface), found in `PoolBasedBinaryClassification.yaml`
 * [Application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code), found in `PoolBasedBinaryClassification.py`
 * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widgets), found in `widgets/`.
-* [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard), found in `dashboard/`
+* [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard), found in `dashboard/`.
+* [Tests] (https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests), fount in `tests/`.
