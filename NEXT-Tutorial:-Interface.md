@@ -8,7 +8,7 @@
 
 ******************************************************************************************
 
-1. explain how yaml corresponds to json
+1. explain how yaml corresponds to json, getQuery, processAnswer
 2. go through each function (be careful on getQuery)
 3. Segue - application code gets the args of these dictionaries
 
