@@ -76,7 +76,7 @@ Let's go through these in more detail.
                 "test_alg_label": "Test"
             }
         ],
-"algorithm_management_settings": {
+        "algorithm_management_settings": {
             "params": [
                 {
                     "alg_label": "Test", 
@@ -96,35 +96,35 @@ Let's go through these in more detail.
                     "meta": {"features": [-2.5395638631010962, -0.81630235725530886]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
-                    "primary_description": "[-2.5395638631010962, -0.81630235725530886]", 
+                    "primary_description": "0", 
                     "alt_description": "0"
                 }, 
                 {
                     "meta": {"features": [0.081765712519981631, -0.44124813571676558]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
-                    "primary_description": "[0.081765712519981631, -0.44124813571676558]", 
+                    "primary_description": "1", 
                     "alt_description": "1"
                 }, 
                 {
                     "meta": {"features": [1.732757193949362, -1.882925436497801]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
-                    "primary_description": "[1.732757193949362, -1.882925436497801]", 
+                    "primary_description": "2", 
                     "alt_description": "2"
                 }, 
                 {
                     "meta": {"features":[1.0472513721693766, -0.0269086437416216]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
-                    "primary_description": "[1.0472513721693766, -0.0269086437416216]", 
+                    "primary_description": "3", 
                     "alt_description": "3"
                 }, 
                 {
                     "meta": {"features": [-0.39692393718294133, 1.1599476516645877]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
-                    "primary_description": "[-0.39692393718294133, 1.1599476516645877]", 
+                    "primary_description": "4", 
                     "alt_description": "4"
                 }
             ]
