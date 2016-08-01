@@ -1,5 +1,5 @@
 ## Step 4: Write a widget
-
+### Basics
 A NEXT widget is a Jinja template for an HTML chunk.  This template is
 passed in a `query` object which contains all the information needed
 to display the query.
@@ -45,3 +45,9 @@ saved in
 Note that we only need to pass the label to `processAnswer` since all
 the other arguments are either uids or timing information, which we
 said is taken care of by `next_widget`.
+
+### Contents of query
+In [App.py#L156] we see that we add some keys to the `query` dict mentioned above. In this we update `query` with the keys 'participant_uid', 'alg_id', 'exp_uid', 'alg_label', 'timestamp_query_generated' and 'query_uid'.
+
+
+[App.py#L156]:https://github.com/nextml/NEXT/blob/master/next/apps/App.py#L156
