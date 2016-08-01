@@ -30,6 +30,22 @@ An **application** is code that implements a particular experimental setup.  For
 * "Show the user two images and ask them to choose which is better" (the built-in Dueling Bandits application)
 * "Show the user an image and ask them to select which of several text descriptions best matches it" (the Cardinal Bandits application).  
 
+NEXT has a few applications built in, which can be found in `/next/apps/Apps`:
+
+* `PoolBasedTripletMDS`: "Here is an object (image, text, whatever);
+  which of these other two objects is more similar to it?"
+
+* `PoolBasedBinaryClassification`: "Here is an object and a
+  description.  Choose 'yes' or 'no' according to whether the object
+  satisfies the description (for example, "Here are a bunch of
+  pictures; say whether each one has a cat in it").
+
+* `CardinalBanditsPureExploration`: "Here is an object; rate it on a
+  scale of 1-10"
+
+* `DuelingBanditsPureExploration`: "Here are two objects; pick one of
+  them (according to some specified rule)."
+
 ### Application components
 
 An application consists of many pieces, each of which lives in a separate file (or set of files): 
