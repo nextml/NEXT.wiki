@@ -93,28 +93,28 @@ Let's go through these in more detail.
         "targets": {
             "targetset": [
                 {
-                    "meta": {"features": [-2.5395638631010962, -0.81630235725530886]}, 
+                    "meta": {"features": [-2.539, -0.816]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
                     "primary_description": "0", 
                     "alt_description": "0"
                 }, 
                 {
-                    "meta": {"features": [0.081765712519981631, -0.44124813571676558]}, 
+                    "meta": {"features": [0.0817, -0.441]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
                     "primary_description": "1", 
                     "alt_description": "1"
                 }, 
                 {
-                    "meta": {"features": [1.732757193949362, -1.882925436497801]}, 
+                    "meta": {"features": [1.732, -1.882]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
                     "primary_description": "2", 
                     "alt_description": "2"
                 }, 
                 {
-                    "meta": {"features":[1.0472513721693766, -0.0269086437416216]}, 
+                    "meta": {"features":[1.0472, -0.0269]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
                     "primary_description": "3", 
