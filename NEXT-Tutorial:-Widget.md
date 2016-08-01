@@ -7,7 +7,7 @@ to display the query.
 For example, if the `query` object contains a string `instructions`,
 then we can place this string on the page in bold by using:
 
-```
+``` html
 <b>{{query.instructions}}</b>
 ```
 
@@ -28,7 +28,7 @@ So, for a completely bare-bones query page, we could display the image
 (whose URL is in `query.target.url`) and a list of clickable links for
 each of the labels:
 
-```
+``` html
 <img src="{{query.target.url}}" />
 <br />Select a label that matches: <br />
 <ul>
