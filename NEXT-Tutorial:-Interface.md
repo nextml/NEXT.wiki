@@ -107,36 +107,21 @@ Let's go through these in more detail.
                     "alt_description": "1"
                 }, 
                 {
-                    "meta": {
-                        "features": [
-                            1.732757193949362, 
-                            -1.882925436497801
-                        ]
-                    }, 
+                    "meta": {"features": [1.732757193949362, -1.882925436497801]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
                     "primary_description": "[1.732757193949362, -1.882925436497801]", 
                     "alt_description": "2"
                 }, 
                 {
-                    "meta": {
-                        "features": [
-                            1.0472513721693766, 
-                            -0.0269086437416216
-                        ]
-                    }, 
+                    "meta": {"features":[1.0472513721693766, -0.0269086437416216]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
                     "primary_description": "[1.0472513721693766, -0.0269086437416216]", 
                     "alt_description": "3"
                 }, 
                 {
-                    "meta": {
-                        "features": [
-                            -0.39692393718294133, 
-                            1.1599476516645877
-                        ]
-                    }, 
+                    "meta": {"features": [-0.39692393718294133, 1.1599476516645877]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
                     "primary_description": "[-0.39692393718294133, 1.1599476516645877]", 
