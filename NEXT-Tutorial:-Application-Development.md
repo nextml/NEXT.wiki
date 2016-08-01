@@ -1,3 +1,5 @@
+Before you start trying to develop a new application in NEXT, we recommend that you go through the overview and make sure you can launch an instance of NEXT and run one of the existing applications. It is always easier to modify existing application code compared to writing an application from scratch, so we recommend exploring the current applications and seeing if your use case is an easy modification of one of them. Either way, this development tutorial will walk you through the main components of what is contained in an NEXT application.
+
 ![Example of cardinal bandits experiment](https://github.com/nextml/caption-contest-data/blob/master/adaptive-only-contests/528/example_query.png)
 
 
