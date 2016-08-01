@@ -33,15 +33,6 @@ initExp:
                 description: Which algorithm to test against.
                 type: str
 
-        targets:
-          description: targets
-          type: oneof
-          values:
-            targetset:
-              description: A target set.
-              type: file
-              values: []
-
 processAnswer:
   args:
     args:
@@ -63,8 +54,101 @@ getModel:
 ```
 
 
+
 Let's go through these in more detail.
-* `initExp` needs:
+
+* `initExp`: Translated to a JSON object, the following will be posted to a server running NEXT:
+```json
+{
+    "app_id": "PoolBasedBinaryClassification"
+    "args": {
+        "instructions": "You want instructions, here are your test instructions"
+        "debrief": "You want a debrief, here is your test debrief", 
+        "alg_list": [
+            {
+                "alg_label": "Test", 
+                "alg_id": "RandomSamplingLinearLeastSquares", 
+                "test_alg_label": "Test"
+            }, 
+            {
+                "alg_label": "RandomSamplingLinearLeastSquares", 
+                "alg_id": "RandomSamplingLinearLeastSquares", 
+                "test_alg_label": "Test"
+            }
+        ],
+"algorithm_management_settings": {
+            "params": [
+                {
+                    "alg_label": "Test", 
+                    "proportion": 0.2
+                }, 
+                {
+                    "alg_label": "RandomSamplingLinearLeastSquares", 
+                    "proportion": 0.8
+                }
+            ], 
+            "mode": "fixed_proportions"
+        },  
+        "participant_to_algorithm_management": "one_to_many",         
+        "targets": {
+            "targetset": [
+                {
+                    "meta": {"features": [-2.5395638631010962, -0.81630235725530886]}, 
+                    "alt_type": "text", 
+                    "primary_type": "text", 
+                    "primary_description": "[-2.5395638631010962, -0.81630235725530886]", 
+                    "alt_description": "0"
+                }, 
+                {
+                    "meta": {"features": [0.081765712519981631, -0.44124813571676558]}, 
+                    "alt_type": "text", 
+                    "primary_type": "text", 
+                    "primary_description": "[0.081765712519981631, -0.44124813571676558]", 
+                    "alt_description": "1"
+                }, 
+                {
+                    "meta": {
+                        "features": [
+                            1.732757193949362, 
+                            -1.882925436497801
+                        ]
+                    }, 
+                    "alt_type": "text", 
+                    "primary_type": "text", 
+                    "primary_description": "[1.732757193949362, -1.882925436497801]", 
+                    "alt_description": "2"
+                }, 
+                {
+                    "meta": {
+                        "features": [
+                            1.0472513721693766, 
+                            -0.0269086437416216
+                        ]
+                    }, 
+                    "alt_type": "text", 
+                    "primary_type": "text", 
+                    "primary_description": "[1.0472513721693766, -0.0269086437416216]", 
+                    "alt_description": "3"
+                }, 
+                {
+                    "meta": {
+                        "features": [
+                            -0.39692393718294133, 
+                            1.1599476516645877
+                        ]
+                    }, 
+                    "alt_type": "text", 
+                    "primary_type": "text", 
+                    "primary_description": "[-0.39692393718294133, 1.1599476516645877]", 
+                    "alt_description": "4"
+                }
+            ]
+        }, 
+        "failure_probability": 0.01, 
+    }, 
+}
+```
+
   * `labels`: the list of labels (each of which is a string)
   * `targets` the list of targets, each of which should look like `{'url':image_url, 'meta':{'features':[...]}}`
 
