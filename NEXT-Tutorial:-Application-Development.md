@@ -1,9 +1,3 @@
-Throughout this document, we shall be referring to NEXT concepts, which are introduced in the [overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview), which we highly recommend you read first.
-
-A NEXT application corresponds to a kind of experiment, such as "I
-want to show people images and have them select a label for the image
-out of a few choices".
-
 ![Example of cardinal bandits experiment](https://github.com/nextml/caption-contest-data/blob/master/adaptive-only-contests/528/example_query.png)
 
 NEXT has a few applications built in, which can be found in `/next/apps/Apps`:
