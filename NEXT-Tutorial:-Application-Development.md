@@ -23,10 +23,10 @@ widgets/
 ```
 
 The components of the application are: 
-
-* [Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms), found in the `/algs` directory
-* [Application interface](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-interface), found in `PoolBasedBinaryClassification.yaml`
+*`PoolBasedBinaryClassification.yaml`: In this yaml file, we specify and document the interface, for each of the major NEXT api functions, namely `initExp`, `getQuery`, `processAnswer`, `getModel`, `getStats`.   
+~~[Application interface](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-interface), found in `PoolBasedBinaryClassification.yaml`~~
 * [Application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code), found in `PoolBasedBinaryClassification.py`
+* [Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms), found in the `/algs` directory
 * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widgets), found in `widgets/`.
 * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard), found in `dashboard/`.
 * [Tests] (https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests), fount in `tests/`.
