@@ -7,8 +7,8 @@ Every application in NEXT conforms to a fixed directory layout, and the associat
 
 This directory contains: 
 ```
-PoolBasedBinaryClassification.py
 PoolBasedBinaryClassification.yaml
+PoolBasedBinaryClassification.py
 algs/
   Algs.yaml
   RandomSamplingLinearLeastSquares/
@@ -23,10 +23,17 @@ widgets/
 ```
 
 The components of the application are: 
-*`PoolBasedBinaryClassification.yaml`: In this yaml file, we specify and document the interface, for each of the major NEXT api functions, namely `initExp`, `getQuery`, `processAnswer`, `getModel`, `getStats`.   
+*`PoolBasedBinaryClassification.yaml`: In this yaml file, we specify and document the interface, for each of the major NEXT api functions, namely `initExp`, `getQuery`, `processAnswer`, `getModel`, `getStats` contained in the main application file, `PoolBasedBinaryClassification.py`.
 ~~[Application interface](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-interface), found in `PoolBasedBinaryClassification.yaml`~~
-* [Application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code), found in `PoolBasedBinaryClassification.py`
-* [Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms), found in the `/algs` directory
-* [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget), found in `widgets/`.
+* `PoolBasedBinaryClassification.py`: This is the main application file and contains the majority of the code that stores [targets](), calls [algorithms](), runs [asynchronous jobs](), updates [internal models](), initializes [internal variables](), among other tasks. 
+
+~~[Application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code), found in `PoolBasedBinaryClassification.py`~~
+* `algs/Algs.yaml`: Analogous to `PoolBasedBinaryClassification.yaml`, this file defines the interface for the four algorithm functions `initExp`, `getQuery`, `processAnswer`, and `getModel`, which get called by the corresponding functions in `PoolBasedBinaryClassification.py` and are defined in the algorithm files.  
+* `algs/RandomSamplingLinearLeastSquares/RandomSamplingLinearLeastSquares.py`: This is the algorithm file for the specific algorithm called RandomSamplingLinearLeastSquares, which implements the interface from `Algs.yaml`.  In general, one can define several different algorithms for a given application, and these files are where all the mathematics happens.  
+* 
+
+
+[Algorithms](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms), found in the `/algs` directory
+* [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widgets), found in `widgets/`.
 * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard), found in `dashboard/`.
 * [Tests] (https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests), fount in `tests/`.
