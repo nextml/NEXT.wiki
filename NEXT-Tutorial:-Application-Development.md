@@ -35,7 +35,6 @@ The components of the application are:
 ~~[Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widgets), found in `widgets/`.~~
 * `dashboard/Dashboard.py`: By default NEXT provides a dashboard with plots for monitoring frequency and timing of api calls. However other app specific visuals (each of which has it's own `stat_id`), such as model accuracy, embeddings, or rankings are also important to put on the dashboard. `Dashboard.py` is where all additional `stat_id`'s beyond the defaults are defined. For this app, `Dashboard.py` defines one additional `stat_id`, `test_error_multiline_plot` that returns the data needed to generate a test error plot versus number of answered queries.
 * `dashboard/PoolBasedBinaryClassification.html`: This is the HTML representation of the dashboard `stat_id`'s for display. We use the `mpld3` library and provide many examples of plot types.
-
-
-* * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard), found in `dashboard/`.
-* [Tests] (https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests), fount in `tests/`.
+~~[Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard), found in `dashboard/`.~~
+* `tests/test_api.py`: The `test_api.py` should use the python `requests` (or `urllib`) library for testing each application API endpoint. The test file can also be used for load testing and model validation. See [tests]() to learn more about tests.
+~~[Tests] (https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests), fount in `tests/`.~~
