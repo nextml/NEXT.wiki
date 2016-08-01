@@ -60,9 +60,9 @@ Let's go through these in more detail.
 * `initExp`: Translated to a JSON object, the following will be posted to a server running NEXT:
 ```json
 {
-    "app_id": "PoolBasedBinaryClassification"
+    "app_id": "PoolBasedBinaryClassification",
     "args": {
-        "instructions": "You want instructions, here are your test instructions"
+        "instructions": "You want instructions, here are your test instructions",
         "debrief": "You want a debrief, here is your test debrief", 
         "alg_list": [
             {
