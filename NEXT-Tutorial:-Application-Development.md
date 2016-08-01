@@ -2,17 +2,10 @@ Before you start trying to develop a new application in NEXT, we recommend that 
 
 ![Example of cardinal bandits experiment](https://github.com/nextml/caption-contest-data/blob/master/adaptive-only-contests/528/example_query.png)
 
+Every application in NEXT conforms to a fixed directory layout, and the associated application files must be located in `next/apps/Apps` directory. In this tutorial, we will walk through the implementation of PoolBasedBinaryClassification and all it's files are in the directory,
+`next/apps/Apps/PoolBasedBinaryClassification`.
 
-
-In this tutorial, we will walk through the implementation of
-PoolBasedBinaryClassification.
-
-The application has its own directory,
-`/apps/PoolBasedBinaryClassification`, which is where all the
-application-specific code goes.  
-
-This directory looks like: 
-
+This directory contains: 
 ```
 PoolBasedBinaryClassification.py
 PoolBasedBinaryClassification.yaml
