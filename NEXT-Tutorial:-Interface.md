@@ -32,6 +32,36 @@ initExp:
               test_alg_label:
                 description: Which algorithm to test against.
                 type: str
+        targets:
+          description: Experiment targets
+          values:
+            targetset:
+              description: A target set.
+              type: list
+              values: 
+                type: dict
+                values:
+                  primary_description:
+                    type: str
+                    description: The description of the target
+                  alt_description: 
+                    type: str
+                    description: The description of the target
+                  primary_type:
+                    type: str
+                    description: The type of target
+                    values: ["text","image"]
+                  alt_type: 
+                    type: str
+                    description: The description of the target
+                    values: ["text","image"]
+                  features:
+                    type: list
+                    description: Feature vector for this target
+                    values: 
+                      type: num
+
+              
 
 processAnswer:
   args:
@@ -137,7 +167,7 @@ Let's go through these in more detail.
 
 Let us now see how we arrived at this as the input that will initialize the experiment by looking at the YAML specification for `initExp`.  For example, the need for `app_id` is specified in [base.yaml lines 4-6](https://github.com/nextml/NEXT/blob/master/next/apps/base.yaml#L4-L6).  Here, we find the requirement that this value be a string (line 6) and it is mentioned (line 5) that this is the ID (i.e. the name) of the application (so, in our case, "PoolBasedBinaryClassification").  
 
-
+Likewise, 
 
 * `getQuery` needs:
   * `participant_uid`: A string identifying the participant
