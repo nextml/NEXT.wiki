@@ -5,7 +5,9 @@
   like--the **interface**
 * We need code that takes the data out of that request and calls the
   algorithm code--the **application code**.
+
 ******************************************************************************************
+
 This section of the tutorial will discuss the interface specification for an application following the one given in `PoolBasedClassification.yaml`. 
 
 Since many of the inputs are common across all applications, a common set of inputs are described in `next/apps/base.yaml`. This file should not be changed. These specific inputs are described in the [overview](). These are all combined into a interface descriptor file in YAML format, as described
