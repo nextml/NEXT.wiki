@@ -23,8 +23,8 @@ initExp:
       description: Application specific arguments for initExp
       type: dict
       values:
-        failure_probability:
-          description: Confidence of result.
+        d:
+          description: Feature dimension.
           type: num
         alg_list:
           values:
@@ -62,8 +62,9 @@ Let's go through these in more detail.
 {
     "app_id": "PoolBasedBinaryClassification",
     "args": {
-        "instructions": "You want instructions, here are your test instructions",
-        "debrief": "You want a debrief, here is your test debrief", 
+        "instructions": "Example instructions",
+        "debrief": "Example debrief", 
+        "d": 2,
         "alg_list": [
             {
                 "alg_label": "Test", 
@@ -134,11 +135,10 @@ Let's go through these in more detail.
 }
 ```
 
-  * `labels`: the list of labels (each of which is a string)
-  * `targets` the list of targets, each of which should look like `{'url':image_url, 'meta':{'features':[...]}}`
+Let us now see how we arrived at this as the input that will initialize the experiment by looking at the YAML specification for `initExp`.  For example, the need for `app_id` is specified in [base.yaml lines 4-6](https://github.com/nextml/NEXT/blob/master/next/apps/base.yaml#L4-L6).  Here, we find the requirement that this value be a string (line 6) and it is mentioned (line 5) that this is the ID (i.e. the name) of the application (so, in our case, "PoolBasedBinaryClassification").  
 
-  (Note that the number `n` of targets can be deduced from `targets`.)
-  
+
+
 * `getQuery` needs:
   * `participant_uid`: A string identifying the participant
 
