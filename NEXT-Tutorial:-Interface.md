@@ -8,6 +8,11 @@
 
 ******************************************************************************************
 
+1. explain how yaml corresponds to json
+2. go through each function (be careful on getQuery)
+3. Segue - application code gets the args of these dictionaries
+
+
 This section of the tutorial will discuss the interface specification for an application following the one given in `PoolBasedClassification.yaml`. 
 
 Since many of the inputs are common across all applications, a common set of inputs is described in `next/apps/base.yaml` (whose contents are also described [here](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Required-Inputs)). This file should not be changed. All interface files are in a standard YAML format, described [here](https://github.com/daniel3735928559/pijemont#api-dictionary-format).
