@@ -1,4 +1,4 @@
-Throughout this document, we shall be referring to NEXT concepts, which are introduced in the [overview](https://github.com/nextml/NEXT/wiki/NEXT-Overview), which we highly recommend you read first.
+Throughout this document, we shall be referring to NEXT concepts, which are introduced in the [overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview), which we highly recommend you read first.
 
 A NEXT application corresponds to a kind of experiment, such as "I
 want to show people images and have them select a label for the image
