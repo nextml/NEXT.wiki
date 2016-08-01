@@ -8,7 +8,7 @@ next.
 
 **Applications:** The fundamental notion in NEXT is an **application**, which
 corresponds to a particular machine learning task such as
-classification or ((another example)).
+classification or ((TODO: another example)).
 
 **Algorithms:** The particular mathematical computations that an application uses to
 choose the next question to ask are contained in that application's
@@ -63,7 +63,9 @@ In the top-level NEXT directory, you find five folders:
 
 * `/apps`: This folder contains all of the applications built into
   NEXT.  If you want to add an algorithm, you will put it in a new
-  directory inside this folder.  A tutorial 
+  directory inside this folder.  A tutorial covering how to develop
+  applications is found
+  [here](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development)
 
 * `/next`: NEXT internals live here.  
 
@@ -71,33 +73,33 @@ In the top-level NEXT directory, you find five folders:
   launching NEXT on a non-EC2 machine (with the right permissions,
   dependencies installed, etc.)
 
-## DELETE EVERYTHING AFTER THIS LINE
+### Built-in NEXT applications
 
-******************************
+As described above, the `/apps` directory contains all the available
+applications built into NEXT.  These are ((TODO: update descriptions))
 
-### Application components
+* `PoolBasedTripletMDS`: "Here is an object (image, text, whatever);
+  which of these other two objects is more similar to it?"
 
-An application consists of many pieces, each of which lives in a separate file (or set of files): 
+* `PoolBasedBinaryClassification`: "Here is an object and a
+  description.  Choose 'yes' or 'no' according to whether the object
+  satisfies the description (for example, "Here are a bunch of
+  pictures; say whether each one has a cat in it").
 
-* One or more **algorithms** (as above)
-* A **yaml configuration file** describing the required inputs to the four functions 
-* The **main application code**, which includes:
-  * Four functions corresponding to the algorithm functions each of which:
-    * Receives inputs that conform to the specification in the configuration file
-    * Decides which algorithm to invoke
-    * Passes the inputs on to the selected algorithm
-    * Aggregates statistics on algorithm behaviour/timing
-* A **target manager**: Which is a piece of code to manage the objects you are asking the questions about (whether pictures with metadata, strings, or some more complex object)
+* `CardinalBanditsPureExploration`: "Here is an object; rate it on a
+  scale of (e.g.) 1-10"
 
-Optionally, an application may also include: 
+* `DuelingBanditsPureExploration`: "Here are two objects; pick one of
+  them (according to some specified rule)."
 
-* **Widgets**: Interactive web pages to allow users to answer queries
-* **Dashboards**: Web pages to display graphs of the timing information and generated models
+For example, the PoolBasedBinaryClassification application is
+contained in `/apps/PoolBasedBinaryClassification/`.  The algorithms
+for this application are contained in
+`/apps/PoolBasedBinaryClassification/algs/`.  
 
-## Internals
-
-NEXT itself consists of several major components: 
-
-* A **REST API**: NEXT runs a server that has the ability to take HTTP requests such as `your.next.server.com/<experiment_id>/getQuery` and return the response from the appropriate algorithm in JSON format.
-* A **database**: NEXT runs a database in which information about queries may be stored.  For example, your application will send a query in response to a `getQuery` call.  When it later gets a corresponding processAnswer call, it needs to have stored the queries it sent out so that it can match up the answer with the query and update itself accordingly.
-* A **butler**: To aid in accessing the database, all application and algorithm code has access to a "butler" object, which provides easy access to all data stored in the database, as well as the ability to start up secondary jobs in the background.
+If you want to write a new algorithm for this or another existing
+application, use [this
+tutorial](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithms.md).
+If you want to a new application or to heavily modify an existing
+application, go
+[here](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development).
