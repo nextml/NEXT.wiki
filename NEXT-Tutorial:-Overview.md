@@ -2,9 +2,9 @@
 
 NEXT consists of three main layers of code: 
 
-* [Algorithms](#algorithms): The code that does the maths
-* [Applications](#applications): The gateway code to the algorithms
-* [Internals](#internals): The code holding everything together
+* [Applications](#applications): An application corresponds to a specific machine learning task, such as classification. 
+* [Algorithms](#algorithms): A specific implementation of an active (or passive) learning _algorithm_ for a specific machine learning application. For example, a pool based active SVM[[insert link]] is an _algorithm_ for a classification application.
+* [Internals](#internals): 
 
 ## Algorithms
 
