@@ -1,6 +1,6 @@
 ## Step 1: Write some algorithms for your use-case
 
-### Basics
+~~### Basics
 An algorithm is consists of 4 basic functions: 
 * `initExp`: Receive the initial parameters with which to run an experiment. This is called when an experiment is instantiated.
 * `getQuery`: Get the next question to ask. 
@@ -12,6 +12,7 @@ When we're writing an algorithm, we these four functions typically have the foll
 * `getQuery` will be the function in which we have the code to cleverly select the next query to ask about (e.g. to maximise the amount of information acquired from the query).  
 * `processAnswer` will be the function that is called when an answer comes back from the user.  In this function, we will store the answer and may possibly perform some computation to help improve our guesses about future classifications.
 * `getModel` will return the classifier (appropriately specified) as best we can compute it from the data obtained thus far
+~~
 
 For each of these functions, the first step is to define the inputs and outputs
 
