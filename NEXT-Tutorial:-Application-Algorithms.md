@@ -1,4 +1,23 @@
-## Step 1: Write some algorithms for your use-case
+## Algorithms
+
+We will now look at the algorithms for PoolBasedBinaryClassification,
+which are defined in these two files:
+
+```
+PoolBasedBinaryClassification.py
+PoolBasedBinaryClassification.yaml
+algs
+  <b>Algs.yaml</b>
+  RandomSamplingLinearLeastSquares/
+    <b>RandomSamplingLinearLeastSquares.py</b>
+dashboard/
+  Dashboard.py
+  PoolBasedBinaryClassification.html
+tests/
+  test_api.py
+widgets/
+  getQuery_widget.html
+```
 
 ### Basics
 Recall that an algorithm consists of 4 basic functions: 
@@ -15,7 +34,16 @@ When we're writing an algorithm, we these four functions typically have the foll
 * `processAnswer` will be the function that is called when an answer comes back from the user.  In this function, we will store the answer and may possibly perform some computation to help improve our guesses about future classifications.
 * `getModel` will return the classifier (appropriately specified) as best we can compute it from the data obtained thus far
 
-For each of these functions, the first step is to define the inputs and outputs
+The two algorithm-related files correspond to the two tasks of:
+* Defining the inputs and outputs of these four functions
+* Implementing these four functions
+
+The file ``
+
+### `initExp`
+### `getQuery`
+### `processAnswer`
+### `getModel`
 
 #### Exact arguments
 Every algorithm takes in 
