@@ -155,7 +155,7 @@ Let's go through these in more detail.
                     "alt_description": "3"
                 }, 
                 {
-                    "meta": {"features": [-0.39692393718294133, 1.1599476516645877]}, 
+                    "meta": {"features": [-0.396, 1.159]}, 
                     "alt_type": "text", 
                     "primary_type": "text", 
                     "primary_description": "4", 
