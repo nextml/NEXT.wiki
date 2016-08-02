@@ -24,11 +24,12 @@ call them.  They are divided into four basic types:
   provides easy access to documentation on how to call the various
   applications.
 
-Some of the API endpoints require POST requests, in which case their
-arguments should be given as JSON strings.  Endpoints that require GET
-requests take their arguments (where applicable) as part of the URL.
-These arguments will always be denoted with angle brackets as part of
-the path, as in `GET /api/experiment/<exp_uid>`.  
+Some of the API endpoints require POST requests.  The arguments for
+these (unless otherwise specified) should be given as JSON strings.
+Endpoints that require GET requests take their arguments (where
+applicable) as part of the URL.  These arguments will always be
+denoted with angle brackets as part of the path, as in `GET
+/api/experiment/<exp_uid>`.
  
 ### The REST API
 
@@ -80,17 +81,28 @@ the path, as in `GET /api/experiment/<exp_uid>`.
     application that is being used for the experiment.  The
     application will specify the format of this argument.
 
-* `GET /api/experiment/<exp_uid>`: Returns 
+* `GET /api/experiment/<exp_uid>`: Returns (in JSON format) the arguments with which
+  the experiment whose UID is `exp_uid` was initialized.
 
-* `GET /api/experiment/<exp_uid>/logs`: 
+* `GET /api/experiment/<exp_uid>/logs`: Returns (in JSON format) all
+  the logged data associated with the experiment whose UID is
+  `exp_uid`.
+  
+* `GET /api/experiment/<exp_uid>/logs/<log_type>`: Returns (in JSON
+  format) all the logged data of type `log_type` associated with the
+  experiment whose UID is `exp_uid`.
 
-* `GET /api/experiment/<exp_uid>/logs/<log_type>': 
+* `GET /api/experiment/<exp_uid>/participants`: Returns (in JSON
+  format) data about all the participants in the experiment with UID
+  `exp_uid`.
 
-* `GET /api/experiment/<exp_uid>/participants': 
+* `GET /api/database/databasebackup`: Download a zip file of the
+  entire database for the instance of NEXT.
 
-* `GET /api/database/databasebackup': 
-
-* `POST /api/database/databaserestore': 
+* `POST /api/database/databaserestore`: This POST request requires a
+  file upload, with the file named primary_file being a zip file.  It
+  will restore the entire database for the instance of NEXT to the
+  state in the supplied zip file.  
 
 ### The dashboard API
 
