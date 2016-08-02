@@ -139,4 +139,10 @@ denoted with angle brackets as part of the path, as in `GET
 * `GET /assistant/doc/<app_id>/<format>`: Returns the documentation
   for what arguments are required by the five basic application
   functions, `initExp`, `getQuery`, `processAnswer`, `getModel`, and
-  `getStats`.
+  `getStats`.  How this is displayed depends on the value of `format`:
+
+  * `pretty` will cause this to return an HTML page with the
+    documentation rendered in a human-readable way.
+
+  * `raw` will cause this to return a JSON string that defines the
+    interface.
