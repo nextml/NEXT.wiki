@@ -23,11 +23,89 @@ call them.  They are divided into four basic types:
 * `/assistant/...` is the root path for the **assistant** which
   provides easy access to documentation on how to call the various
   applications.
+
+Some of the API endpoints require POST requests, in which case their
+arguments should be given as JSON strings.  Endpoints that require GET
+requests take their arguments (where applicable) as part of the URL.
+These arguments will always be denoted with angle brackets as part of
+the path, as in `GET /api/experiment/<exp_uid>`.  
  
 ### The REST API
 
+* `POST /api/experiment`: Initializes an experiment with the supplied
+  parameters.
+
+  **Arguments:**
+  
+  * `app_id`: The name of an application in NEXT
+  (e.g. PoolBasedBinaryClassification)
+  
+  * `args`: The arguments for the specified application's `initExp`
+    function.  The particular application will specify the format of
+    this argument.
+
+* `POST /api/experiment/getQuery`: Gets a query from a currently
+  running experiment.
+
+  **Arguments:**
+
+  * `exp_uid`: The UID of the experiment for which you wish to get a
+    query.
+
+  * `args`: The arguments for the `getQuery` function of the
+    application that is being used for the experiment.  The
+    application will specify the format of this argument.
+
+* `POST /api/experiment/processAnswer`: Returns an answer to a query
+  that was asked as part of a currently running experiment.
+
+  **Arguments:**
+
+  * `exp_uid`: The UID of the experiment for which you are answering a
+    query.
+
+  * `args`: The arguments for the `processAnswer` function of the
+    application that is being used for the experiment.  The
+    application will specify the format of this argument.
+
+* `POST /api/experiment/getModel`: Gets the current model generated
+  from the already-answered queries in a particular experiment.
+
+  **Arguments:**
+
+  * `exp_uid`: The UID of the experiment for which you wish to get the
+    model.
+
+  * `args`: The arguments for the `getModel` function of the
+    application that is being used for the experiment.  The
+    application will specify the format of this argument.
+
+* `GET /api/experiment/<exp_uid>`: Returns 
+
+* `GET /api/experiment/<exp_uid>/logs`: 
+
+* `GET /api/experiment/<exp_uid>/logs/<log_type>': 
+
+* `GET /api/experiment/<exp_uid>/participants': 
+
+* `GET /api/database/databasebackup': 
+
+* `POST /api/database/databaserestore': 
+
 ### The dashboard API
+
+* `GET /dashboard/experiment_list`: 
+
+* `GET /dashboard/get_stats`: 
+
+* `GET /dashboard/system_monitor`: 
+
+* `GET /dashboard/experiment_dashboard/<exp_uid>/<app_id>`: 
 
 ### The query page API
 
+* `GET /query/query_page/<page>/<exp_uid>`: 
+
 ### The assistant
+
+* `GET /assistant/doc/<app_id>/<format>`: 
