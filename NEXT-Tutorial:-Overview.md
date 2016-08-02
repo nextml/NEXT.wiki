@@ -36,15 +36,38 @@ example, one running experiment might serve pages that look like this:
 
 * `getModel`: This function returns the current best guess for the
   final answer (whatever that means for a given application) using the
-  information it has received thus far (e.g. the current guess for the
-  classification of all the objects).
+  information it has received thus far (e.g. the mathematical
+  representation of the classifier that has been learned thus far).
 
 * `getStats`: This function is used to access any information that was
   stored during the course of the experiment, such as timing
   information (to help analyze whether the system is being overloaded
   with too many queries), the current state of the predictive model
-  generated from the experiment, as well as other information specific
-  to the application.
+  generated from the experiment (e.g. the current guess for the
+  classification of all the objects), as well as other information
+  specific to the application.
+
+Typically, the running of an experiment will go:
+
+* Experimenter calls `initExp` with the appropriate parameters to kick
+  off their experiment.
+
+* An experiment participant makes a `getQuery` call (usually by going
+  to a webpage) which gives them a question.
+
+* They answer the question (usually by clicking something on the
+  webpage) which makes a `processAnswer` call to send back the answer
+  to NEXT, and then makes another `getQuery` call.
+
+* This is repeated across several users (possibly in parallel).
+
+* When the experiment is over, the experimenter calls `getModel` to
+  see the result (e.g. the classifier that has been learned from the
+  queries).  They may also call `getStats` (usually by going to a
+  "dashboard" webpage (described elsewhere)) which will display
+  statistics about the experiment including timing information, how
+  many queries were answered, and, e.g., how the classifier is
+  classifying all the objects in the experiment.
 
 **API:** Once NEXT is running on a machine, you can use the NEXT API
   to call its various functions, including the five functions above

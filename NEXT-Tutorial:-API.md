@@ -106,18 +106,37 @@ denoted with angle brackets as part of the path, as in `GET
 
 ### The dashboard API
 
-* `GET /dashboard/experiment_list`: 
+* `GET /dashboard/experiment_list`: Returns a webpage with the list of
+  all currently running experiments.
 
 * `GET /dashboard/get_stats`: 
 
-* `GET /dashboard/system_monitor`: 
+* `GET /dashboard/system_monitor`: Returns a webpage with links to
+  monitoring information for the various systems NEXT uses interally
+  (MongoDB, RabbitMQ, and Docker).
 
-* `GET /dashboard/experiment_dashboard/<exp_uid>/<app_id>`: 
+* `GET /dashboard/experiment_dashboard/<exp_uid>/<app_id>`: Returns a
+  webpage displaying stats about the experiment with UID `exp_uid` in
+  graphical format, as defined by the application's dashboard code.
 
 ### The query page API
 
-* `GET /query/query_page/<page>/<exp_uid>`: 
+* `GET /query/query_page/<page>/<exp_uid>`: Returns a webpage which
+  allows you to answer queries for the experiment with UID `exp_uid`.
+  The `page` argument allows you to choose the wrapper HTML page
+  around the queries that are being displayed (which, for example, may
+  display the instructions in different ways).  By default, NEXT
+  supports two values for this argument:
+
+  * `query_page`: A simple page with just the instructions
+    and the query.
+
+  * `query_page_popup`: A page without the instructions, but with a
+    button to open a modal dialog displaying the instructions.  
 
 ### The assistant
 
-* `GET /assistant/doc/<app_id>/<format>`: 
+* `GET /assistant/doc/<app_id>/<format>`: Returns the documentation
+  for what arguments are required by the five basic application
+  functions, `initExp`, `getQuery`, `processAnswer`, `getModel`, and
+  `getStats`.
