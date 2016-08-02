@@ -1,5 +1,5 @@
 
-### [Home](https://github.com/nextml/NEXT/wiki/Home.md)
+### [Home](https://github.com/nextml/NEXT/wiki/)
 ### [Overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview)
 
 ### NEXT Usage tutorial
