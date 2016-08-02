@@ -1,8 +1,11 @@
-### First steps
 
 1. [Overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview)
+
+### NEXT Usage tutorial
+
 2. [Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-EC2-Launch)
 3. [Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment)
+3. [The NEXT API](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-API)
 
 ### Development tutorial
 1. [Develop new application](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development)
