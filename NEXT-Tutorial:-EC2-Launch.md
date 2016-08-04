@@ -68,7 +68,8 @@ Given AWS credentials, within an hour of downloading our code, you can have a ma
 
 ## Replicating Experiments on NEXT
 
-The next [NEXT tutorial demonstrates how to replicate the experiments](https://github.com/kgjamieson/NEXT/wiki/Replicating-NEXT-Experiments) from the NEXT paper which will help you get your feet wet in starting experiments. It will be easy to modify experiments for your own purposes. If you wish to add your own algorithms or applications, take a look at our [Developer's guide](https://github.com/kgjamieson/NEXT/wiki/NEXT-Developer-Guide)
+The next [NEXT tutorial demonstrates how to replicate the experiments]
+(https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment) from the NEXT paper which will help you get your feet wet in starting experiments. It will be easy to modify experiments for your own purposes. If you wish to add your own algorithms or applications, take a look at our [Developer's guide](https://github.com/nextml/NEXT/wiki#development-tutorial)
 
 ## Instance teardown and database backups
 
