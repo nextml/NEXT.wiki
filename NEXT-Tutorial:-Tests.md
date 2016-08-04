@@ -3,9 +3,18 @@ As with all software systems, we test most of our functions. Specifically, we do
 Below we will walk through how include your tests in pytest, how to run them with pytest and some features of pytest.
 
 ## Generating your own tests
-Each test file is designed to be fairly independent of NEXT. These tests init an experiment then simulate a client answering.
+Each test file is designed to be independent of NEXT -- they are designed to
+have a machine running NEXT (as specified by `NEXT_BACKEND_GLOBAL_HOST`) and be
+run from your local machine.
 
-To generate your own tests, work off existing code. Send the necessary parameters to init the experiment, then send the correct variables back to `processAnswer` in `simulate_one_client`.
+These tests init an experiment on a machine running NEXT (specified by
+`NEXT_BACKEND_GLOBAL_HOST`) then simulate a client interacting with NEXT.
+
+We found it easiest to modify existing code. For each file in
+`fooApp/tests/test_api/py`, we changed
+
+1. How the experiment was initialized with `initExp`
+2. What the user sent back while answering a `getQuery` call.
 
 ## Structure
 [Conventions for Python test discovery], brief overview: All files named `test_*.py` or `*_test.py` are imported, and all functions named `test_*()` are run without arguments (unless configured).

@@ -16,6 +16,7 @@
   * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget)
   * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard)
   * [Writing your own application](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-New)
+  * [Testing](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests)
 2. [Add algorithms to existing application]
   * [initExp], [getQuery], [processAnswer], [getModel]
   * [Example]

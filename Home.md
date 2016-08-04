@@ -37,6 +37,9 @@ a filename and a feature vector for that target).
   * [Dashboard]: Dashboards are HTML pages that display any desired statistics
     about your application, including monitoring and timing information as well
     as mathematical statistics such as a computed embedding
+  * [Writing your own
+    application](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-New)
+  * [Testing]: We document how to test your application.
 2. [Add algorithms to existing application]:
    Here we cover adding an algorithm to an existing app and  describe the
    basics of an algorithm and how one may adapt an existing algorithm for NEXT
@@ -48,6 +51,7 @@ a filename and a feature vector for that target).
 3. [Debugging]: If your code does not work, here's how we debug it
 
 
+[Testing]:(https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests)
 [Develop new application]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development
 [Interface]:https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface
 [Application Code]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code
