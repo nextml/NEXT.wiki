@@ -9,14 +9,15 @@
 3. [The NEXT API](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-API)
 
 ### Development tutorial
-1. [Develop new application](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development)
-  * [Interface](https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface)
+1. [Developing a Classification Application](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development)
+  * [Application Interface Specification](https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface)
   * [Application Code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code)
-  * [Algorithm](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms)
+  * [Algorithm Interface and Development](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms)
   * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget)
-  * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard)
-  * [Writing your own application](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-New)
-  * [Testing](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests)
+  * [Dashboard and Model Retrieval](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard)
+  * [Testing](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests)  
+  * [Summary](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-New)
+  
 2. [Add algorithms to existing application]
   * [initExp], [getQuery], [processAnswer], [getModel]
   * [Example]
