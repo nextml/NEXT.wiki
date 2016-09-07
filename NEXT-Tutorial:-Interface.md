@@ -15,7 +15,7 @@
 
 This section of the tutorial will discuss the interface specification for an application following the one given in `PoolBasedClassification.yaml`. 
 
-Since many of the inputs are common across all applications, a common set of inputs is described in `next/apps/base.yaml` (whose contents are also described [here](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Required-Inputs)). This file should not be changed. All interface files are in a standard YAML format, described [here](https://github.com/daniel3735928559/pijemont#api-dictionary-format).
+Since many of the inputs are common across all applications, a common set of inputs is described in `next/apps/base.yaml` (whose contents are also described [here](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Required-Inputs) and should not be changed!). All interface files are in a standard YAML format, described [here](https://github.com/daniel3735928559/pijemont#api-dictionary-format).
 
 `PoolBasedClassification.yaml` contains the application-specific inputs that are merged with the inputs contained in `base.yaml` to define the specification for each function:
 
