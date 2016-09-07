@@ -10,9 +10,9 @@
 
 ### Development tutorial
 1. [Develop new application](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development)
-  * [Algorithm](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms)
   * [Interface](https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface)
   * [Application Code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code)
+  * [Algorithm](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Algorithms)
   * [Widgets](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Widget)
   * [Dashboard](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Dashboard)
   * [Writing your own application](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-New)
