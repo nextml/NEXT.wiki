@@ -1,492 +1,206 @@
 ## Algorithms
+We will now look at the code for an example algorithm for `PoolBasedBinaryClassification`. The algorithm code obeys an interface defined in `apps/PoolBasedBinaryClassification/algs/Algs.yaml` and the actual code is given in`apps/PoolBasedBinaryClassification/RandomSamplingLinearLeastSquares/RandomSamplingLinearLeastSquares.py`. 
 
-We will now look at the algorithms for PoolBasedBinaryClassification,
-which are defined in these two files:
+## `Algs.yaml`
 
-```
-PoolBasedBinaryClassification.py
-PoolBasedBinaryClassification.yaml
-algs
-  <b>Algs.yaml</b>
-  RandomSamplingLinearLeastSquares/
-    <b>RandomSamplingLinearLeastSquares.py</b>
-dashboard/
-  Dashboard.py
-  PoolBasedBinaryClassification.html
-tests/
-  test_api.py
-widgets/
-  getQuery_widget.html
-```
-
-~~### Basics
-An algorithm is consists of 4 basic functions: 
-* `initExp`: Receive the initial parameters with which to run an experiment. This is called when an experiment is instantiated.
-* `getQuery`: Get the next question to ask. 
-* `processAnswer`: Receive an answer to a question
-* `getModel`: Provide its guess for the answer using the information it has received thus far
-
-When we're writing an algorithm, we these four functions typically have the following behaviors:
-
-* `getQuery` will be the function in which we have the code to cleverly select the next query to ask about (e.g. to maximise the amount of information acquired from the query).  
-* `processAnswer` will be the function that is called when an answer comes back from the user.  In this function, we will store the answer and may possibly perform some computation to help improve our guesses about future classifications.
-* `getModel` will return the classifier (appropriately specified) as best we can compute it from the data obtained thus far
-~~
-
-The two algorithm-related files correspond to the two tasks of:
-* Defining the inputs and outputs of these four functions
-* Implementing these four functions
-
-The file ``
-
-### `initExp`
-### `getQuery`
-### `processAnswer`
-### `getModel`
-
-#### Exact arguments
-Every algorithm takes in 
-
-1. A `butler` object. Use `butler.algorithms.set(key='foo', value='bar')` and `butler.algorithms.get(key='foo)` to set/get but more description can be found in the [Butler API docs].
-2. arguments specified in `Algs.yaml` as keyword arguments.
-
-Let's see a quick example (we'll do a more in-depth later on this wiki page).
+ `Algs.yaml` provides a uniform interface that every algorithm has to satisfy. As with `PoolBasedBinaryClassification.yaml`, the interface is specified in a standard YAML format, described [here](https://github.com/daniel3735928559/pijemont#api-dictionary-format). Requiring a specific interface makes it easier to know what your algorithm is allowed to take as inputs and return as outputs. In projects where there are multiple algorithms for a given application, this makes it easier for many developers to work together and spread the task of developing algorithms.
 
 ``` yaml
 initExp:
   args:
     n:
-      description: Number of items the user has to choose from.
       type: num
-    params:
-      description: Possibly algorithm specific parameters.
-      type: any
-      optional: true
-  returns:
+      description: Number of targets available.
+  rets:
     type: bool
-    description: A boolean indicating success.
+    description: A boolean indiciating if the algorithm initialization succeeded or failed
     values: true
 
 getQuery:
-  returns:
+  args:
+    participant_uid:
+      type: str
+      description: Participant unique ID
+  rets:
     type: num
-    description: The index of the target we're about to ask about
-    
+    description: The index of the target to ask about
+
 processAnswer:
-    args:
-      reward:
-        type: num
-        description: How much reward the user gave the target (0 or 1)
-    returns:
-      type: bool
-      description: A boolean indicating success.
-      values: true
+  args:
+    target_index:
+      type: num
+      description: The ID of the target we are asking about
+    target_label:
+      type: num
+      description: The label assigned to the target
+  rets:
+    description: Indicates if the algorithm succeeded
+    type: bool
+    values: true
 
 getModel:
-  returns:
+  rets:
     type: dict
+    description: The current state of the model
     values:
-      means:
-        description: The mean score of each target
+      weights:
         type: list
+        description: The linear model weights
         values:
           type: num
+      num_reported_answers:
+        type: num
+        description: The number of reported answers (for this algorithm)
 ```
 
-the corresponding code would look something like below. The following code snippet is meant to highlight
-
-* how arguments and the YAML work together.
-* use of the butler. I use butler.algorithms.set and butler.algorithms.get freely and with a list of keys.
+This interface is best understood when compared to the algorithm file, `RandomSamplingLinearLeastSquares.py`. The `args` in each API function correspond to the inputs of that API function in the algorithm. The `rets` correspond to the outputs of those functions. 
 
 ``` python
-class FooAlg:
-    def initExp(self, butler, n, params):
-        # setup variables needed later. I can set any value with this.
-        butler.algorithms.set(key='ask_about_this_target', value=42)
-        return True
-    def getQuery(self, butler):
-        # either approach of defining args is acceptable (Python 2.7 allows either)
-        # ...
-        return butler.algorithms.get(key='ask_about_this_target')
-    def processAnswer(self, butler, reward):
-        # I may update variables stored in the butler here
-        # ...
-        return True
+import numpy.random
+
+class RandomSamplingLinearLeastSquares:
+    def initExp(self, butler, n, d):
+		return ...
+
+    def getQuery(self, butler, participant_uid):
+        return ...
+
+    def processAnswer(self, butler, target_index, target_label):
+        return ...
+
+
     def getModel(self, butler):
-        # when type(key) == list, butler.algorithms.get returns a dictionary
-        dict_ = butler.algorithms.get(key=['means', 'precision'])
-        return dict_['means']
+        return ...
+
+    def full_embedding_update(self, butler, args):
+		...
+```
+Ignoring the butler input, we see that the `args` to `initExp` should be `n` and `d`. These are precisely the inputs to the associated `initExp` function. Note that these also correspond to the keys in the inputs to the `alg` call in `initExp` in the [application code](). We recommend checking this consistency in inputs across `Algs.yaml` and the algorithm code with the application code for each API function.
+
+## `RandomSamplingLinearLeastSquares.py`
+
+We now describe the API functions in `RandomSamplingLeastSquares.py` in detail.
+
+QUESTION: Can the butler in the algorithm access other collections and change them? Look into how this is setup.
+
+As we can see above, each API function takes in a `butler` object. Algorithm specific variables should be set and retrieved using the `butler.algorithms` collection. The `butler` has to be used to ensure that variables are stored in the NEXT database and can be retreived over different workers and user web sessions. Again, the full set of features ofthe butler is documented in the [Butler API](NEXT-Reference:-Butler.md). 
+
+
+
+ 
+#### `initExp`:
+``` python
+       def initExp(self, butler, n, d):
+        # Save the number of targets, dimension, and to algorithm storage
+        butler.algorithms.set(key='n',value= n)
+        butler.algorithms.set(key='d',value= d)
+        
+        # Initialize the weight to an empty list of 0's
+        butler.algorithms.set(key='weights',value=[0]*(d+1))
+        return True
+
 ```
 
-[Butler API docs]:https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Butler
+The `initExp` function is very simple. It saves `n` and `d`, and an empty `weights` vector (representing the weights in our least squares linear model) in the `butler.algorithms` collection. You may recall that these values are also stored in the `butler.experiment` collection. Again, best practice dictates that any variables needed in an algorithm be stored and retreived from the `butler.algorithm` collection directly. 
 
-#### Extra parameters not specified in Algs.yaml
+**Note about atomicity** Insert one here. 
+
+#### `getQuery`: 
+``` python
+    def getQuery(self, butler, participant_uid):
+        # Retrieve the number of targets and return the index of one at random
+        n = butler.algorithms.get(key='n')
+		# Get the list of queries answered by this choice
+	    answered_queries = butler.participants.get(uid=participant_uid, key='asked_queries')
+		# If we have asked this participant to label all the targets, return 0
+		if len(asked_queries) == n:
+			return 0
+		# Choose a random target to answer
+		i = numpy.random.choice(n)		
+		while i in asked_queries:
+			i = numpy.random.choice(n) 
+		return i
+
+```
+In an active algorithm, the procedure to return an active query is at the heart of the algorithm. In this example, our (in)active algorithm is very simple, it should just returns a random index between 0 and number of targets -1. This index corresponds to the `target_id` of the random target that we wish to return to the user. We also want to ensure that the user has not labelled this item previously. It is a good idea to review how this index is used by the [application code]().
+
+Note that we retrieve the set of answered queries from the `butler.participants` collection. Our decision to return 0 if we run out of targets is arbitrary. It is up to the developer to decide how to handle that.
+
+**Note.** As we discuss in more depth in [widgets] the `participant_uid` is not associated with a person but rather with a browser session, so refreshing a query page will assign a new `participant_uid`.
+
+#### `processAnswer`: 
+
+
+``` python
+   def processAnswer(self, butler, target_index, target_label):
+	   # S maintains a list of labelled items. Appending to S will create it.
+        butler.algorithms.append(key='S',value=(target_index,target_label))
+        
+		# Increment the number of reported answers by one.
+        num_reported_answers = butler.algorithms.increment(key='num_reported_answers')
+        
+		# Append the 
+		
+		# Run a model update job after every d answers
+        d = butler.algorithms.get(key='d')
+        if num_reported_answers % int(d) == 0:
+            butler.job('full_embedding_update', {}, time_limit=30)
+		return True
+```
+
+`processAnswer` appends the id and the associated label to the `S` list, an internal representation by the algorithm of the set of queries. Note that the algorithm could also access the set of queries by calling `butler.queries`, this is a much slower operation compared to pulling `S` so we recommend against it. The number of reported answers for this algorithm is also incremented. 
+
+Next, the index is added to the list of labelled queries for this  
+
+Finally, an asynchronous job is given to the butler to run every `d` steps. In our case, the job is a `full_embedding_update` which uses a least squares model to update our weights. In the case where we have a lot of targets, and a large set of answered queries, least squares may be very slow and it is best not to leave the user waiting for the response from `processAnswer`. Instead the model will be updated in the background by the butler and the result can be retrieved and used later. 
+
+The downside of this approach is that  the weights may be out of date at any given time if the model has not fully updated. This can lead to "stale" queries in algorithms which use the weights to generate active queries, i.e. queries which have not been generated by the most up to date information. It is up to the application/algorithm developer to manage this tradeoff. We address this issue more carefullyfully in our [NIPS paper on NEXT](). 
+
+
+### 'full_embedding_update`
+```python
+	def full_embedding_update(self, butler, args):
+        # Main function to update the model.
+        labelled_items = butler.algorithms.get(key='S')
+        # Get the list of targets.
+        targets = butler.targets.get_targetset(butler.exp_uid)
+        # Make sure the targets are sorted by id
+        targets = sorted(targets,key=lambda x: x['target_id'])
+        # Extract the features form each target and then append a bias feature.
+        target_features = [targets[i]['meta']['features'] for i in range(len(targets))]
+        for feature_vector in target_features:
+            feature_vector.append(1.)
+        # Build a list of feature vectors and associated labels.
+        X = []
+        y = []
+        for index, label in labelled_items:
+            X.append(target_features[index])
+            y.append(label)
+        # Convert to numpy arrays and use lstsquares to find the weights.
+        X = numpy.array(X)
+        y = numpy.array(y)
+        weights = numpy.linalg.lstsq(X,y)[0]
+        # Save the weights under the key weights.
+        butler.algorithms.set(key='weights',value=weights.tolist())
+```
+
+The embedding update code first pulls the full set of queries aasked and answered by this algorithm. The `butler.targets` collection is then used to extract the associated feature vectors, which are then aggrated into a matrix `X`. The labels are similarly aggregated and then `numpy`'s least squares algorithm is used to compute the weights and store them.
+
+
+
+#### `getModel`:
+```python
+def getModel(self, butler):
+# The model is simply the vector of weights and a record of the number of reported answers.
+    return butler.algorithms.get(key=['weights','num_reported_answers'])
+```
+
+`getModel` is intended to return the data that comprises the classifier.  In this case, that is simply the list of weights and the number of reported answers for this algorithm. 
+
+
+#### Note: Extra parameters not specified in Algs.yaml
 The argument checking we use ([pijemont]) supports many types (dict, str, num, etc). It also supports the types "any", "anything" and "stuff" which mean an arbitrary type. When init'ing the experiment, you can some parameter of type "anything" to Algs.yaml and then include it when launching the experiment in a `initExp['args']['alg_list']` item.
 
 Of course, a parameter might not be changed by the user of your algorithm and only by you, the algorithm developer. It's up to you how you want to do this; more defaults in the appropriate functions might be a good call (globals probably aren't a good call).
 
 [pijemont]:https://github.com/daniel3735928559/pijemont
-
-### Example
-We will implement two algorithms:
-
-* **Round Robin Survey**, in which we will start each participant off
-  with a random question and then will cycle that participant through
-  the images in a pre-defined order thereafter.  The classifier this
-  algorithm will use will simply be majority vote on the correct
-  label.  In particular, this algorithm will essentially be nothing
-  more than a glorified survey.
-
-* **Equal Sampling with Linear Regression**, which will present to
-  each participant the image about which the fewest questions have
-  theretofore been answered.  If there are multiple such, then we will
-  select one of them at random.  The classifier this algorithm will
-  use will be linear regression on the feature vectors.
-
-### Round Robin Survey
-
-The code for this algorithm would go in
-`/next/apps/Apps/PoolBasedBinaryClassification/algs/RoundRobinSurvey/RoundRobinSurvey.py`,
-and will contain one class with (at a minimum) the main four functions:
-
-``` python
-import random, time
-
-class RoundRobinSurvey:
-   def initExp(self, butler, ...):
-      ...
-   def getQuery(self, butler, ...):
-      ...
-   def processAnswer(self, butler, ...):
-      ...
-   def getModel(self, butler, ...):
-      ...
-```
-
-#### `initExp`:
-
-Because we're going to be cycling through the images, we need in this
-algorithm to know how many images there are.  This function will be
-the place to get that information and store it for future reference.
-The mechanism for storing and accessing stored data in NEXT is called
-the butler.
-
-The full set of features of the butler is documented in the [Butler
-API](NEXT-Reference:-Butler.md).  To store data that is global to our
-algorithm, we use the `butler.algorithms` collection, with its `set`
-and `get` functions.
-
-``` python
-   def initExp(self, butler, n=0, labels=[]):
-      butler.algorithms.set(key='n', value=n)
-      butler.algorithms.set(key='results', value=[{l:0 for l in labels} for i in range(n)])
-```
-
-This will store the argument `n` in a way so that, later, we can
-access it from elsewhere in the algorithm with
-`butler.algorithms.get(key='n')`.
-
-You might ask: "Why can I not just save `n` using `self.n = n`?"  The
-answer is that NEXT will usually be run with many instances of the
-same code running in multiple processes or possibly even on multiple
-computers.  So to guarantee future access to data, we have to store it
-in a database that is shared across all these processes.  This is
-precisely the job of the butler.
-
-#### `getQuery`: 
-
-`getQuery` always takes as an argument a dictionary `participant_doc`,
-which contains all the information about the participant who is
-requesting a query.  Principally, it contains a `participant_uid` key,
-which references a string that uniquely identifies that participant.
-(NB: this identifier is not associated with a person but with a
-session, so if they refresh the page they will be assigned a new
-`participant_uid`).  For our purposes we do not require any further
-arguments, so the function begins:
-
-
-``` python
-   def getQuery(self, butler, participant_doc):
-      ...
-```
-
-Now, the logic will be:
-
-* If we have not seen this participant before, pick a random number up
-  to our stored `n` and store that as this participant's current image
-  index.
-
-* Then, regardless of whether this participant is new or not, return
-  their current image index.
-
-We'll store the image index for each participant in the
-`butler.participants` collection using something like:
-
-`butler.participants.set(uid=participant_uid, key='image_index', value=image_index)`
-
-Thus we can tell if a participant exists by checking `'image_index' in participant_doc`:
-
-
-``` python
-   def getQuery(self, butler, participant_doc):
-      participant_uid = participant_doc['participant_uid']
-      if not 'image_index' in participant_doc:
-         n = butler.algorithms.get(key='n')
-	 # we need to have import random, time at the top of the file
-	 random.seed(time.time())
-	 i = random.randInt(0,n)
-	 butler.participants.set(uid=participant_uid, key='image_index', value=i)
-      else:
-         i = participant_doc['image_index']
-      return i
-```
-
-This index will be processed by the [application
-code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.3:-Application-Code)
-before being sent to the user.  That is where the index will be used
-to look up an actual image.
-
-#### `processAnswer`: 
-
-When we get a response, the [application
-code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.3:-Application-Code)
-will handle it first and will pass on to the algorithm whatever
-arguments are needed by the algorithm.  In particular, we can make
-this function take whatever arguments we need. Certainly, we need to
-know what participant answered the question, but we don't actually
-need much more than that.
-
-This function is expected to return a boolean: True if the answer was
-valid, and False otherwise.
-
-The logic then will then be: As long as `image_index` is present for
-this participant, simply increment it modulo `n` and return True.
-Otherwise, return False.  To wit: 
-
-``` python
-   def processAnswer(self, butler, participant_doc, query_index=-1, label=None):
-      n = butler.algorithms.get(key='n')
-      if label is None or not (0 <= query_index and query_index < n) or not 'image_index' in participant_doc:
-         return False
-      participant_uid = participant_doc['participant_uid']
-      n = butler.algorithms.get(key='n')
-      i = (participant_doc['image_index']+1)%n
-      butler.participants.set(uid=participant_uid, key='image_index', value=i)
-      results = butler.algorithms.get(key='results')
-      results[query_index][label] += 1
-      butler.algorithms.set(key='results',value=results)
-      return True
-```
-
-#### `getModel`:
-
-`getModel` is intended to return the data that comprises the
-classifier.  In this case, that is simply the list of results:
-
-``` python
-   def getModel(self, butler):
-      return {'results':butler.algorithms.get(key='results')}
-```
-
-### Equal Sampling with Linear Regression
-
-The code for this algorithm would go in
-`/next/apps/Apps/PoolBasedBinaryClassification/algs/EqualSamplingLinearRegression/EqualSamplingLinearRegression.py`,
-and will again contain one class with (at a minimum) the main four
-functions:
-
-``` python
-import random, time, numpy
-
-class EqualSamplingLinearRegression:
-   def initExp(self, butler, ...):
-      ...
-   def getQuery(self, butler, ...):
-      ...
-   def processAnswer(self, butler, ...):
-      ...
-   def getModel(self, butler, ...):
-      ...
-```
-
-#### `initExp`: 
-
-Again, we will only need to receive the number of images `n` and the
-list of possible labels in order to initialise this algorithm.
-However we will also need to create an array for how often we have
-received data about each image, so we will not only store `n`, but
-also an array of `n` 0's which we shall modify as the experiment
-progresses.  Finally, as we get responses, we will store them in an
-array called `results`:
-
-``` python
-   def initExp(self, butler, n=0):
-      butler.algorithms.set(key='n', value=n)
-      butler.algorithms.set(key='num_answers', value=[0 for i in range(n)])
-      butler.algorithms.set(key='results', value=[])
-```
-
-#### `getQuery`: 
-
-To get a query, we don't have to care about the participant for this
-algorithm--we may simply pick a random index out of 
-
-``` python
-   def getQuery(self, butler, participant_doc):
-      answers = butler.algorithms.get(key='num_answers')
-      smallest = min(answers)
-      random.seed(time.time())
-      return random.choice([i for i in range(n) if answers[i] = smallest])
-```
-
-#### `processAnswer`: 
-
-The only thing we'll care about for the answer that comes back is
-which index it is about.  Then we will return True.  If the index is
-outside the valid range, return False
-
-``` python
-   def processAnswer(self, butler, participant_doc, query_index=-1, label=None):
-      n = butler.algorithms.get(key='n')
-      if label is None or not (0 <= query_index and query_index < n):
-         return False
-	 
-      # Store the answer we got
-      butler.algorithms.append(key='results',value=(query_index,label))
-
-      # Increment the total number of answers received
-      butler.algorithms.increment(key='num_reported_answers')
-      
-      # Increment the number of answers we have received for this query
-      answers = butler.algorithms.get(key='num_answers')
-      answers[query_index] += 1
-      butler.set(key='num_answers',value=answers)
-      
-      return True
-```
-
-#### `getModel`:
-
-Here, the model is our classifier, which we can compute using a
-standard linear regression.  To do this, we will need to get the
-vectors associated to each image.  These are stored in
-`butler.targets`, which is a
-[TargetManager](NEXT-Reference:-Butler#access-to-targets-information)
-object.  In particular, we can get all the image data with
-`butler.targets.get_targetset(butler.exp_uid)` which will be a
-dictionary that is populated with the image URLs and metadata that the
-experiment is initialized with.  For example, in our case perhaps the
-targetset is a list of dictionaries of the form
-
-```
-{'url':image_url, 'meta':{'features':[0,1,4,20.1,-1.9,...]}}
-```
-
-Then we can run 
-
-``` python
-   def getModel(self, butler):
-      # Get the pairs of (index, label) that we have stored
-      answer_pairs = butler.algorithms.get(key='results')
-
-      # Get the list of feature vectors for each target
-      targets = butler.targets.get_targetset(butler.exp_uid)
-      targets = sorted(targets,key=lambda x: x['target_id'])
-      target_features = [t['meta']['features'] + [1.] for t in targets]
-
-      # Set up for a call to numpy's least squares solver
-      X = []
-      y = []
-      for answer in answer_pairs:
-         target_index,target_label = answer
-         X.append(target_features[target_index])
-         y.append(target_label)
-      X = numpy.array(X)
-      y = numpy.array(y)
-
-      # Run numpy's least squares routine
-      w = numpy.linalg.lstsq(X,y)[0]
-
-      # Return the resulting weights
-      return {'weights':value=w.tolist(),'num_reported_answers':butler.algorithms.get(key='num_reported_answers')}
-```
-
-#### Optimisation:
-
-Notably, this implementation of `getModel` is going to be very slow,
-especially as the number of answers we receive grows.  Besides, once
-we compute the weights once, if another call is made to `getModel` we
-have to do that whole expensive computation all over again.  This may
-or may not matter for your particular purposes.  If it does, there is
-a way to speed it up: Rather than compute the weights anew every time
-we run `getModel`, we say:
-
-"Every 100 answers we receive, recompute the weights and store them.
-Then `getModel` can be as fast as simply 'return the stored weights'".
-
-But if `processAnswer` has to do this computation every time, then
-won't answering queries be slow?  The trick is that the NEXT butler
-provides a mechanism to run a function in the background in another
-process, namely the function
-[butler.job](NEXT-Reference:-Butler#make-syncasync-calls).  So we will
-add code t `processAnswer` to call `butler.job` to run an auxiliary
-"update the weights" function every 100 answers.  (To avoid clogging
-up the machine, we put a time limit on each update call of 30 seconds.
-This parameter may need tuning to ensure best performance):
-
-
-``` python
-   def processAnswer(self, butler, participant_doc, query_index=-1, label=None):
-      n = butler.algorithms.get(key='n')
-      if label is None or not (0 <= query_index and query_index < n):
-         return False
-	 
-      # Store the answer we got
-      butler.algorithms.append(key='results',value=(query_index,label))
-
-      # Increment the total number of answers received
-      answer_count = butler.algorithms.increment(key='num_reported_answers')
-      
-      # Increment the number of answers we have received for this query
-      answers = butler.algorithms.get(key='num_answers')
-      answers[query_index] += 1
-      butler.set(key='num_answers',value=answers)
-
-      if (answer_count + 1) % 100 == 0:
-         butler.job('update_weights',{},time_limit=30)
-      return True
-      
-   def update_weights(self,butler,args):
-      # Get the pairs of (index, label) that we have stored
-      answer_pairs = butler.algorithms.get(key='results')
-
-      # Get the list of feature vectors for each target
-      targets = butler.targets.get_targetset(butler.exp_uid)
-      targets = sorted(targets,key=lambda x: x['target_id'])
-      target_features = [t['meta']['features'] + [1.] for t in targets]
-
-      # Set up for a call to numpy's least squares solver
-      X = []
-      y = []
-      for answer in answer_pairs:
-         target_index,target_label = answer
-         X.append(target_features[target_index])
-         y.append(target_label)
-      X = numpy.array(X)
-      y = numpy.array(y)
-
-      # Run numpy's least squares routine
-      w = numpy.linalg.lstsq(X,y)[0]
-
-      # Store the resulting weights
-      butler.algorithms.set(key='weights',value=w.tolist())
-```
-
-Then, as promised, `getModel` becomes a very fast and simple lookup:
-
-
-``` python
-   def getModel(self, butler):
-      return {'weights':butler.algorithms.get(key='weights'),
-              'num_reported_answers':butler.algorithms.get(key='num_reported_answers')}
-```
