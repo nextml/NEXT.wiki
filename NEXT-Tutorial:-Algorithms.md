@@ -16,6 +16,7 @@ When we're writing an algorithm,
 If a script exists on your own machine that simulates a user responding, it may very roughly look like
 
 ``` python
+
 ## Arguments to all functions very rough; not exact at all
 # init the algorithm. Set/compute all variables
 initExp()
@@ -31,6 +32,7 @@ getModel()
 ```
 
 This is how converting simulation code to NEXT code goes; do this step first.
+
 
 #### Debugging note
 You can use `utils.debug_print` to print when `docker_login`'d. This prints in yellow, and optionally any color.
@@ -50,11 +52,32 @@ unconstrained algorithm code and the NEXT system, but this is the
 [application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial-Part-1.3:-Application-Code)
 that we will talk about later.
 
+#### Initializing with algorithm specific parameters
+In the example launch script (e.g., next/examples/cartoon_dueling), in
+`alg_list` I have the following code (not exact; some names changed):
+
+``` python
+if alg_id == 'ValidationSampling':
+    alg_item['params'] = {'num_tries': 15}
+```
+
+In `myAlg.init`, I can call `butler.algorithm.get()` to get the full list of parameters
+I initialized with in the script. i.e., this work: `params = butler.algorithms.get()['params']`.
+
+#### Extra parameters not specified in Algs.yaml
+The argument checking we use ([pijemont]) supports many types (dict, str, num, etc). It also supports the types "any", "anything" and "stuff" which mean an arbitrary type. When init'ing the experiment, you can some parameter of type "anything" to Algs.yaml and then include it when launching the experiment in a `initExp['args']['alg_list']` item.
+
+Of course, a parameter might not be changed by the user of your algorithm and only by you, the algorithm developer. It's up to you how you want to do this; more defaults in the appropriate functions might be a good call (globals probably aren't a good call).
+
 #### Exact arguments
 Every algorithm takes in 
 
 1. A `butler` object. Use `butler.algorithms.set(key='foo', value='bar')` and `butler.algorithms.get(key='foo)` to set/get but more description can be found in the [Butler API docs].
 2. arguments specified in `Algs.yaml` as keyword arguments.
+
+
+
+### Example
 
 Let's see a quick example (we'll do a more in-depth later on this wiki page).
 
@@ -126,10 +149,5 @@ class FooAlg:
 
 [Butler API docs]:https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Butler
 
-#### Extra parameters not specified in Algs.yaml
-The argument checking we use ([pijemont]) supports many types (dict, str, num, etc). It also supports the types "any", "anything" and "stuff" which mean an arbitrary type. When init'ing the experiment, you can some parameter of type "anything" to Algs.yaml and then include it when launching the experiment in a `initExp['args']['alg_list']` item.
-
-Of course, a parameter might not be changed by the user of your algorithm and only by you, the algorithm developer. It's up to you how you want to do this; more defaults in the appropriate functions might be a good call (globals probably aren't a good call).
 
 [pijemont]:https://github.com/daniel3735928559/pijemont
-
