@@ -1,19 +1,22 @@
-Before you start trying to develop a new application in NEXT, we recommend that you go through the [Overview][] and make sure you can [launch an instance of NEXT][] and run one of the existing applications. It is always easier to modify existing application code compared to writing an application from scratch, so we recommend exploring the current applications and seeing if your use case is an easy modification of one of them. Either way, this development tutorial will walk you through the main components of what is contained in an NEXT application.
+Before you start trying to develop a new application in NEXT, we recommend that you go through the [Overview](), make sure you can [launch an instance of NEXT](),  and run one of the existing example applications. It is always easier to modify existing application code compared to writing an application from scratch, so we recommend exploring the current applications and seeing if your use case is an easy modification of one of them. Either way, this development tutorial will walk you through the main components of what is contained in an NEXT application.
 
 ![Example of cardinal bandits experiment](https://github.com/nextml/caption-contest-data/blob/master/adaptive-only-contests/528/example_query.png)
 
 In this tutorial we will walk through the implementation of the PoolBasedBinaryClassification application in NEXT. Before we delve into the code, let's being with a quick motivation of the components involved.
 
-Before we delve into the code, let's informally discuss the components involved in creating a simple binary classification application and what the necessary inputs and outputs should be. For starters, we need a set of targetss we plan to classify, perhaps a set of images, or text snippets. For simplicity, we assume that each targets corresponds to a d dimensional feature vector and the labels are either 1 or -1. 
+Let's informally discuss the components involved in creating a simple binary classification application and what the necessary inputs and outputs should be. For starters, assume there is a set of targets we plan to classify, perhaps a set of images, or text snippets. For simplicity, we assume that each targets corresponds to a d dimensional feature vector and the labels are either 1 or -1. 
 
-To initialize a classification experiment, we need to create an application that takes as inputs the set of targets and their associated feature vectors. We also need an algorithm  - in this example we will use a simple least squares. 
+To initialize a classification experiment, we need to create an application that takes as inputs the set of targets and their associated feature vectors. We also need an algorithm to learn a classifier from a set of labelled data. NEXT is a platform to deploy active algorithms, so we also assume that the algorithm is active. 
 
-To obtain labels for our targets, we need the ability for potential labellers (real life humans most of the time) to request labels, and return answers. Many times we want to make life easier for labellers by providing a web interface for them to do this. So we need to specify the interface we want potential users (classifiers) to see while they this could include instructions.... Finally, we need to monitor our experiment through a dashboard.
+To obtain labels for our targets, we need the ability for potential labellers (real life humans most of the time) to request labels, and return answers. Many times we want to make life easier for labellers by providing a web interface for them to do this. So we need to specify the interface we want potential users (classifiers) to use. This interface could include instructions, a limit on the number of queries, a potential debrief, etc. Finally, we need the ability to monitor the progress of our experiment through a dashboard. This includes a way to track the number of queries answered, the kinds of memory and processor resources our algorithms are taking, the time it takes to update our model, and the performance of our model on a potential test set.
 
-All of these components described above are referred to in NEXT as an application. In this tutorial we show you how to develop an application in NEXT starting with a specification of the interface (i.e. telling NEXT about targets), to the development of algorithms and a dashboard. Let's dive in!
+All of these components described above are bundled together into a NEXT application. In this tutorial we show you how to develop an application in NEXT starting with a specification of the interface (i.e. telling NEXT about targets), to the development of algorithms, widgets that can be served to the user and a dashboard. Let's dive in!
 
-Every application in NEXT conforms to a fixed directory layout, and the associated application files must be located in `apps` directory at the top level of . In this tutorial, we will walk through the implementation of PoolBasedBinaryClassification,
-`next/apps/Apps/PoolBasedBinaryClassification`.
+** Application File Layout **
+
+
+
+Every application in NEXT conforms to a fixed directory layout, and the associated application files must be located in `apps` directory at the top level of the NEXT repository. So for instance, the `PoolBasedBinaryClassification` application files are located in `apps/PoolBasedBinaryClassification`.
 
 This directory contains: 
 ```
@@ -32,8 +35,7 @@ tests/
   test_api.py
 ```
 
-The components of the application are: 
-
+A high level overview of these components is as follows:
 * `PoolBasedBinaryClassification.yaml`: In this yaml file, we specify and document the interface, for each of the major NEXT api functions, namely `initExp`, `getQuery`, `processAnswer`, `getModel`, `getStats` contained in the main application file, `PoolBasedBinaryClassification.py`. So for example, this interface specifies that the `initExp` function needs to accept targets. [Learn more about the application interface](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Interface). 
 * `PoolBasedBinaryClassification.py`: This is the main application file and contains the majority of the code that stores the [targets](), calls [algorithms](), runs [asynchronous jobs](), updates [internal models](), initializes [internal variables](), among other tasks.
 [Learn more about the application code](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code)

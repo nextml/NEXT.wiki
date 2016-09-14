@@ -1,15 +1,9 @@
 ## Step 2: Write an interface
-
-1. explain how yaml corresponds to json, getQuery, processAnswer
-2. go through each function (be careful on getQuery)
-3. Segue - application code gets the args of these dictionaries
-
-
 This section of the tutorial will discuss the interface specification for an application following the one given in `PoolBasedClassification.yaml`. 
 
 Since many of the inputs are common across all applications, a common set of inputs is described in `next/apps/base.yaml` (whose contents are also described [here](https://github.com/nextml/NEXT/wiki/NEXT-Reference:-Required-Inputs) and should not be changed!). All interface files are in a standard YAML format, described [here](https://github.com/daniel3735928559/pijemont#api-dictionary-format).
 
-`PoolBasedClassification.yaml` contains the application-specific inputs that are merged/inherited with the inputs contained in `base.yaml` to define the specification for each function:
+The `app` yaml file, `PoolBasedClassification.yaml`, contains the application-specific inputs that are merged/inherited with the inputs contained in `base.yaml` to define the specification for each function:
 ```yaml
 extends: [base.yaml]
 initExp:
@@ -132,10 +126,10 @@ Let's go through these in more detail.
 
 Let us now see how we arrived at this as the input that will initialize the experiment by looking at the YAML specification for `initExp`.  For example, the need for `app_id` is specified in [base.yaml lines 4-6](https://github.com/nextml/NEXT/blob/master/next/apps/base.yaml#L4-L6).  Here, we find the requirement that this value is a string (line 6) and it is mentioned (line 5) that this is the ID (i.e. the name) of the application (so, in our case, "PoolBasedBinaryClassification"). In a similar way, the `meta` key in each target is explicitly specified in `targets`.
 
-[comment]: <> (INSERT EXAMPLE RESPONSE FROM NEXT)
+TODO: INSERT EXAMPLE RESPONSE FROM NEXT, INSERT INCORRECT RESPONSE
 
 
-* `getQuery`: `getQuery` is not explicitly specified in the yaml in api calls are not explicitly specified here (there is no application specific information) and so will be inherited from `base.yaml`. An example post:
+* `getQuery`: `getQuery` is not explicitly specified in the `app` yaml (there is no application specific information) and so will be inherited from `base.yaml`. An example post:
 
 And an example response:
 
@@ -147,11 +141,6 @@ This response will be discussed in more detail later, for now it suffices to not
 Example response:
 
 
-* `getModel`: We will discuss `getModel` when we talk more about dashboards.
+* `getModel`: We will discuss `getModel` when we talk more about dashboards. Note, `getModel` is rarely explicitly called through the a post request and is rather a convenience function for dashboards/app specific roles. 
 
-In addition, there are required arguments necessitated by NEXT for
-each of these, as documented [here](NEXT-Reference:-Required-Inputs).
-
-
-In our case, this looks like:
-
+TODO: GETMODEL IN POOLBASEDBINARYCLASSIFICATION SHOULD TAKE IN AN ALGLABEL
