@@ -49,7 +49,7 @@ a filename and a feature vector for that target).
     and what they do.
   * [Example]: We have developed an example algorithm for use in NEXT.
 3. [Debugging]: If your code does not work, here's how we debug it
-
+4. [FAQ]: Development questions of the  "how do I do ...?"
 
 [Testing]:(https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests)
 [Develop new application]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development
@@ -66,6 +66,7 @@ a filename and a feature vector for that target).
 [Arguments]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Arguments
 [Example]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Algorithm-Example
 [Debugging]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Debugging
+[FAQ]:https://github.com/nextml/NEXT/wiki/FAQ
 [EC2 account quick start]:https://github.com/nextml/NEXT/wiki/NEXT-Reference:-AWS-Account-Quickstart
 
 ### Dataflows
