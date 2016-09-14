@@ -52,6 +52,10 @@ This collection is for anything else that needs storing.  It is not used in the 
 
 Each collection can be accessed from app and algorithm functions as `butler.experiment`, `butler.queries`, etc.  They all have the following functions: 
 
+*Note: by default the Butler does some formatting for the parameter `uid`. In the use cases I have seen, `uid` is never specified.*
+
+*Note: the keys and values described below are key-value pairs, similar to Python's `{key: value}` dictionaries.*
+
 * `get(uid, key, pattern)`
   Get an object from the collection (possibly by pattern), or an entry (or entries) from an object in the collection.
   * key == None and pattern == None:                         return collection[uid]
