@@ -29,6 +29,11 @@ experiment['target_features'] = {filename.split('/')[-1]: np.random.rand(2).toli
 # use of lauch_experiment.py (which the examples in next/examples use)
 ```
 
+*Note: This is only provides information on putting features in targets. It not give information on how to load feature vectors (although I would use [`np.load`] or [`scipy.io.loadmat`]).*
+
+[`np.load`]:http://docs.scipy.org/doc/numpy/reference/generated/numpy.load.html
+[`scipy.io.loadmat`]:http://docs.scipy.org/doc/scipy/reference/generated/scipy.io.loadmat.html
+
 Then to access these in `myAlg.py`, in `initExp` we include these lines:
 
 ``` python
@@ -41,3 +46,6 @@ class myAlg:
         feature_matrix = np.array(feature_matrix)
         # ...
 ```
+
+## Launching an experiment takes a long time. How do I debug with this?
+Do not run `docker-compose rm`, as it removes your containers. If you run `docker-compose stop; docker-compose start`, your experiment will remain (`docker-compose stop` is typically run via Cntrl-C). For more detail, see the wiki page on debugging.
