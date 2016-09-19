@@ -19,7 +19,10 @@ This tutorial will walk through creating and deploying a NEXT application
 1. [Overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview): Start here to get a broad overview of the concepts and components involved in NEXT
 2. [Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-EC2-Launch): One way to deploy a NEXT application is on Amazon's EC2
     * [EC2 account quick start], a short guide about how to interact with AWS and obtain the key pair/secret access key/etc.
+    * [Launching locally] (a readme in `local/`). The primary development has been launching experiment with Amazon AWS but we do provide some resources for launching locally.
 3. [Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment): Once NEXT is running, we want to launch an experiment
+
+[Launching locally]:https://github.com/nextml/NEXT/tree/master/local
 
 ### Development tutorial
 * An *application* defines the interface the user sees: should they answer
