@@ -41,6 +41,6 @@ utils.debug_print("This will be bold and yellow!")
 * Disable CELERY_ON. When `docker_login`'d to the machine, edit the file `docker-compose.yml` and change the line `CELERY_ON: True` to `CELERY_ON: False` before running `docker-compose up`. This will allow you to view your changes by `rsync`ing up and allow them to propagate. Every time you rsync, `docker-compose.yml` changes and takes effect when you rerun `docker-compose up`.
 
 ## Graphical representation
-A graphical representation of the steps 
+A graphical representation of the debug workflow. 
 
 ![](http://i.imgur.com/msFaIOC.png)
