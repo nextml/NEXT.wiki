@@ -43,4 +43,4 @@ utils.debug_print("This will be bold and yellow!")
 ## Graphical representation
 A graphical representation of the debug workflow. 
 
-![](http://i.imgur.com/msFaIOC.png)
+![](http://i.imgur.com/MM2vcPM.png)
