@@ -29,7 +29,51 @@ Of course, it is possible to write a test that does not follow this convention t
     * one test can be run with `py.test test_api.py`. Even when `cd`'d deep in NEXT this still allow package level imports
     * only finds tests recursively for the current directory. Never in parent directories!
 
+## Testing the algorithms
+The first iteration of algorithm testing should be done on your local machine.
 
+The second stage of testing (writing a NEXT compatible algorithm) needs an input called "butler" (and all the other algorithms described in Algs.yaml).
+
+The Butler is just a database; it can set and get certain keys.
+
+In it's very simplest form, Butler looks like this:
+
+``` python
+class Db:
+    def __init__(self):
+        self.data = {}
+    def set(self, key=None, value=None):
+        self.data.update(key=value)
+    def get(self, key=None):
+        return self.data[key]
+
+class Butler:
+    def __init__():
+        self.algorithms = Db()
+        self.experiment = Db()
+        # and so on...
+```
+
+It's simple because there are various behaviors for when key/value are/are not defined. Additionally, key and value can be different types. For more detail, look in next/apps/Butler.py.
+
+This means that your test would look something like:
+
+```
+class myAlg:
+    def initExp(self, butler, ...): # ...
+    def getQuery(self, butler, ...): # ...
+    def processAnswer(self, butler, ...): #...
+    def getModel(self, butler, ...): # ...
+
+alg = myAlg()
+butler = Butler()
+
+alg.initExp(butler, ...)
+for _ in range(100):
+    q = alg.getQuery(butler, ...)
+    ans = simulateUserResponse(q, ...)
+    alg.processAnswer(self, butler, ...)
+```
 
 [Conventions for Python test discovery]:http://docs.pytest.org/en/latest/goodpractices.html#python-test-discovery
 [pytest]:http://docs.pytest.org/en/latest/
