@@ -58,7 +58,7 @@ It's simple because there are various behaviors for when key/value are/are not d
 
 This means that your test would look something like:
 
-```
+``` python
 class myAlg:
     def initExp(self, butler, ...): # ...
     def getQuery(self, butler, ...): # ...
