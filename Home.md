@@ -54,7 +54,7 @@ a filename and a feature vector for that target).
 3. [Debugging]: If your code does not work, here's how we debug it
 4. [FAQ]: Development questions of the  "how do I do ...?"
 
-[Testing]:(https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests)
+[Testing]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests
 [Develop new application]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development
 [Interface]:https://github.com/nextml/NEXT/wiki/Next-Tutorial:-Interface
 [Application Code]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Code
