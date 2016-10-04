@@ -76,40 +76,50 @@ for _ in range(100):
 And the Db class implementation:
 
 ``` python
+import pickle
+import os
+
+
 class Db:
     def __init__(self, name='butler'):
         self.data = {}
         os.system('rm -f .{}.pkl'.format(name))
         self.filename = '.{}.pkl'.format(name)
 
-    def get_db(self):
-        with open(self.filename, 'rb') as f:
-            data = pickle.load(f)
-        return data
-
-    def store(self):
-        with open(self.filename, 'wb') as f:
-            pickle.dump(self.data, f)
-
     def set(self, key=None, value=None):
         self.data.update({key: value})
         self.store()
 
-    def get(self, key=None):
-        data = self.get_db()
-        if type(key) == str:
-            return data[key]
+    def append(self, key=None, value=None):
+        self.get_db()
+        if key not in self.data.keys():
+            self.set(key=key, value=[value])
         else:
-            out = {}
-            for k in key:
-                out[k] = data[k]
-            return out
+            self.data[key] += [value]
+        self.store()
+        return True
+
+    def get(self, key=None):
+        self.get_db()
+        if type(key) == str:
+            return self.data[key]
+        else:
+            return {k: self.data[k] for k in key}
 
     def increment(self, key=None):
-        data = self.get_db()
-        data[key] += 1
+        self.get_db()
+        self.data[key] += 1
         self.store()
-        return data[key]
+        return self.data[key]
+
+    def get_db(self):
+        with open(self.filename, 'rb') as f:
+            self.data = pickle.load(f)
+        return self.data
+
+    def store(self):
+        with open(self.filename, 'wb') as f:
+            pickle.dump(self.data, f)
 ```
 
 [Conventions for Python test discovery]:http://docs.pytest.org/en/latest/goodpractices.html#python-test-discovery
