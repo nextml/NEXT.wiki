@@ -34,24 +34,22 @@ The first iteration of algorithm testing should be done on your local machine.
 
 The second stage of testing (writing a NEXT compatible algorithm) needs an input called "butler" (and all the other algorithms described in Algs.yaml).
 
-The Butler is just a database; it can set and get certain keys.
-
-In it's very simplest form, Butler looks like this:
+The Butler is just a database; it can set and get certain keys. We can simulate that by writing to a file. The below implementation shows that when `Db` is a "database" class that writes to a file (complete implementation shown below).
 
 ``` python
-class Db:
-    def __init__(self):
-        self.data = {}
-    def set(self, key=None, value=None):
-        self.data.update(key=value)
-    def get(self, key=None):
-        return self.data[key]
+import pickle
+import os
 
 class Butler:
-    def __init__():
-        self.algorithms = Db()
-        self.experiment = Db()
-        # and so on...
+    def __init__(self):
+        self.algorithms = Db(name='butler-algs')
+        self.experiment = Db(name='butler-exps')
+
+    def job(self, task, task_args_json, ignore_result=True, time_limit=1):
+        result = task(**task_args_json)
+        if not ignore_result:
+            return result
+
 ```
 
 It's simple because there are various behaviors for when key/value are/are not defined. Additionally, key and value can be different types. For more detail, look in next/apps/Butler.py.
@@ -73,6 +71,45 @@ for _ in range(100):
     q = alg.getQuery(butler, ...)
     ans = simulateUserResponse(q, ...)
     alg.processAnswer(self, butler, ...)
+```
+
+And the Db class implementation:
+
+``` python
+class Db:
+    def __init__(self, name='butler'):
+        self.data = {}
+        os.system('rm -f .{}.pkl'.format(name))
+        self.filename = '.{}.pkl'.format(name)
+
+    def get_db(self):
+        with open(self.filename, 'rb') as f:
+            data = pickle.load(f)
+        return data
+
+    def store(self):
+        with open(self.filename, 'wb') as f:
+            pickle.dump(self.data, f)
+
+    def set(self, key=None, value=None):
+        self.data.update({key: value})
+        self.store()
+
+    def get(self, key=None):
+        data = self.get_db()
+        if type(key) == str:
+            return data[key]
+        else:
+            out = {}
+            for k in key:
+                out[k] = data[k]
+            return out
+
+    def increment(self, key=None):
+        data = self.get_db()
+        data[key] += 1
+        self.store()
+        return data[key]
 ```
 
 [Conventions for Python test discovery]:http://docs.pytest.org/en/latest/goodpractices.html#python-test-discovery
