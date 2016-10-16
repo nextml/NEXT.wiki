@@ -52,7 +52,7 @@ a filename and a feature vector for that target).
     and what they do.
   * [Example]: We have developed an example algorithm for use in NEXT.
 3. [Debugging]: If your code does not work, here's how we debug it
-4. [FAQ]: Development questions of the  "how do I do ...?"
+4. [FAQ]: Frequently asked questions of the form "How do I do...?"
 
 [Testing]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Tests
 [Develop new application]:https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Application-Development
