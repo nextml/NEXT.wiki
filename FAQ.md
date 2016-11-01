@@ -6,6 +6,12 @@ We have used Mechanical Turk. We setup some machine (and obtain the URL), then d
 targets = butler.targets.get_targetset(butler.exp_uid)
 ```
 
+## How do I restart a machine I stopped on EC2?
+1. On EC2, restart the machine via Actions > Instance State > Start
+2. `docker_login` to your machine using the `next_ec2.py` script
+3. Run `export NEXT_BACKEND_GLOBAL_HOST=ec2-...amazonaws.com`
+4. Run `docker-compose up`.
+
 ## How do I include feature vectors with targets?
 There are three options:
 
