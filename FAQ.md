@@ -1,6 +1,12 @@
 ## How do I get many participants for some study?
 We have used Mechanical Turk. We setup some machine (and obtain the URL), then direct them to this URL. Here they answer 50 questions, with no interactions with MTurk. At the end, we ask them to copy-paste their User ID (shown by default at the end of the study) back into MTurk. Using this, we can verify that they responded.
 
+## How do I specify the participant ID?
+
+Instead of going to `[next-url]:8000/.../[exp-uid]`, go to `[next-url]:8000/.../[exp-uid]?participant=[id]`.
+
+e.g., instead of `http://localhost:8000/query/query_page/query_page/368de69569286ce0ba8a3f40b58a2a` go to `http://localhost:8000/query/query_page/query_page/368de69569286ce0ba8a3f40b58a2a?participant=scott`
+
 ## How do I access all the targets?
 ``` python
 targets = butler.targets.get_targetset(butler.exp_uid)
