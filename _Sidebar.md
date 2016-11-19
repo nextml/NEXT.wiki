@@ -5,6 +5,7 @@
 ### NEXT Usage tutorial
 
 2. [Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-EC2-Launch)
+2. [Launching on EC2 via AMI](https://github.com/nextml/NEXT/wiki/Launching-on-EC2-via-AMI)
 3. [Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment)
 3. [The NEXT API](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-API)
 
