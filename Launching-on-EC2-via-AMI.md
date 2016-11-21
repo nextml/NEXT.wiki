@@ -72,7 +72,7 @@ For the first three steps, Amazon also provide their own getting started guide, 
 
    ![Imgur](http://i.imgur.com/5h9la7V.png)
 
-Be sure to find the AMI with the ID **ami-36a00c56**. This AMI pulls the latest release of NEXT.
+    *  Be sure to find the AMI with the ID **ami-36a00c56**. This AMI pulls the latest release of NEXT.
 
 5. Select a machine type to suit your needs.  Active learning experiments require a lot of computation resources.  We recommend at least type `c3.8xlarge` which has 32 cores and 60GB of memory if you plan on running an experiment that has a large number of participants.  Then click **Next: Configure Instance Details**.
 
