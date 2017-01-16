@@ -1,3 +1,5 @@
+ 
+
 ## How do I get many participants for some study?
 We have used Mechanical Turk. We setup some machine (and obtain the URL), then direct them to this URL. Here they answer 50 questions, with no interactions with MTurk. At the end, we ask them to copy-paste their User ID (shown by default at the end of the study) back into MTurk. Using this, we can verify that they responded.
 
@@ -17,6 +19,28 @@ targets = butler.targets.get_targetset(butler.exp_uid)
 2. `docker_login` to your machine using the `next_ec2.py` script
 3. Run `export NEXT_BACKEND_GLOBAL_HOST=ec2-...amazonaws.com`
 4. Run `docker-compose up`.
+
+## How do I time every line in a function?
+
+You add the lines 
+
+``` python
+from decorator import decorator
+from line_profiler import LineProfiler
+
+@decorator
+def profile_each_line(func, *args, **kwargs):
+    profiler = LineProfiler()
+    profiled_func = profiler(func)
+    retval = None
+    try:
+        retval = profiled_func(*args, **kwargs)
+    finally:
+        profiler.print_stats()
+    return retval
+```
+
+somewhere along with all your other imports at the beginning of the file, and then you can use `@profile_each_line` as a decorator for any function you wish to profile and you will get many statistics about how long each line takes to run, and which lines took what percentage of the total runtime, etc. 
 
 ## How do I include feature vectors with targets?
 There are three options:
