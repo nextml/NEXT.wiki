@@ -1,4 +1,13 @@
- 
+## Experiments hang at initialization. How do I fix this?
+The issue: you launch an experiment (possibly through `test_api.py`). But all that's printed to `stdout` is `Lauching experiment...` and the docker logs don't get past the initial printing. It appears to be hanging at the initialization of the experiment.
+
+A method we've tried with some success has been
+
+``` shell
+docker-compose stop  # typically through cntrl-C
+docker-compose rm
+docker-compose up  # or ./docker_up.sh
+```
 
 ## How do I get many participants for some study?
 We have used Mechanical Turk. We setup some machine (and obtain the URL), then direct them to this URL. Here they answer 50 questions, with no interactions with MTurk. At the end, we ask them to copy-paste their User ID (shown by default at the end of the study) back into MTurk. Using this, we can verify that they responded.
