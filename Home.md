@@ -17,13 +17,16 @@ We anticipate NEXT users being primarily algorithm developers.
 This tutorial will walk through creating and deploying a NEXT application.
 
 1. [Overview](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Overview): Start here to get a broad overview of the concepts and components involved in NEXT
+    * [Data flow diagram](https://github.com/nextml/NEXT/wiki/Arguments) of all the NEXT components. This details when specific arguments are called, where their arguments and return statements are specified and how the user interacts with the system.
 2. [Launching on EC2](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-EC2-Launch): One way to deploy a NEXT application is on Amazon's EC2
     * [Launching on EC2 via AMI], a method that require installation of Python.
     * [EC2 account quick start], a short guide about how to interact with AWS and obtain the key pair/secret access key/etc.
     * [Launching locally], a readme in `local/`. The primary development has been launching experiment with Amazon AWS but we do provide some resources for launching locally.
 3. [Run an Experiment](https://github.com/nextml/NEXT/wiki/NEXT-Tutorial:-Running-an-Experiment): Once NEXT is running, we want to launch an experiment
 
- Visit `[next-url]:8000/home` to view helpful pointers to documentation, the experiment list, etc. When launching on Amazon EC2, `[next-url] = ec2-...-amazonaws.com` and when launching on localhost, `[next-url] = localhost`.
+**Visit `[next-url]:8000/home` to view more documentation** including the arguments to pass to each app for the various functions. `:8000/home` also includes links to the experiment list, the NEXT homepage, these docs and probably a couple other pages.
+
+When launching on Amazon EC2, `[next-url] = ec2-...-amazonaws.com` and when launching on localhost, `[next-url] = localhost`.
 
 [Launching locally]:https://github.com/nextml/NEXT/tree/master/local
 [Launching on EC2 via AMI]:https://github.com/nextml/NEXT/wiki/Launching-on-EC2-via-AMI
