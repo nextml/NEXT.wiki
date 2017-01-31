@@ -20,7 +20,7 @@ which is an instance of a particular application that can serve
 queries and receive and process responses to those queries.  For
 example, one running experiment might serve pages that look like this:
 
-![Example of cardinal bandits experiment](https://github.com/nextml/caption-contest-data/blob/master/adaptive-only-contests/528/example_query.png)
+![Example of cardinal bandits experiment](https://github.com/nextml/caption-contest-data/blob/master/contests/adaptive/528/example_query.png)
 
 **The five functions:** To this end, every application supports five functions:
 
