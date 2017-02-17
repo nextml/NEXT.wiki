@@ -1,12 +1,3 @@
-Welcome to the NEXT wiki!
-
-## Todo
-- [x] Double check that all content made it across
-- [x] Make the _Sidebar.md (but wait a bit, or maybe generate a script to do it
-      for us)
-- [x] Write a ton of content
-- [x] Replace links to old wiki with *relative* links
-
 NEXT is a system that allows crowd-sourcing active learning. We cover some of the
 features NEXT provides in the Introduction section below, then start a dive into
 development docs.
