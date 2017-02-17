@@ -1,3 +1,74 @@
+<!-- TOC creation, URL: https://doctoc.herokuapp.com/ -->
+<!-- TOC creation, CLI: https://github.com/ekalinin/github-markdown-toc -->
+<!-- To include:
+I want to change the query page?
+What is the Butler again?
+What size ec2 machine?
+How do I get help?
+Where do I start - this is hard.
+Where do I specify X?
+How do I create a list of targets?
+How do I read the dashboard?
+How do I check for errors?
+How do I store large amounts of data/diles?
+How do I find more information about errors?
+Butler.memory or Butler.algorithms/Butler.experiments
+How do I access the database directly?
+How do I make this work with Spark? Other RDD’s?
+How do I secure the dashboards?
+-->
+
+# Table of contents
+* [I get an error when I try to launch an experiment](#i-get-an-error-when-i-try-to-launch-an-experiment)
+* [I'm running into Docker issues. How do I resolve these?](#im-running-into-docker-issues-how-do-i-resolve-these)
+* [Experiments hang at initialization. How do I fix this?](#experiments-hang-at-initialization-how-do-i-fix-this)
+* [How do I get many participants for some study?](#how-do-i-get-many-participants-for-some-study)
+* [How do I specify the participant ID?](#how-do-i-specify-the-participant-id)
+* [How do I access all the targets?](#how-do-i-access-all-the-targets)
+* [How do I restart a machine I stopped on EC2?](#how-do-i-restart-a-machine-i-stopped-on-ec2)
+* [How do I time every line in a function?](#how-do-i-time-every-line-in-a-function)
+* [How do I include feature vectors with targets?](#how-do-i-include-feature-vectors-with-targets)
+* [Launching an experiment takes a long time. How do I debug with this?](#launching-an-experiment-takes-a-long-time-how-do-i-debug-with-this)
+
+
+
+
+## I get an error when I try to launch an experiment
+Specifically, this is seen:
+
+``` shell
+$ python launch.py strange_fruit_triplet/init.yaml strange_fruit_triplet/strangefruit30.zip                   
+# ...
+An error occured launching the experiment:
+
+The difference between the request time and the current time is too large.
+
+Details:
+Traceback (most recent call last):
+# ...
+
+Traceback (most recent call last):
+# ...
+ValueError: Experiment didn't launch successfully
+```
+
+To resolve this, restart docker. More is covered in this SO answer: https://stackoverflow.com/questions/27674968/amazon-s3-docker-403-forbidden-the-difference-between-the-request-time-and
+
+## I'm running into Docker issues. How do I resolve these?
+Try removing all the docker machines and resetting to factory defaults. [A guide on this]  (https://techoverflow.net/blog/2013/10/22/docker-remove-all-images-and-containers/) and the [related GitHub issue](https://github.com/docker/docker/issues/928#issuecomment-23538307) says that
+
+``` shell
+#!/bin/bash
+# Delete all containers
+docker rm $(docker ps -a -q)
+# Delete all images
+docker rmi $(docker images -q)
+```
+
+On Mac, I set Docker for Mac to factory defaults in Docker for Mac > Preferences > Reset. This also can be run using
+
+**Note:** this will delete all Docker data! Be sure to backup and/or delete if you need to.
+
 ## Experiments hang at initialization. How do I fix this?
 The issue: you launch an experiment (possibly through `test_api.py`). But all that's printed to `stdout` is `Lauching experiment...` and the docker logs don't get past the initial printing. It appears to be hanging at the initialization of the experiment.
 
