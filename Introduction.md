@@ -1,5 +1,10 @@
 **Summary: This page is a high level overview of some of the components in an active learning application. More details in following chapters!**
 
+Talk given by Lalit Jain that explains high level features of NEXT to active
+learning researchers:
+
+[![](/Figures/lalit-talk.png)](https://youtu.be/ESXgbZQ1ZTk?t=1732)
+
 ## Main features
 A more complete high-level overview can be found in
 "[NEXT: A System for Real-World Development,
