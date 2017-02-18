@@ -3,7 +3,7 @@
 Talk given by Lalit Jain that explains high level features of NEXT to active
 learning researchers:
 
-[![](/Figures/lalit-talk.png)](https://youtu.be/ESXgbZQ1ZTk?t=1732)
+[![](Figures/lalit-talk.png)](https://youtu.be/ESXgbZQ1ZTk?t=1732)
 
 ## Main features
 A more complete high-level overview can be found in
