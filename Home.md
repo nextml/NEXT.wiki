@@ -2,6 +2,11 @@ NEXT is a system that allows crowd-sourcing active learning. We cover some of th
 features NEXT provides in the Introduction section below, then start a dive into
 development docs.
 
+Talk given by Lalit Jain that explains high level features of NEXT to active
+learning researchers:
+
+[![](https://github.com/nextml/NEXT/wiki/Figures/lalit-talk.png)](https://youtu.be/ESXgbZQ1ZTk?t=1732)
+
 After launching NEXT, **be sure to visit** `[next-url]:8000/home` which provides
 links further app argument documentation, the experiment list and dashboards!
 
