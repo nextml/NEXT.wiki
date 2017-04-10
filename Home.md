@@ -44,6 +44,7 @@ links further app argument documentation, the experiment list and dashboards!
     * [[Widgets]] or the user facing HTML
     * [[Testing]], how we validate and time each algorithm
     * [[Summary]]
+    * [[Checklist]] for developing your own app/alg in NEXT.
 * **Advanced Features**
     * Using Redis: ~~butler.memory~~
     * Diving a bit deeper: Celery workers
@@ -57,5 +58,4 @@ links further app argument documentation, the experiment list and dashboards!
     * [[Constants]]
     * [Database Layout](Database-Layout)
 * [FAQ](FAQ)
-* [Do and Don't list](Do-and-Dont)
 * [Glossary](Glossary)
