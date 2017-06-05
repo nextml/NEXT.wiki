@@ -6,6 +6,8 @@ starting from scratch. If you’re new to AWS or EC2, you can begin by following
 our [[AWS-Account-Quickstart]] or the more in-depth [official AWS account
 set-up guide](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html).
 
+*Note:* Restarting EC2 machines is mentioned in [Instance teardown and database backups](#instance-teardown-and-database-backups) in bullet point 7.
+
 ## Launching NEXT on EC2
 
 1. We’ll begin by setting our AWS secret access key and access key ID as environment variables using:
@@ -81,7 +83,7 @@ set-up guide](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-
   - database recovery from S3
   - rsyncing local code changes to your EC2 machine.
 
-7. If you desire to stop your EC2 machine so you can bring it back later, you can use the following command in the usual format:
+7. If you desire to stop your EC2 machine so you can bring it back later, you can use the following command in the usual format **(aka restarting your EC2 machine)**:
 
   ``` shell
   $ python next_ec2.py --key-pair=[keypair] --identity-file=[key-file] stop [cluster-name]
