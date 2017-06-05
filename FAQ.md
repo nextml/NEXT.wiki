@@ -97,17 +97,8 @@ targets = butler.targets.get_targetset(butler.exp_uid)
 ```
 
 ## How do I restart a machine I stopped on EC2?
-1. On EC2, restart the machine via Actions > Instance State > Start
-2. `docker_login` to your machine using the `next_ec2.py` script
-3. Run the code below to fix environment variables.
-4. Run `docker-compose up`.
-
-``` shell
-export NEXT_BACKEND_GLOBAL_HOST=ec2-...amazonaws.com`
-export NEXT_FRONTEND_GLOBAL_HOST=$NEXT_BACKEND_GLOBAL_HOST
-export MASTER_LIST=$NEXT_BACKEND_GLOBAL_HOST
-export ACTIVE_MASTER=$NEXT_BACKEND_GLOBAL_HOST
-```
+Use the `next_ec2.py` script. It has commands for `start` and `stop`, 
+which mirror the EC2 GUI commands in the "Actions > Instate state" menu.
 
 ## How do I time every line in a function?
 
