@@ -97,8 +97,13 @@ targets = butler.targets.get_targetset(butler.exp_uid)
 ```
 
 ## How do I restart a machine I stopped on EC2?
-Use the `next_ec2.py` script. It has commands for `start` and `stop`, 
+* Did you launch via the `next_ec2.py` script?
+    * Use the `next_ec2.py` script. It has commands for `start` and `stop`, 
 which mirror the EC2 GUI commands in the "Actions > Instate state" menu.
+* AMI launch
+    * The "Actions > Instate state" menu should work.
+
+**Please, make backups before stopping machines.**
 
 ## How do I time every line in a function?
 
