@@ -19,19 +19,25 @@ How do I secure the dashboards?
 -->
 
 # Table of contents
+## Setup
+* [How do I get many participants for some study?](#how-do-i-get-many-participants-for-some-study)
+* [How do I get response and experiment information?](#how-do-i-get-response-and-experiment-information)
+* [How do I specify the participant ID?](#how-do-i-specify-the-participant-id)
+* [How do I restart a machine I stopped on EC2?](#how-do-i-restart-a-machine-i-stopped-on-ec2)
+
+## Basics, and some tips
+* [How do I access all the targets?](#how-do-i-access-all-the-targets)
+* [How do I time every line in a function?](#how-do-i-time-every-line-in-a-function)
+* [How do I include feature vectors with targets?](#how-do-i-include-feature-vectors-with-targets)
+
+## Issues
 * [I get an error when I try to launch an experiment](#i-get-an-error-when-i-try-to-launch-an-experiment)
 * [I'm running into Docker issues. How do I resolve these?](#im-running-into-docker-issues-how-do-i-resolve-these)
 * [Experiments hang at initialization. How do I fix this?](#experiments-hang-at-initialization-how-do-i-fix-this)
-* [How do I get many participants for some study?](#how-do-i-get-many-participants-for-some-study)
-* [How do I specify the participant ID?](#how-do-i-specify-the-participant-id)
-* [How do I access all the targets?](#how-do-i-access-all-the-targets)
-* [How do I restart a machine I stopped on EC2?](#how-do-i-restart-a-machine-i-stopped-on-ec2)
-* [How do I time every line in a function?](#how-do-i-time-every-line-in-a-function)
-* [How do I include feature vectors with targets?](#how-do-i-include-feature-vectors-with-targets)
 * [Launching an experiment takes a long time. How do I debug with this?](#launching-an-experiment-takes-a-long-time-how-do-i-debug-with-this)
 
 
-
+-----------------------------
 
 ## I get an error when I try to launch an experiment
 Specifically, this is seen:
@@ -90,6 +96,13 @@ We have used Mechanical Turk. We setup some machine (and obtain the URL), then d
 Instead of going to `[next-url]:8000/.../[exp-uid]`, go to `[next-url]:8000/.../[exp-uid]?participant=[id]`.
 
 e.g., instead of `http://localhost:8000/query/query_page/query_page/368de69569286ce0ba8a3f40b58a2a` go to `http://localhost:8000/query/query_page/query_page/368de69569286ce0ba8a3f40b58a2a?participant=scott`
+
+## How do I get response and experiment information?
+The response information includes participant and experiment ID, timestamp, query information, etc. Experiment information includes the results and any internal variables.
+
+To access the response information, download the response as a JSON (or CSV is your application supports it).
+
+**Note:** The participant ID shown to each user at the end of the study is available in this information. This JSON/CSV includes a field `participant_uid` which is `[experiment-id]_[participant-id]`.
 
 ## How do I access all the targets?
 ``` python
