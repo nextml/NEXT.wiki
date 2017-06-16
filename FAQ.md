@@ -185,4 +185,6 @@ class myAlg:
 ```
 
 ## Launching an experiment takes a long time. How do I debug with this?
-Do not run `docker-compose rm`, as it removes your containers. If you run `docker-compose stop; docker-compose start`, your experiment will remain (`docker-compose stop` is typically run via Cntrl-C). For more detail, see the wiki page on debugging.
+If you run `docker-compose stop; docker-compose start`, your experiment will remain (`docker-compose stop` is typically run via Cntrl-C). For more detail, see the wiki page on debugging.
+
+If you run `docker-compose rm` it will remove your experiments. This will reset NEXT to look like it just launched with no experiments. Only run this if you're okay with removing all your experiment data.
