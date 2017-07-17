@@ -18,7 +18,7 @@ Where the information about the currently running experiment is stored (for exam
 
 *Default behaviours:* 
 
-* When `MyApp.initExp` is called, the value it returns is stored in this collection.
+* When `MyApp.initExp` is called, the value it returns is stored in this collection, in the `args` key.
 
 #### `algorithms`
 
