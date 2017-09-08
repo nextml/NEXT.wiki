@@ -2,13 +2,16 @@ To launch an experiment only one file is needed and possibly a second file.
 
 ## Experiment parameters
 To initialize any experiment detail is needed on what experiment to launch and
-what parameters are needed. This file is called `init.yaml` and the complete
-listing of parameters to include in `init.yaml` can be found at
-`http://[next-url]:8000/assistant/doc/<app_id>/pretty` where `<app_id>` is one
-of the apps (i.e., `PoolBasedTripletMDS`).
+what parameters are needed. This file is called `init.yaml`.
 
-Example of the `init.yaml` file can be found in `examples/`. One example is
-here:
+* Documentation on parameters to include in `init.yaml` can be found at
+`http://[next-url]:8000/assistant/doc/<app_id>/pretty`
+    * where `<app_id>` is one
+of the apps (i.e., `PoolBasedTripletMDS`).
+    * The links to these docs are available from `http://[next-url]:8000/home`
+* Example of various `init.yaml` file can be found in `examples/`. 
+
+One example is here:
 
 ``` yaml
 app_id: PoolBasedTripletMDS
