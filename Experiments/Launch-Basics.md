@@ -2,7 +2,8 @@ To launch an experiment only one file is needed and possibly a second file.
 
 ## Experiment parameters
 To initialize any experiment detail is needed on what experiment to launch and
-what parameters are needed. This file is called `init.yaml`.
+what parameters are needed. This file is called `init.yaml` and follows
+the [YAML file format](https://en.wikipedia.org/wiki/YAML).
 
 * Documentation on parameters to include in `init.yaml` can be found at
 `http://[next-url]:8000/assistant/doc/<app_id>/pretty`
