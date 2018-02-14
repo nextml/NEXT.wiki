@@ -58,4 +58,5 @@ links further app argument documentation, the experiment list and dashboards!
     * [[Constants]]
     * [Database Layout](Database-Layout)
 * [FAQ](FAQ)
+* [[Crowdsourcing Tips]]
 * [Glossary](Glossary)
