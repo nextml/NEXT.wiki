@@ -2,10 +2,13 @@ NEXT is a system that allows crowd-sourcing active learning. We cover some of th
 features NEXT provides in the Introduction section below, then start a dive into
 development docs.
 
-Talk given by Lalit Jain that explains high level features of NEXT to active
-learning researchers:
+**Talks** give a good brief introduction to NEXT at the highest level. If you're starting out, **please watch one of these talks**
 
-[![](https://github.com/nextml/NEXT/wiki/Figures/lalit-talk.png)](https://youtu.be/ESXgbZQ1ZTk?t=1732)
+| Link | Audience | Length |
+|:--:|:--:| :--:|
+| https://www.youtube.com/watch?v=rTyu4QTXZTc | Scientists and developers | 1 hour |
+| https://www.youtube.com/watch?v=blPjDYCvppY | Scientific Python developers | 30 minutes |
+| https://youtu.be/ESXgbZQ1ZTk?t=1732 | Machine learning researchers | 30 minutes |
 
 After launching NEXT, **be sure to visit** `[next-url]:8000/home` which provides
 links further app argument documentation, the experiment list and dashboards!
