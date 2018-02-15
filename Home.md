@@ -2,7 +2,7 @@ NEXT is a system that allows crowd-sourcing active learning. We cover some of th
 features NEXT provides in the Introduction section below, then start a dive into
 development docs.
 
-**Talks** give a good brief introduction to NEXT at the highest level. If you're starting out, **please watch one of these talks**
+**Talks** give a good brief introduction to NEXT at the highest level. If you're starting out, **please watch at least one of these talks**
 
 | Link | Audience | Length | Venue |
 |:--:|:--:| :--:| :--:|
