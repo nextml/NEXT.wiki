@@ -1,6 +1,6 @@
 When you launch NEXT, you will see this screen:
 
-![](/Figures/init-screen.png)
+[[/Figures/init-screen.png]]
 
 This has a couple different links:
 
@@ -25,21 +25,21 @@ This lists all experiments, and provides options to
 It also provides a link to the dashboard, which is described more in
 [[Experiment Monitoring]].
 
-![](/Figures/exp-list.png)
+[[/Figures/exp-list.png]]
 
 ## Experiment launch
 The list of experiments is populated through the "Experiment launch" interface.
 This screen is explained more in [Launch Basics](Launch-Basics) and [GUI
 Launch](GUI)
 
-![](/Figures/gui-launch.png)
+[[/Figures/gui-launch.png]]
 
 ## Application documentation
 Launching an experiment requires uploading one YAML file and (possibly) one zip
 file. The YAML file specifies the experiment exactly, and it's well documented.
 This documentation can be found in the application documentation list.
 
-![](/Figures/yaml-docs.png)
+[[/Figures/yaml-docs.png]]
 
 This is specific to each application. Each application describes a question
 type to be asked. For example, PoolBasedTripletMDS asks "is object 'a' more
