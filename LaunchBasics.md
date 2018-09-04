@@ -39,11 +39,16 @@ Launching an experiment requires uploading one YAML file and (possibly) one zip
 file. The YAML file specifies the experiment exactly, and it's well documented.
 This documentation can be found in the application documentation list.
 
-[[/Figures/yaml-docs.png]]
+[[/Figures/yaml-doc.png]]
 
 This is specific to each application. Each application describes a question
-type to be asked. For example, PoolBasedTripletMDS asks "is object 'a' more
-similar to object 'b' or 'c'?"
+type to be asked.
+
+Here is the mapping from application name to question type:
+
+* PoolBasedTripletMDS: "is object 'a' more similar to object 'b' or 'c'?"
+* DuelingBanditsPureExploration: "is object 'a' or 'b' better?"
+* CardinalBanditsPureExploration: "rate this object as one of N choices"
 
 
 
