@@ -17,7 +17,8 @@ links further app argument documentation, the experiment list and dashboards!
 
 * **Introduction**, which describes some of the motivation and features of NEXT
     * [[Introduction]]: an introduction to the NEXT system and how to use it for active learning experiments. This includes links to video that explain NEXT to active machine learning researchers.
-    * [NEXT overview](DevOverview) including basic terminology, a basic overview of the 5 necessary functions, the built-in apps/interfaces and the folder layout.
+    * [Launching NEXT: basics](LaunchBasics), which explains what you see when you launch and where to find documentation.
+    * [NEXT developer overview](DevOverview) including basic terminology, a basic overview of the 5 necessary functions, the built-in apps/interfaces and the folder layout.
     * [[Experiment Monitoring]] provides an overview of the tools NEXT provides to help you to monitor experiments in real time.
 
 * **Running NEXT**. There are several options available to run NEXT available.
