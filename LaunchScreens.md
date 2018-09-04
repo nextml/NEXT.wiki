@@ -29,8 +29,8 @@ It also provides a link to the dashboard, which is described more in
 
 ## Experiment launch
 The list of experiments is populated through the "Experiment launch" interface.
-This screen is explained more in [Launch Basics](Launch-Basics) and [GUI
-Launch](GUI)
+This screen is explained more in [GUI Launch](GUI) and
+[Launch Basics](Launch-Basics).
 
 ![](/Figures/gui-launch.png)
 
@@ -38,6 +38,8 @@ Launch](GUI)
 Launching an experiment requires uploading one YAML file and (possibly) one zip
 file. The YAML file specifies the experiment exactly, and it's well documented.
 This documentation can be found in the application documentation list.
+
+The creation of this YAML file can be found in [Launch Basics](Launch-Basics).
 
 ![](/Figures/yaml-docs.png)
 
