@@ -1,0 +1,53 @@
+When you launch NEXT, you will see this screen:
+
+![](/Figures/init-screen.png)
+
+This has a couple different links:
+
+* **Experiment list**
+* **Experiment launch**
+* **Application documentation**
+* [NEXT examples]
+* [NEXT documentation] (a link to this wiki)
+* [NEXT source code]
+* [NEXT project homepage], http://nextml.org
+
+We will describe the first three links, since they can only be found running
+NEXT.
+
+## Experiment list
+This lists all experiments, and provides options to
+
+* backup experiments
+* retire experiments
+* restore experiments from a backup
+
+It also provides a link to the dashboard, which is described more in
+[[Experiment Monitoring]].
+
+![](/Figures/exp-list.png)
+
+## Experiment launch
+The list of experiments is populated through the "Experiment launch" interface.
+This screen is explained more in [Launch Basics](Launch-Basics) and [GUI
+Launch](GUI)
+
+![](/Figures/gui-launch.png)
+
+## Application documentation
+Launching an experiment requires uploading one YAML file and (possibly) one zip
+file. The YAML file specifies the experiment exactly, and it's well documented.
+This documentation can be found in the application documentation list.
+
+![](/Figures/yaml-docs.png)
+
+This is specific to each application. Each application describes a question
+type to be asked. For example, PoolBasedTripletMDS asks "is object 'a' more
+similar to object 'b' or 'c'?"
+
+
+
+[NEXT project homepage]:http://nextml.org/
+[NEXT source code]:https://github.com/nextml/next/
+[NEXT documentation]:https://github.com/nextml/next//wiki
+[NEXT examples]:https://github.com/nextml/NEXT/tree/master/examples
