@@ -35,6 +35,8 @@ links further app argument documentation, the experiment list and dashboards!
     * [GUI Launch](GUI), launching from the built in GUI
     * [Distributing](Distributing) the experiment
 * **Development basics**, the dataflow and debug process
+    * [[NEXT-Basics]], which (briefly) describes
+      the different parts of NEXT
     * [[Basic-Algorithms]] a description of the 4 key functions needed
     * [[New-Application]]. Do you need to develop a new application or
       interface for your users? Read this first.
