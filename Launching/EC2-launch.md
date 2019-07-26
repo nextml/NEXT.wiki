@@ -190,10 +190,12 @@ Python 3 is not backwards compatible with Python 2, and our project uses Python 
 
 
 ### Pricing
-| Machine | Dedicated instance | Spot instance |
+| Machine | Dedicated instance price (2016) |
 |:--:|:--:|:--:|
-| c3.4xlarge | $0.798/hr | $0.16/hr |
-| c3.8xlarge | $1.596/hr | $0.34/hr |
-| m4.large | $0.114/hr| $0.0303/hr |
+| c3.4xlarge | $0.798/hr |
+| c3.8xlarge | $1.596/hr |
+| m4.large | $0.114/hr|
+
+The prices may have changed; see https://aws.amazon.com/ec2/pricing/on-demand/ or https://aws.amazon.com/ec2/previous-generation/ for modern-day prices.
 
 Spot instances prices vary with demand. Scott uses m4.large for testing. c3.8xlarge is better used for live production machines (i.e., the New Yorker experiments).
