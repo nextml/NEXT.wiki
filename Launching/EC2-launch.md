@@ -191,7 +191,7 @@ Python 3 is not backwards compatible with Python 2, and our project uses Python 
 
 ### Pricing
 | Machine | Dedicated instance price (2016) |
-|:--:|:--:|:--:|
+|:--:|:--:|
 | c3.4xlarge | $0.798/hr |
 | c3.8xlarge | $1.596/hr |
 | m4.large | $0.114/hr|
