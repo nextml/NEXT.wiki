@@ -138,7 +138,17 @@ def profile_each_line(func, *args, **kwargs):
     return retval
 ```
 
-somewhere along with all your other imports at the beginning of the file, and then you can use `@profile_each_line` as a decorator for any function you wish to profile and you will get many statistics about how long each line takes to run, and which lines took what percentage of the total runtime, etc. 
+somewhere along with all your other imports at the beginning of the file, and then you can use `@profile_each_line` as a decorator for any function you wish to profile and you will get many statistics about how long each line takes to run, and which lines took what percentage of the total runtime, etc. This can be used with
+
+``` python
+@profile_each_line
+def f(x):
+    # ... perform lots of computation
+    y = x**2 + x + 1
+    return y
+```
+
+This will print the timing of each line to stdout after the function runs.
 
 ## How do I include feature vectors with targets?
 There are three options:
